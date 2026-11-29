@@ -32,6 +32,9 @@ func TestInput_Kafka_Params(t *testing.T) {
 			"fetch.wait.max.ms": "100",
 			"auto.offset.reset": "earliest",
 		},
+		MemBufLimit:            "50M",
+		StorageType:            "filesystem",
+		PauseOnChunksOverlimit: "on",
 	}
 
 	expected := params.NewKVs()
@@ -48,6 +51,9 @@ func TestInput_Kafka_Params(t *testing.T) {
 	expected.Insert("threaded", "true")
 	expected.Insert("rdkafka.auto.offset.reset", "earliest")
 	expected.Insert("rdkafka.fetch.wait.max.ms", "100")
+	expected.Insert("mem_buf_limit", "50M")
+	expected.Insert("storage.type", "filesystem")
+	expected.Insert("storage.pause_on_chunks_overlimit", "on")
 
 	kvs, err := kafka.Params(sl)
 	g.Expect(err).NotTo(HaveOccurred())

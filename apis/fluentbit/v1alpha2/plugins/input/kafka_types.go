@@ -1,8 +1,6 @@
 package input
 
 import (
-	"fmt"
-
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins"
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins/params"
 )
@@ -10,6 +8,10 @@ import (
 // +kubebuilder:object:generate:=true
 
 // The Kafka input plugin subscribes to one or more Kafka topics and ingests the messages as records. <br />
+// Every Fluent Bit pod that loads this input joins the same consumer group. In the default DaemonSet, each node
+// becomes a consumer, nodes beyond the partition count sit idle, and the group rebalances whenever a node joins
+// or leaves. Run it on a Collector or a dedicated FluentBit instead, by giving it labels that only the inputSelector
+// of their ClusterFluentBitConfig matches. <br />
 // **For full documentation, refer to https://docs.fluentbit.io/manual/pipeline/inputs/kafka**
 type Kafka struct {
 	// Tag name associated to all records coming from this plugin.
@@ -51,6 +53,19 @@ type Kafka struct {
 	// Librdkafka properties whose values are read from a Secret, for example sasl.username or sasl.password.
 	// A property set in both rdkafka and rdkafkaSecrets takes its value from rdkafkaSecrets.
 	RdkafkaSecrets map[string]plugins.Secret `json:"rdkafkaSecrets,omitempty"`
+	// Limit of memory the input can use for records that are not flushed yet, e.g. 50M.
+	// When the limit is reached, the input stops polling Kafka until the records are flushed.
+	// Only applies to memory buffering.
+	// +kubebuilder:validation:Pattern:="^\\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$"
+	MemBufLimit string `json:"memBufLimit,omitempty"`
+	// Buffering mechanism of the input, memory or filesystem, defaults to memory.
+	// Filesystem buffering requires storage.path to be set in the service.
+	// +kubebuilder:validation:Enum:=filesystem;memory
+	StorageType string `json:"storageType,omitempty"`
+	// Pause the input, so it stops polling Kafka, when the number of chunks loaded in memory reaches
+	// storage.max_chunks_up of the service. Only applies to filesystem buffering, defaults to off.
+	// +kubebuilder:validation:Enum:=on;off
+	PauseOnChunksOverlimit string `json:"pauseOnChunksOverlimit,omitempty"`
 }
 
 func (*Kafka) Name() string {
@@ -73,23 +88,13 @@ func (k *Kafka) Params(sl plugins.SecretLoader) (*params.KVs, error) {
 	plugins.InsertKVField(kvs, "enable_auto_commit", k.EnableAutoCommit)
 	plugins.InsertKVField(kvs, "threaded", k.Threaded)
 
-	rdkafka := k.Rdkafka
-	if len(k.RdkafkaSecrets) > 0 {
-		rdkafka = make(map[string]string, len(k.Rdkafka)+len(k.RdkafkaSecrets))
-		for name, value := range k.Rdkafka {
-			rdkafka[name] = value
-		}
-		for name, secret := range k.RdkafkaSecrets {
-			value, err := sl.LoadSecret(secret)
-			if err != nil {
-				return nil, fmt.Errorf("failed to load rdkafka property %q from secret: %w", name, err)
-			}
-			rdkafka[name] = value
-		}
+	if err := plugins.InsertKVRdkafka(kvs, k.Rdkafka, k.RdkafkaSecrets, sl); err != nil {
+		return nil, err
 	}
-	kvs.InsertStringMap(rdkafka, func(k, v string) (string, string) {
-		return fmt.Sprintf("rdkafka.%s", k), v
-	})
+
+	plugins.InsertKVString(kvs, "mem_buf_limit", k.MemBufLimit)
+	plugins.InsertKVString(kvs, "storage.type", k.StorageType)
+	plugins.InsertKVString(kvs, "storage.pause_on_chunks_overlimit", k.PauseOnChunksOverlimit)
 
 	return kvs, nil
 }

@@ -2,6 +2,7 @@ package plugins
 
 import (
 	"fmt"
+	"maps"
 
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins/params"
 )
@@ -32,5 +33,27 @@ func InsertKVSecret(kvs *params.KVs, key string, secret *Secret, sl SecretLoader
 		}
 		kvs.Insert(key, value)
 	}
+	return nil
+}
+
+// InsertKVRdkafka inserts librdkafka properties as rdkafka.<property> entries, sorted by property name.
+// The values of secrets are loaded through sl, and a property set in both properties and secrets
+// takes its value from secrets.
+func InsertKVRdkafka(kvs *params.KVs, properties map[string]string, secrets map[string]Secret, sl SecretLoader) error {
+	if len(secrets) > 0 {
+		merged := make(map[string]string, len(properties)+len(secrets))
+		maps.Copy(merged, properties)
+		for name, secret := range secrets {
+			value, err := sl.LoadSecret(secret)
+			if err != nil {
+				return fmt.Errorf("failed to load rdkafka property %q from secret: %w", name, err)
+			}
+			merged[name] = value
+		}
+		properties = merged
+	}
+	kvs.InsertStringMap(properties, func(k, v string) (string, string) {
+		return fmt.Sprintf("rdkafka.%s", k), v
+	})
 	return nil
 }

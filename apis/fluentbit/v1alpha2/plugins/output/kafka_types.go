@@ -100,23 +100,9 @@ func (k *Kafka) Params(sl plugins.SecretLoader) (*params.KVs, error) {
 		kvs.Insert("queue_full_retries", fmt.Sprint(*k.QueueFullRetries))
 	}
 
-	rdkafka := k.Rdkafka
-	if len(k.RdkafkaSecrets) > 0 {
-		rdkafka = make(map[string]string, len(k.Rdkafka)+len(k.RdkafkaSecrets))
-		for name, value := range k.Rdkafka {
-			rdkafka[name] = value
-		}
-		for name, secret := range k.RdkafkaSecrets {
-			value, err := sl.LoadSecret(secret)
-			if err != nil {
-				return nil, fmt.Errorf("failed to load rdkafka property %q from secret: %w", name, err)
-			}
-			rdkafka[name] = value
-		}
+	if err := plugins.InsertKVRdkafka(kvs, k.Rdkafka, k.RdkafkaSecrets, sl); err != nil {
+		return nil, err
 	}
-	kvs.InsertStringMap(rdkafka, func(k, v string) (string, string) {
-		return fmt.Sprintf("rdkafka.%s", k), v
-	})
 
 	if k.TotalLimitSize != "" {
 		kvs.Insert("storage.total_limit_size", k.TotalLimitSize)
