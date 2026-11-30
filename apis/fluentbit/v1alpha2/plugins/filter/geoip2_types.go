@@ -9,12 +9,12 @@ import (
 
 // +kubebuilder:object:generate:=true
 
-// The GeoIP2 Filter plugin looks up IP addresses of a record in a MaxMind GeoIP2 or GeoLite2 database <br />
+// The GeoIP2 Filter plugin looks up IP addresses of a record in an MMDB database, such as MaxMind GeoIP2 or GeoLite2, <br />
 // and appends the location information, such as the country or the city, to the record. <br />
 // **For full documentation, refer to https://docs.fluentbit.io/manual/pipeline/filters/geoip2-filter**
 type GeoIP2 struct {
 	plugins.CommonParams `json:",inline"`
-	// Path to the MaxMind database file (.mmdb), e.g. /fluent-bit/geoip/GeoLite2-City.mmdb.
+	// Path to the MMDB database file (.mmdb), e.g. /fluent-bit/geoip/GeoLite2-City.mmdb.
 	// The file can be mounted into the Fluent Bit pod with the volumes and volumeMounts of the FluentBit resource.
 	// +kubebuilder:validation:Required
 	// +kubebuilder:validation:MinLength=1
@@ -41,8 +41,9 @@ type GeoIP2Record struct {
 	// +kubebuilder:validation:Pattern:="^\\S+$"
 	LookupKey string `json:"lookupKey"`
 	// Path of the value in the database, written as %{path}, e.g. %{country.names.en} or %{location.latitude}.
-	// The path is at most 63 characters long.
-	// +kubebuilder:validation:Pattern:="^%\\{[^\\s}]{1,63}\\}$"
+	// The path is 1 to 63 printable ASCII characters long, without spaces.
+	// Fluent Bit splits it on dots into at most 9 segments, so any further dots stay in the last segment.
+	// +kubebuilder:validation:Pattern:="^%\\{[!-|~]{1,63}\\}$"
 	Value string `json:"value"`
 }
 

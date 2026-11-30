@@ -900,10 +900,11 @@ func TestClusterFilterList_Load_GeoIP2(t *testing.T) {
 						{
 							GeoIP2: &filter.GeoIP2{
 								Database:   "/fluent-bit/geoip/GeoLite2-City.mmdb",
-								LookupKeys: []string{"remote_addr"},
+								LookupKeys: []string{"remote_addr", "x_forwarded_for"},
 								Records: []filter.GeoIP2Record{
 									{Key: "country", LookupKey: "remote_addr", Value: "%{country.names.en}"},
 									{Key: "city", LookupKey: "remote_addr", Value: "%{city.names.en}"},
+									{Key: "client_country", LookupKey: "x_forwarded_for", Value: "%{country.iso_code}"},
 								},
 							},
 						},
@@ -920,8 +921,10 @@ func TestClusterFilterList_Load_GeoIP2(t *testing.T) {
     Match    nginx.*
     Database    /fluent-bit/geoip/GeoLite2-City.mmdb
     Lookup_Key    remote_addr
+    Lookup_Key    x_forwarded_for
     Record    country remote_addr %{country.names.en}
     Record    city remote_addr %{city.names.en}
+    Record    client_country x_forwarded_for %{country.iso_code}
 `))
 
 	clusterFilters, err = filters.LoadAsYaml(sl, 0)
@@ -930,9 +933,12 @@ func TestClusterFilterList_Load_GeoIP2(t *testing.T) {
   - name: geoip2
     match: "nginx.*"
     database: /fluent-bit/geoip/GeoLite2-City.mmdb
-    lookup_key: remote_addr
+    lookup_key:
+      - remote_addr
+      - x_forwarded_for
     record:
       - country remote_addr %{country.names.en}
       - city remote_addr %{city.names.en}
+      - client_country x_forwarded_for %{country.iso_code}
 `))
 }
