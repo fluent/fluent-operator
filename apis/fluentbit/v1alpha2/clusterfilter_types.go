@@ -85,6 +85,8 @@ type FilterItem struct {
 	Sysinfo *filter.Sysinfo `json:"sysinfo,omitempty"`
 	// TypeConverter defines a Type Converter Filter configuration.
 	TypeConverter *filter.TypeConverter `json:"typeConverter,omitempty"`
+	// GeoIP2 defines a GeoIP2 Filter configuration.
+	GeoIP2 *filter.GeoIP2 `json:"geoip2,omitempty"`
 	// CustomPlugin defines a Custom plugin configuration.
 	CustomPlugin *custom.CustomPlugin `json:"customPlugin,omitempty"`
 }

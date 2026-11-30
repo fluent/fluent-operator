@@ -290,6 +290,7 @@ Filter is the Schema for namespace level filter API
 | wasm | Wasm defines a Wasm configuration. | *[filter.Wasm](plugins/fluentbit/filter/wasm.md) |
 | sysinfo | Sysinfo defines a Sysinfo Filter configuration. | *[filter.Sysinfo](plugins/fluentbit/filter/sysinfo.md) |
 | typeConverter | TypeConverter defines a Type Converter Filter configuration. | *[filter.TypeConverter](plugins/fluentbit/filter/type_converter.md) |
+| geoip2 | GeoIP2 defines a GeoIP2 Filter configuration. | *[filter.GeoIP2](plugins/fluentbit/filter/geoip2.md) |
 | customPlugin | CustomPlugin defines a Custom plugin configuration. | *[custom.CustomPlugin](plugins/fluentbit/custom/custom_plugin.md) |
 
 [Back to TOC](#table-of-contents)
