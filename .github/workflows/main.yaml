@@ -107,7 +107,7 @@ jobs:
           cache-dependency-path: go.sum
 
       - name: Setup kubectl
-        uses: marcofranssen/setup-kubectl@592846f501f8cc24720a6d4538bbd7389ae1bae7 # v3.1.0
+        uses: marcofranssen/setup-kubectl@b6fe8e928176acfb5d3508c3739af20b245b64ae # v3.1.1
         with:
           kubectlVersion: ${{ env.KUBECTL_VERSION }}
 
