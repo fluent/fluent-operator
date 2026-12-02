@@ -1199,8 +1199,10 @@ spec:
                       type: object
                     elasticsearchDynamic:
                       description: |-
-                        out_es dynamic plugin (elasticsearch_dynamic). It takes the same parameters as elasticsearch,
-                        but host, port, index and logstash values can use placeholders like ${tag_parts[1]} or ${record['key']}.
+                        out_es dynamic plugin (elasticsearch_dynamic), only allowed in a ClusterOutput. It takes the same
+                        parameters as elasticsearch, but host, hosts, indexName and logstashPrefix can use placeholders like
+                        ${tag_parts[1]} or ${record['key']}. The plugin evaluates placeholders as Ruby, which is why a
+                        namespaced Output can't use it.
                       properties:
                         bulkMessageRequestThreshold:
                           description: |-
@@ -2975,6 +2977,9 @@ spec:
                   type: object
                 type: array
             type: object
+            x-kubernetes-validations:
+            - message: elasticsearchDynamic is only allowed in a ClusterOutput
+              rule: '!has(self.outputs) || self.outputs.all(o, !has(o.elasticsearchDynamic))'
           status:
             description: OutputStatus defines the observed state of Output
             type: object

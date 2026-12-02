@@ -35,8 +35,10 @@ type Output struct {
 	Elasticsearch *Elasticsearch `json:"elasticsearch,omitempty"`
 	// out_es datastreams plugin
 	ElasticsearchDataStream *ElasticsearchDataStream `json:"elasticsearchDataStream,omitempty"`
-	// out_es dynamic plugin (elasticsearch_dynamic). It takes the same parameters as elasticsearch,
-	// but host, port, index and logstash values can use placeholders like ${tag_parts[1]} or ${record['key']}.
+	// out_es dynamic plugin (elasticsearch_dynamic), only allowed in a ClusterOutput. It takes the same
+	// parameters as elasticsearch, but host, hosts, indexName and logstashPrefix can use placeholders like
+	// ${tag_parts[1]} or ${record['key']}. The plugin evaluates placeholders as Ruby, which is why a
+	// namespaced Output can't use it.
 	ElasticsearchDynamic *Elasticsearch `json:"elasticsearchDynamic,omitempty"`
 	// out_opensearch plugin
 	Opensearch *Opensearch `json:"opensearch,omitempty"`
