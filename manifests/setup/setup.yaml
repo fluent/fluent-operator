@@ -3103,6 +3103,36 @@ spec:
                       the tag will be overwritten by a value of the key.
                     type: string
                 type: object
+              processExporterMetrics:
+                description: ProcessExporterMetrics defines Process Exporter Metrics
+                  Input configuration.
+                properties:
+                  metrics:
+                    description: |-
+                      Comma separated list of the metric groups to collect, from
+                      cpu, io, memory, state, context_switches, fd, start_time, thread_wchan and thread.
+                      All of them are collected by default.
+                    type: string
+                  processExcludePattern:
+                    description: Regex of the process names to skip. Not set by default.
+                    type: string
+                  processIncludePattern:
+                    description: Regex of the process names to collect metrics for,
+                      default is all processes.
+                    type: string
+                  procfsPath:
+                    description: The mount point used to collect process information
+                      and metrics, default is /proc.
+                    type: string
+                  scrapeInterval:
+                    description: The rate at which metrics are collected from the
+                      host operating system, default is 5 seconds.
+                    type: string
+                  tag:
+                    description: Tag name associated to all records coming from this
+                      plugin.
+                    type: string
+                type: object
               processors:
                 description: Processors defines the processors configuration
                 type: object
