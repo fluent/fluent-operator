@@ -3,6 +3,13 @@
 ## [3.12.0](https://github.com/fluent/fluent-operator/compare/v3.11.0...v3.12.0) (2026-12-02)
 
 
+### Upgrade Notes
+
+* **rbac:** The operator now creates one ClusterRole per FluentBit, Collector and Fluentd instance (`fluent-operator-<component>-<name>`) instead of one shared ClusterRole per component ([#2094](https://github.com/fluent/fluent-operator/issues/2094)).
+  * If you manage the operator's RBAC yourself (`operator.rbac.create: false`, kustomize, etc.), give the operator `delete` on `clusterrolebindings` before upgrading. Otherwise reconciles fail.
+  * Rules added by hand to the old shared ClusterRoles (`fluent-operator-fluent-bit`, `fluent-operator-collector`, `fluent-operator-fluentd`) no longer apply. Move them to `spec.rbacRules`. The old roles can be deleted after upgrading.
+  * To roll back to an older operator, delete the instance ClusterRoleBindings first, since a binding's `roleRef` can't be changed.
+
 ### Features
 
 * **fluentbit:** add compress option to the forward output ([#2083](https://github.com/fluent/fluent-operator/issues/2083)) ([43c9b16](https://github.com/fluent/fluent-operator/commit/43c9b168aed53caaaa85aa2c093d8af96bccf6b6))
