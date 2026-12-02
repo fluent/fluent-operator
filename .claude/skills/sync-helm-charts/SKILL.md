@@ -27,7 +27,7 @@ doing it by hand.
 
 - The release tag and the previous tag exist locally: `git fetch upstream --tags`
   (the remote for fluent/fluent-operator may be named `upstream` or `origin`).
-- `helm` and `helm-docs` are installed. `uvx rumdl` is used for the markdown lint.
+- `helm`, `mise` (to run the helm-docs version CI uses) and `uvx` (for `rumdl`) are installed.
 - A fluent/helm-charts clone, usually `../helm-charts`, with a fork remote to push to. Ask the
   user where it is if it isn't there. Branch from the latest `main` of fluent/helm-charts:
 
@@ -94,17 +94,29 @@ per change, PR link at the end, and a `[vX.Y.Z]` release link at the bottom of t
 
 ## 6. Validate
 
-Run from the helm-charts checkout. These mirror its `Validate PR` workflow:
+Run from the helm-charts checkout. These mirror its `Validate PR` workflow.
+
+CI installs the **latest** helm-docs release, runs it over **every** chart, and fails if any
+file changes. A local helm-docs that is older or newer than the latest release renders the
+READMEs differently, so use the same version CI does:
 
 ```shell
+HELM_DOCS=$(gh release view -R norwoodj/helm-docs --json tagName -q .tagName | sed 's/^v//')
 for c in fluent-operator fluent-operator-fluent-bit-crds fluent-operator-fluentd-crds; do
   helm lint charts/$c && helm template t charts/$c > /dev/null
 done
-helm-docs --template-files=./_templates.gotmpl --template-files=./_chart-readme.md.gotmpl \
-  --chart-to-generate charts/fluent-operator,charts/fluent-operator-fluent-bit-crds,charts/fluent-operator-fluentd-crds
-git status --short   # helm-docs must not leave README changes unstaged
+# Run helm-docs on all charts, exactly as CI does.
+mise x "helm-docs@${HELM_DOCS}" -- helm-docs \
+  --template-files=./_templates.gotmpl --template-files=./_chart-readme.md.gotmpl
+git status --short
 uvx rumdl check charts/fluent-operator*
 ```
+
+After helm-docs, `git status` should list only files in the three fluent-operator charts. If
+READMEs of other charts change too, a new helm-docs release changed the output and `main` is
+out of date. CI will fail for every chart PR until those READMEs are regenerated. Tell the
+user and let them decide how to fix `main` (usually a separate PR that regenerates all
+READMEs). Don't commit other charts' READMEs in the fluent-operator PR.
 
 ## 7. Commit and open the PR
 
