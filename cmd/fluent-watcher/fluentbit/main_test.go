@@ -99,19 +99,27 @@ func publishVolume(t *testing.T, dir, version string) {
 
 	dataLink := filepath.Join(dir, dataLinkName)
 	oldTsDir, _ := os.Readlink(dataLink)
-	tmpLink := filepath.Join(dir, "..data_tmp")
-	if err := os.Symlink(".."+version, tmpLink); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.Rename(tmpLink, dataLink); err != nil {
-		t.Fatal(err)
-	}
+	switchDataLink(t, dir, version)
 
 	linkVisible(t, dir, testConfigName)
 	if oldTsDir != "" {
 		if err := os.RemoveAll(filepath.Join(dir, oldTsDir)); err != nil {
 			t.Fatal(err)
 		}
+	}
+}
+
+// switchDataLink performs kubelet's atomic publication of a staged volume version, before
+// creating any user-visible symlinks for new files.
+func switchDataLink(t *testing.T, dir, version string) {
+	t.Helper()
+
+	tmpLink := filepath.Join(dir, "..data_tmp")
+	if err := os.Symlink(".."+version, tmpLink); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Rename(tmpLink, filepath.Join(dir, dataLinkName)); err != nil {
+		t.Fatal(err)
 	}
 }
 
@@ -305,6 +313,19 @@ func (silentWatcher) Add(string) error              { return nil }
 func (silentWatcher) Remove(string) error           { return nil }
 func (silentWatcher) Close() error                  { return nil }
 
+type readySilentWatcher struct {
+	silentWatcher
+	ready chan struct{}
+}
+
+func (w *readySilentWatcher) Events() <-chan fsnotify.Event {
+	if w.ready != nil {
+		close(w.ready)
+		w.ready = nil
+	}
+	return nil
+}
+
 // In poll mode the target of "..data" is compared on every tick, a published version is found
 // without any event from the watcher.
 func TestWatchAndReloadComparesTheLinkTargetOnATick(t *testing.T) {
@@ -346,6 +367,60 @@ func TestWatchAndReloadComparesTheLinkTargetOnATick(t *testing.T) {
 	publishVolume(t, dir, "v2")
 	expectReload(t, reloads, "v2")
 	expectNoReload(t, reloads, 3*testReloadDelay)
+}
+
+// A newer generation can be published after the current generation's delay is armed but
+// before it expires. The stale timer must not reload the newer, incomplete generation.
+func TestWatchAndReloadRechecksGenerationAtDispatch(t *testing.T) {
+	dir := t.TempDir()
+	writeVolume(t, dir, "v1", "v1")
+	writeVolume(t, dir, "v2", "v2")
+	stageVolume(t, dir, "v3", "v3")
+	if err := os.WriteFile(filepath.Join(dir, "..v3", "new.lua"), []byte("script v3"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	ready := make(chan struct{})
+	ticks := make(chan time.Time)
+	opts := watchOptions{
+		dataLink:   findDataLink(dir),
+		generation: "..v1",
+		delay:      testReloadDelay,
+		tick:       ticks,
+		logger:     log.NewNopLogger(),
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	reloads := make(chan string, 1)
+	go func() {
+		defer close(done)
+		_ = watchAndReload(ctx, ctx, &readySilentWatcher{ready: ready}, opts, func() error {
+			content, err := os.ReadFile(filepath.Join(dir, "new.lua"))
+			if err != nil {
+				reloads <- "new.lua is missing"
+				return nil
+			}
+			reloads <- string(content)
+			return nil
+		})
+	}()
+	t.Cleanup(func() {
+		cancel()
+		<-done
+	})
+
+	// Startup observes v2 and arms its delay before entering select.
+	<-ready
+	switchDataLink(t, dir, "v3")
+
+	// No poll tick is delivered while v3's new file is missing. The v2 timer's dispatch
+	// must notice v3 itself, rather than signal Fluent Bit with an incomplete generation.
+	expectNoReload(t, reloads, 2*testReloadDelay)
+
+	linkVisible(t, dir, "new.lua")
+	ticks <- time.Now()
+	expectReload(t, reloads, "script v3")
+	expectNoReload(t, reloads, 2*testReloadDelay)
 }
 
 func TestWatchAndReloadCoalescesUpdatesInARow(t *testing.T) {
