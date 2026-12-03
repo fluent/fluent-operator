@@ -1,5 +1,18 @@
 # Change Log
 
+## [3.12.1](https://github.com/fluent/fluent-operator/compare/v3.12.0...v3.12.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ci:** avoid SIGPIPE in Fluent Bit tag check ([d9b331f](https://github.com/fluent/fluent-operator/commit/d9b331fd4dbaa0aa10ba2aff6dfad2ce995a9d4c))
+* **fluent-watcher:** reload fluent-bit after the config volume is switched ([#2140](https://github.com/fluent/fluent-operator/issues/2140)) ([e565523](https://github.com/fluent/fluent-operator/commit/e5655231f906ec27640fb4f3e7abecc81827f16d))
+
+
+### Dependencies
+
+* **deps:** Bump the k8s-io group across 1 directory with 3 updates ([ff3886b](https://github.com/fluent/fluent-operator/commit/ff3886b08083649e7ffcfe90be69eddbf0063193))
+
 ## [3.12.0](https://github.com/fluent/fluent-operator/compare/v3.11.0...v3.12.0) (2026-12-02)
 
 
