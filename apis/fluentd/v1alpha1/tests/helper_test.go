@@ -10,7 +10,6 @@ import (
 
 	. "github.com/onsi/gomega"
 	corev1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
 	fluentdv1alpha1 "github.com/fluent/fluent-operator/v3/apis/fluentd/v1alpha1"
 	"github.com/fluent/fluent-operator/v3/apis/fluentd/v1alpha1/plugins"
@@ -350,150 +349,98 @@ func Test_DuplicateRemovalCRSpecs(t *testing.T) {
 
 	clusterFilters := []fluentdv1alpha1.ClusterFilter{
 		{
-			TypeMeta: metav1.TypeMeta{
-				APIVersion: "fluentd.fluent.io/v1alpha1",
-				Kind:       "ClusterFilter",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name: "clusterfilter1",
-			},
-			Spec: fluentdv1alpha1.ClusterFilterSpec(filterspec1),
+			APIVersion: "fluentd.fluent.io/v1alpha1",
+			Kind:       "ClusterFilter",
+			Name:       "clusterfilter1",
+			Spec:       fluentdv1alpha1.ClusterFilterSpec(filterspec1),
 		},
 		{
-			TypeMeta: metav1.TypeMeta{
-				APIVersion: "fluentd.fluent.io/v1alpha1",
-				Kind:       "ClusterFilter",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name: "clusterfilter2",
-			},
-			Spec: fluentdv1alpha1.ClusterFilterSpec(filterspec2),
+			APIVersion: "fluentd.fluent.io/v1alpha1",
+			Kind:       "ClusterFilter",
+			Name:       "clusterfilter2",
+			Spec:       fluentdv1alpha1.ClusterFilterSpec(filterspec2),
 		},
 		{
-			TypeMeta: metav1.TypeMeta{
-				APIVersion: "fluentd.fluent.io/v1alpha1",
-				Kind:       "ClusterFilter",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name: "clusterfilter3",
-			},
-			Spec: fluentdv1alpha1.ClusterFilterSpec(filterspec3),
+			APIVersion: "fluentd.fluent.io/v1alpha1",
+			Kind:       "ClusterFilter",
+			Name:       "clusterfilter3",
+			Spec:       fluentdv1alpha1.ClusterFilterSpec(filterspec3),
 		},
 	}
 
 	clusterOutputs := []fluentdv1alpha1.ClusterOutput{
 		{
-			TypeMeta: metav1.TypeMeta{
-				APIVersion: "fluentd.fluent.io/v1alpha1",
-				Kind:       "ClusterOutput",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name: "clusteroutput1",
-			},
-			Spec: fluentdv1alpha1.ClusterOutputSpec(outputspec1),
+			APIVersion: "fluentd.fluent.io/v1alpha1",
+			Kind:       "ClusterOutput",
+			Name:       "clusteroutput1",
+			Spec:       fluentdv1alpha1.ClusterOutputSpec(outputspec1),
 		},
 		{
-			TypeMeta: metav1.TypeMeta{
-				APIVersion: "fluentd.fluent.io/v1alpha1",
-				Kind:       "ClusterOutput",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name: "clusteroutput2",
-			},
-			Spec: fluentdv1alpha1.ClusterOutputSpec(outputspec2),
+			APIVersion: "fluentd.fluent.io/v1alpha1",
+			Kind:       "ClusterOutput",
+			Name:       "clusteroutput2",
+			Spec:       fluentdv1alpha1.ClusterOutputSpec(outputspec2),
 		},
 		{
-			TypeMeta: metav1.TypeMeta{
-				APIVersion: "fluentd.fluent.io/v1alpha1",
-				Kind:       "ClusterOutput",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name: "clusteroutput3",
-			},
-			Spec: fluentdv1alpha1.ClusterOutputSpec(outputspec3),
+			APIVersion: "fluentd.fluent.io/v1alpha1",
+			Kind:       "ClusterOutput",
+			Name:       "clusteroutput3",
+			Spec:       fluentdv1alpha1.ClusterOutputSpec(outputspec3),
 		},
 	}
 
 	filters := []fluentdv1alpha1.Filter{
 		{
-			TypeMeta: metav1.TypeMeta{
-				APIVersion: "fluentd.fluent.io/v1alpha1",
-				Kind:       "Filter",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "filter1",
-				Namespace: "testnamespace",
-			},
-			Spec: filterspec1,
+			APIVersion: "fluentd.fluent.io/v1alpha1",
+			Kind:       "Filter",
+			Name:       "filter1",
+			Namespace:  "testnamespace",
+			Spec:       filterspec1,
 		},
 		{
-			TypeMeta: metav1.TypeMeta{
-				APIVersion: "fluentd.fluent.io/v1alpha1",
-				Kind:       "Filter",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "filter2",
-				Namespace: "testnamespace",
-			},
-			Spec: filterspec2,
+			APIVersion: "fluentd.fluent.io/v1alpha1",
+			Kind:       "Filter",
+			Name:       "filter2",
+			Namespace:  "testnamespace",
+			Spec:       filterspec2,
 		},
 		{
-			TypeMeta: metav1.TypeMeta{
-				APIVersion: "fluentd.fluent.io/v1alpha1",
-				Kind:       "Filter",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "filter3",
-				Namespace: "testnamespace",
-			},
-			Spec: filterspec3,
+			APIVersion: "fluentd.fluent.io/v1alpha1",
+			Kind:       "Filter",
+			Name:       "filter3",
+			Namespace:  "testnamespace",
+			Spec:       filterspec3,
 		},
 	}
 
 	outputs := []fluentdv1alpha1.Output{
 		{
-			TypeMeta: metav1.TypeMeta{
-				APIVersion: "fluentd.fluent.io/v1alpha1",
-				Kind:       "Output",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "output1",
-				Namespace: "testnamespace",
-			},
-			Spec: outputspec1,
+			APIVersion: "fluentd.fluent.io/v1alpha1",
+			Kind:       "Output",
+			Name:       "output1",
+			Namespace:  "testnamespace",
+			Spec:       outputspec1,
 		},
 		{
-			TypeMeta: metav1.TypeMeta{
-				APIVersion: "fluentd.fluent.io/v1alpha1",
-				Kind:       "Output",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "output2",
-				Namespace: "testnamespace",
-			},
-			Spec: outputspec2,
+			APIVersion: "fluentd.fluent.io/v1alpha1",
+			Kind:       "Output",
+			Name:       "output2",
+			Namespace:  "testnamespace",
+			Spec:       outputspec2,
 		},
 		{
-			TypeMeta: metav1.TypeMeta{
-				APIVersion: "fluentd.fluent.io/v1alpha1",
-				Kind:       "Output",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "output3",
-				Namespace: "testnamespace",
-			},
-			Spec: outputspec3,
+			APIVersion: "fluentd.fluent.io/v1alpha1",
+			Kind:       "Output",
+			Name:       "output3",
+			Namespace:  "testnamespace",
+			Spec:       outputspec3,
 		},
 	}
 
 	clustercfg := fluentdv1alpha1.ClusterFluentdConfig{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentd.fluent.io/v1alpha1",
-			Kind:       "ClusterFluentdConfig",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name: "clusterfluentdconfig0",
-		},
+		APIVersion: "fluentd.fluent.io/v1alpha1",
+		Kind:       "ClusterFluentdConfig",
+		Name:       "clusterfluentdconfig0",
 		Spec: fluentdv1alpha1.ClusterFluentdConfigSpec{
 			WatchedNamespaces: []string{"ns1", "ns2"},
 			WatchedLabels:     labels,
@@ -501,14 +448,10 @@ func Test_DuplicateRemovalCRSpecs(t *testing.T) {
 	}
 
 	cfg := fluentdv1alpha1.FluentdConfig{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentd.fluent.io/v1alpha1",
-			Kind:       "FluentdConfig",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "fluentdconfig0",
-			Namespace: "testnamespace",
-		},
+		APIVersion: "fluentd.fluent.io/v1alpha1",
+		Kind:       "FluentdConfig",
+		Name:       "fluentdconfig0",
+		Namespace:  "testnamespace",
 		Spec: fluentdv1alpha1.FluentdConfigSpec{
 			WatchedLabels: labels,
 		},

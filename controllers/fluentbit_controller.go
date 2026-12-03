@@ -318,20 +318,16 @@ func (r *FluentBitReconciler) delete(ctx context.Context, fb *fluentbitv1alpha2.
 	if r.Namespaced {
 		roleName, _, roleBindingName := operator.MakeScopedRBACNames(fb.Name)
 		role := rbacv1.Role{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      roleName,
-				Namespace: fb.Namespace,
-			},
+			Name:      roleName,
+			Namespace: fb.Namespace,
 		}
 		if err := r.Delete(ctx, &role); err != nil && !errors.IsNotFound(err) {
 			return err
 		}
 
 		rolebinding := rbacv1.RoleBinding{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      roleBindingName,
-				Namespace: fb.Namespace,
-			},
+			Name:      roleBindingName,
+			Namespace: fb.Namespace,
 		}
 		if err := r.Delete(ctx, &rolebinding); err != nil && !errors.IsNotFound(err) {
 			return err
@@ -340,20 +336,16 @@ func (r *FluentBitReconciler) delete(ctx context.Context, fb *fluentbitv1alpha2.
 	// TODO: clusterrole, clusterrolebinding
 
 	ds := appsv1.DaemonSet{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      fb.Name,
-			Namespace: fb.Namespace,
-		},
+		Name:      fb.Name,
+		Namespace: fb.Namespace,
 	}
 	if err := r.Delete(ctx, &ds); err != nil && !errors.IsNotFound(err) {
 		return err
 	}
 
 	svc := corev1.Service{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      fb.Name,
-			Namespace: fb.Namespace,
-		},
+		Name:      fb.Name,
+		Namespace: fb.Namespace,
 	}
 	if err := r.Delete(ctx, &svc); err != nil && !errors.IsNotFound(err) {
 		return err

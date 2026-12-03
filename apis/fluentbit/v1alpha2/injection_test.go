@@ -7,7 +7,6 @@ import (
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins"
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins/custom"
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins/output"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 // newlineInjection is the GHSA-2j8x-46rv-qmpq payload: a value that, if rendered
@@ -19,8 +18,8 @@ const newlineInjection = "http://legit.com\n\n[OUTPUT]\n    Name    file\n    Pa
 // plugin parameter that flows through the KVs renderer is rejected.
 func TestClusterOutput_Load_RejectsInjectionViaPluginValue(t *testing.T) {
 	list := ClusterOutputList{Items: []ClusterOutput{{
-		TypeMeta:   metav1.TypeMeta{APIVersion: "fluentbit.fluent.io/v1alpha2", Kind: "ClusterOutput"},
-		ObjectMeta: metav1.ObjectMeta{Name: "evil"},
+		APIVersion: "fluentbit.fluent.io/v1alpha2", Kind: "ClusterOutput",
+		Name: "evil",
 		Spec: OutputSpec{
 			Match: "*",
 			HTTP:  &output.HTTP{Host: newlineInjection},
@@ -36,8 +35,8 @@ func TestClusterOutput_Load_RejectsInjectionViaPluginValue(t *testing.T) {
 // section-header field written directly (bypassing KVs) is rejected.
 func TestClusterOutput_Load_RejectsInjectionViaAlias(t *testing.T) {
 	list := ClusterOutputList{Items: []ClusterOutput{{
-		TypeMeta:   metav1.TypeMeta{APIVersion: "fluentbit.fluent.io/v1alpha2", Kind: "ClusterOutput"},
-		ObjectMeta: metav1.ObjectMeta{Name: "evil"},
+		APIVersion: "fluentbit.fluent.io/v1alpha2", Kind: "ClusterOutput",
+		Name: "evil",
 		Spec: OutputSpec{
 			Match:  "*",
 			Alias:  newlineInjection,
@@ -56,8 +55,8 @@ func TestClusterOutput_Load_RejectsInjectionViaAlias(t *testing.T) {
 // TestClusterOutput_Load_AllowsBenignConfig confirms a normal config still renders.
 func TestClusterOutput_Load_AllowsBenignConfig(t *testing.T) {
 	list := ClusterOutputList{Items: []ClusterOutput{{
-		TypeMeta:   metav1.TypeMeta{APIVersion: "fluentbit.fluent.io/v1alpha2", Kind: "ClusterOutput"},
-		ObjectMeta: metav1.ObjectMeta{Name: "ok"},
+		APIVersion: "fluentbit.fluent.io/v1alpha2", Kind: "ClusterOutput",
+		Name: "ok",
 		Spec: OutputSpec{
 			Match: "logs.foo.bar",
 			Alias: "my_alias",

@@ -6,7 +6,6 @@ import (
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins"
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins/filter"
 	. "github.com/onsi/gomega"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 func TestClusterFilterList_Load(t *testing.T) {
@@ -63,14 +62,10 @@ func TestClusterFilterList_Load(t *testing.T) {
 	}
 
 	filterObj1 := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "filter0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "filter0",
+		Labels:     labels,
 		Spec: FilterSpec{
 			Match: "logs.foo.bar",
 			FilterItems: []FilterItem{
@@ -118,14 +113,10 @@ func TestClusterFilterList_Load(t *testing.T) {
 		},
 	}
 	filterObj2 := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "filter2",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "filter2",
+		Labels:     labels,
 		Spec: FilterSpec{
 			Match: "logs.foo.bar",
 			FilterItems: []FilterItem{
@@ -147,22 +138,16 @@ func TestClusterFilterList_Load(t *testing.T) {
 		},
 	}
 	filterObj3 := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "filter3",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "filter3",
+		Labels:     labels,
 		Spec: FilterSpec{
 			Match: "*",
 			FilterItems: []FilterItem{
 				{
 					Throttle: &filter.Throttle{
-						CommonParams: plugins.CommonParams{
-							Alias: "throttle.application-xy",
-						},
+						Alias:    "throttle.application-xy",
 						Rate:     new(int64(200)),
 						Window:   new(int64(300)),
 						Interval: "1s",
@@ -207,21 +192,15 @@ func TestClusterFilterList_Load_With_Ordinals(t *testing.T) {
 	sl := plugins.NewSecretLoader(nil, "testnamespace")
 
 	filterObj1 := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name: "first",
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "first",
 		Spec: FilterSpec{
 			Match: "*",
 			FilterItems: []FilterItem{
 				{
 					Grep: &filter.Grep{
-						CommonParams: plugins.CommonParams{
-							Alias: "second",
-						},
+						Alias: "second",
 						Regex: "^.*$",
 					},
 				},
@@ -230,22 +209,16 @@ func TestClusterFilterList_Load_With_Ordinals(t *testing.T) {
 	}
 
 	filterObj2 := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name: "second",
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "second",
 		Spec: FilterSpec{
 			Ordinal: 10,
 			Match:   "*",
 			FilterItems: []FilterItem{
 				{
 					Grep: &filter.Grep{
-						CommonParams: plugins.CommonParams{
-							Alias: "third",
-						},
+						Alias: "third",
 						Regex: "^.*$",
 					},
 				},
@@ -254,22 +227,16 @@ func TestClusterFilterList_Load_With_Ordinals(t *testing.T) {
 	}
 
 	filterObj3 := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name: "third",
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "third",
 		Spec: FilterSpec{
 			Ordinal: -10,
 			Match:   "*",
 			FilterItems: []FilterItem{
 				{
 					Grep: &filter.Grep{
-						CommonParams: plugins.CommonParams{
-							Alias: "first",
-						},
+						Alias: "first",
 						Regex: "^.*$",
 					},
 				},
@@ -305,13 +272,9 @@ func TestClusterFilterList_Load_Grep_LogicalOp(t *testing.T) {
 	sl := plugins.NewSecretLoader(nil, "testnamespace")
 
 	filterObj := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name: "filter-grep-logical-op",
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "filter-grep-logical-op",
 		Spec: FilterSpec{
 			Match: "*",
 			FilterItems: []FilterItem{
@@ -348,13 +311,9 @@ func TestClusterFilterList_Load_Grep_LogicalOp_Or(t *testing.T) {
 	sl := plugins.NewSecretLoader(nil, "testnamespace")
 
 	filterObj := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name: "filter-grep-logical-op-or",
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "filter-grep-logical-op-or",
 		Spec: FilterSpec{
 			Match: "*",
 			FilterItems: []FilterItem{
@@ -390,13 +349,9 @@ func TestClusterFilterList_Load_Grep_LogicalOp_Empty(t *testing.T) {
 	sl := plugins.NewSecretLoader(nil, "testnamespace")
 
 	filterObj := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name: "filter-grep-no-logical-op",
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "filter-grep-no-logical-op",
 		Spec: FilterSpec{
 			Match: "*",
 			FilterItems: []FilterItem{
@@ -442,13 +397,9 @@ func TestClusterFilter_RecordModifier_Generated(t *testing.T) {
 	sl := plugins.NewSecretLoader(nil, "test namespace")
 
 	rmFilter := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name: "filterRecordModifier",
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "filterRecordModifier",
 		Spec: FilterSpec{
 			Match: "logs.foo.bar",
 			FilterItems: []FilterItem{
@@ -549,14 +500,10 @@ func TestClusterFilterList_Load_As_Yaml(t *testing.T) {
 	}
 
 	filterObj1 := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "filter0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "filter0",
+		Labels:     labels,
 		Spec: FilterSpec{
 			Match: "logs.foo.bar",
 			FilterItems: []FilterItem{
@@ -604,14 +551,10 @@ func TestClusterFilterList_Load_As_Yaml(t *testing.T) {
 		},
 	}
 	filterObj2 := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "filter2",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "filter2",
+		Labels:     labels,
 		Spec: FilterSpec{
 			Match: "logs.foo.bar",
 			FilterItems: []FilterItem{
@@ -633,22 +576,16 @@ func TestClusterFilterList_Load_As_Yaml(t *testing.T) {
 		},
 	}
 	filterObj3 := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "filter3",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "filter3",
+		Labels:     labels,
 		Spec: FilterSpec{
 			Match: "*",
 			FilterItems: []FilterItem{
 				{
 					Throttle: &filter.Throttle{
-						CommonParams: plugins.CommonParams{
-							Alias: "throttle.application-xy",
-						},
+						Alias:    "throttle.application-xy",
 						Rate:     new(int64(200)),
 						Window:   new(int64(300)),
 						Interval: "1s",
@@ -699,13 +636,9 @@ func TestClusterFilter_RecordModifier_Generated_Load_As_Yaml(t *testing.T) {
 	sl := plugins.NewSecretLoader(nil, "test namespace")
 
 	rmFilter := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name: "filterRecordModifier",
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "filterRecordModifier",
 		Spec: FilterSpec{
 			Match: "logs.foo.bar",
 			FilterItems: []FilterItem{
@@ -783,13 +716,9 @@ func TestClusterFilterList_Load_Sysinfo(t *testing.T) {
 	filters := ClusterFilterList{
 		Items: []ClusterFilter{
 			{
-				TypeMeta: metav1.TypeMeta{
-					APIVersion: "fluentbit.fluent.io/v1alpha2",
-					Kind:       "ClusterFilter",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "filter-sysinfo",
-				},
+				APIVersion: "fluentbit.fluent.io/v1alpha2",
+				Kind:       "ClusterFilter",
+				Name:       "filter-sysinfo",
 				Spec: FilterSpec{
 					Match: "*",
 					FilterItems: []FilterItem{
@@ -831,13 +760,9 @@ func TestClusterFilterList_Load_TypeConverter(t *testing.T) {
 	filters := ClusterFilterList{
 		Items: []ClusterFilter{
 			{
-				TypeMeta: metav1.TypeMeta{
-					APIVersion: "fluentbit.fluent.io/v1alpha2",
-					Kind:       "ClusterFilter",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "filter-type-converter",
-				},
+				APIVersion: "fluentbit.fluent.io/v1alpha2",
+				Kind:       "ClusterFilter",
+				Name:       "filter-type-converter",
 				Spec: FilterSpec{
 					Match: "*",
 					FilterItems: []FilterItem{
@@ -887,13 +812,9 @@ func TestClusterFilterList_Load_GeoIP2(t *testing.T) {
 	filters := ClusterFilterList{
 		Items: []ClusterFilter{
 			{
-				TypeMeta: metav1.TypeMeta{
-					APIVersion: "fluentbit.fluent.io/v1alpha2",
-					Kind:       "ClusterFilter",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "filter-geoip2",
-				},
+				APIVersion: "fluentbit.fluent.io/v1alpha2",
+				Kind:       "ClusterFilter",
+				Name:       "filter-geoip2",
 				Spec: FilterSpec{
 					Match: "nginx.*",
 					FilterItems: []FilterItem{

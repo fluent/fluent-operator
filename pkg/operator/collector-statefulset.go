@@ -23,11 +23,9 @@ func MakefbStatefulset(co fluentbitv1alpha2.Collector) *appsv1.StatefulSet {
 	}
 
 	sts := appsv1.StatefulSet{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      co.Name,
-			Namespace: co.Namespace,
-			Labels:    co.Labels,
-		},
+		Name:      co.Name,
+		Namespace: co.Namespace,
+		Labels:    co.Labels,
 		Spec: appsv1.StatefulSetSpec{
 			Replicas: &replicas,
 			Selector: &metav1.LabelSelector{
@@ -46,10 +44,8 @@ func MakefbStatefulset(co fluentbitv1alpha2.Collector) *appsv1.StatefulSet {
 					Volumes: []corev1.Volume{
 						{
 							Name: "config",
-							VolumeSource: corev1.VolumeSource{
-								Secret: &corev1.SecretVolumeSource{
-									SecretName: co.Spec.FluentBitConfigName,
-								},
+							Secret: &corev1.SecretVolumeSource{
+								SecretName: co.Spec.FluentBitConfigName,
 							},
 						},
 					},
@@ -133,10 +129,8 @@ func MakefbStatefulset(co fluentbitv1alpha2.Collector) *appsv1.StatefulSet {
 	for _, secret := range co.Spec.Secrets {
 		specTemplateSpec.Volumes = append(specTemplateSpec.Volumes, corev1.Volume{
 			Name: secret,
-			VolumeSource: corev1.VolumeSource{
-				Secret: &corev1.SecretVolumeSource{
-					SecretName: secret,
-				},
+			Secret: &corev1.SecretVolumeSource{
+				SecretName: secret,
 			},
 		})
 		specTemplateSpec.Containers[0].VolumeMounts = append(specTemplateSpec.Containers[0].VolumeMounts, corev1.VolumeMount{
@@ -164,11 +158,9 @@ func MakeFluentbitPVC(co fluentbitv1alpha2.Collector) corev1.PersistentVolumeCla
 	bufferPvc := bufferStorage.Spec
 
 	pvc := corev1.PersistentVolumeClaim{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      fmt.Sprintf("%s-buffer-pvc", co.Name),
-			Namespace: co.Namespace,
-			Labels:    co.Labels,
-		},
+		Name:      fmt.Sprintf("%s-buffer-pvc", co.Name),
+		Namespace: co.Namespace,
+		Labels:    co.Labels,
 		Spec: corev1.PersistentVolumeClaimSpec{
 			AccessModes:      bufferPvc.AccessModes,
 			Resources:        bufferPvc.Resources,
@@ -190,11 +182,9 @@ func makeDefaultFluentbitPVC(co fluentbitv1alpha2.Collector) corev1.PersistentVo
 	fsmode := corev1.PersistentVolumeFilesystem
 
 	pvc := corev1.PersistentVolumeClaim{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      fmt.Sprintf("%s-buffer-pvc", co.Name),
-			Namespace: co.Namespace,
-			Labels:    co.Labels,
-		},
+		Name:      fmt.Sprintf("%s-buffer-pvc", co.Name),
+		Namespace: co.Namespace,
+		Labels:    co.Labels,
 		Spec: corev1.PersistentVolumeClaimSpec{
 			AccessModes: []corev1.PersistentVolumeAccessMode{corev1.ReadWriteOnce},
 			Resources:   r,

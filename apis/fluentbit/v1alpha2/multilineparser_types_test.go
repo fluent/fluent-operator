@@ -5,7 +5,6 @@ import (
 
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins"
 	. "github.com/onsi/gomega"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 var multilineParserExpected = `[MULTILINE_PARSER]
@@ -30,27 +29,19 @@ func TestMultilineParserList_Load(t *testing.T) {
 	}
 
 	goMultilineParser := &MultilineParser{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "MultilineParser",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "multilineparser_test0",
-			Labels: labels,
-		},
-		Spec: multilineParserSpec,
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "MultilineParser",
+		Name:       "multilineparser_test0",
+		Labels:     labels,
+		Spec:       multilineParserSpec,
 	}
 
 	customMultilineParser := &MultilineParser{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "MultilineParser",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "multilineparser_test1",
-			Labels: labels,
-		},
-		Spec: spec,
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "MultilineParser",
+		Name:       "multilineparser_test1",
+		Labels:     labels,
+		Spec:       spec,
 	}
 
 	multilineparsers := MultilineParserList{

@@ -2,7 +2,6 @@ package operator
 
 import (
 	corev1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/util/intstr"
 
 	fluentdv1alpha1 "github.com/fluent/fluent-operator/v3/apis/fluentd/v1alpha1"
@@ -40,11 +39,9 @@ func MakeFluentdService(fd fluentdv1alpha1.Fluentd) *corev1.Service {
 	}
 
 	svc := corev1.Service{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      name,
-			Namespace: fd.Namespace,
-			Labels:    labels,
-		},
+		Name:      name,
+		Namespace: fd.Namespace,
+		Labels:    labels,
 		Spec: corev1.ServiceSpec{
 			Selector: labels,
 			Type:     serviceType,

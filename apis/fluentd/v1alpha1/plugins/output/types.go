@@ -123,9 +123,7 @@ func (o *Output) Params(loader plugins.SecretLoader) (*params.PluginStore, error
 		// kafka format section can not be empty
 		if o.Format == nil {
 			o.Format = &common.Format{
-				FormatCommon: common.FormatCommon{
-					Type: &params.DefaultFormatType,
-				},
+				Type: &params.DefaultFormatType,
 			}
 			child, _ := o.Format.Params(loader)
 			ps.InsertChilds(child)

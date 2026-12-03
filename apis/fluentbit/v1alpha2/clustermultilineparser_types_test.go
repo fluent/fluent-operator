@@ -6,7 +6,6 @@ import (
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins"
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins/multilineparser"
 	. "github.com/onsi/gomega"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 var clusterMultilineParserExpected = `[MULTILINE_PARSER]
@@ -56,27 +55,19 @@ func TestClusterMultilineParserList_Load(t *testing.T) {
 	}
 
 	goMultilineParser := &ClusterMultilineParser{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterMultilineParser",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "clustermultilineparser_test0",
-			Labels: labels,
-		},
-		Spec: multilineParserSpec,
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterMultilineParser",
+		Name:       "clustermultilineparser_test0",
+		Labels:     labels,
+		Spec:       multilineParserSpec,
 	}
 
 	customMultilineParser := &ClusterMultilineParser{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterMultilineParser",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "clustermultilineparser_test1",
-			Labels: labels,
-		},
-		Spec: spec,
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterMultilineParser",
+		Name:       "clustermultilineparser_test1",
+		Labels:     labels,
+		Spec:       spec,
 	}
 
 	clustermultilineparsers := ClusterMultilineParserList{

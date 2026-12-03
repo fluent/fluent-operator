@@ -55,9 +55,7 @@ var _ = Describe("Fluentd E2E Deployment Test", func() {
 			// Generate a unique namespace using crypto/rand for true isolation
 			namespace = fmt.Sprintf("fluentd-e2e-%s", generateRandomID())
 			ns := &corev1.Namespace{
-				ObjectMeta: metav1.ObjectMeta{
-					Name: namespace,
-				},
+				Name: namespace,
 			}
 			// Handle case where namespace might already exist from crashed previous run
 			err := k8sClient.Create(ctx, ns)
@@ -67,13 +65,11 @@ var _ = Describe("Fluentd E2E Deployment Test", func() {
 
 			// Create Fluentd CR with proper GlobalInputs type
 			fluentdCR = &fluentdv1alpha1.Fluentd{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      "fluentd-instance",
-					Namespace: namespace,
-					Labels: map[string]string{
-						"app.kubernetes.io/name":     "fluentd",
-						"app.kubernetes.io/instance": "fluentd-instance",
-					},
+				Name:      "fluentd-instance",
+				Namespace: namespace,
+				Labels: map[string]string{
+					"app.kubernetes.io/name":     "fluentd",
+					"app.kubernetes.io/instance": "fluentd-instance",
 				},
 				Spec: fluentdv1alpha1.FluentdSpec{
 					Replicas: new(int32(1)),
@@ -101,11 +97,9 @@ var _ = Describe("Fluentd E2E Deployment Test", func() {
 
 			// Create a ClusterOutput for stdout (minimal working config)
 			clusterOutput = &fluentdv1alpha1.ClusterOutput{
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "fluentd-output-stdout",
-					Labels: map[string]string{
-						"output.fluentd.fluent.io/enabled": "true",
-					},
+				Name: "fluentd-output-stdout",
+				Labels: map[string]string{
+					"output.fluentd.fluent.io/enabled": "true",
 				},
 				Spec: fluentdv1alpha1.ClusterOutputSpec{
 					Outputs: []output.Output{
@@ -118,12 +112,10 @@ var _ = Describe("Fluentd E2E Deployment Test", func() {
 
 			// Create FluentdConfig to wire everything together
 			fluentdConfig = &fluentdv1alpha1.FluentdConfig{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      "fluentd-config",
-					Namespace: namespace,
-					Labels: map[string]string{
-						"config.fluentd.fluent.io/enabled": "true",
-					},
+				Name:      "fluentd-config",
+				Namespace: namespace,
+				Labels: map[string]string{
+					"config.fluentd.fluent.io/enabled": "true",
 				},
 				Spec: fluentdv1alpha1.FluentdConfigSpec{
 					ClusterOutputSelector: &metav1.LabelSelector{
@@ -163,7 +155,7 @@ var _ = Describe("Fluentd E2E Deployment Test", func() {
 				}
 
 				// Delete namespace and wait for it to be gone
-				ns := &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: namespace}}
+				ns := &corev1.Namespace{Name: namespace}
 				_ = client.IgnoreNotFound(k8sClient.Delete(cleanupCtx, ns))
 				Eventually(func() bool {
 					err := k8sClient.Get(cleanupCtx, types.NamespacedName{Name: namespace}, &corev1.Namespace{})
