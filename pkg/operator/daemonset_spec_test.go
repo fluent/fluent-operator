@@ -5,7 +5,6 @@ import (
 
 	. "github.com/onsi/gomega"
 	corev1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
 	fluentbitv1alpha2 "github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2"
 )
@@ -13,15 +12,13 @@ import (
 const testLogPath = "/var/lib/docker/containers"
 
 func secretVolume(name, secretName string) corev1.Volume {
-	return corev1.Volume{Name: name, VolumeSource: corev1.VolumeSource{
-		Secret: &corev1.SecretVolumeSource{SecretName: secretName},
-	}}
+	return corev1.Volume{Name: name,
+		Secret: &corev1.SecretVolumeSource{SecretName: secretName}}
 }
 
 func hostPathVolume(name, path string) corev1.Volume {
-	return corev1.Volume{Name: name, VolumeSource: corev1.VolumeSource{
-		HostPath: &corev1.HostPathVolumeSource{Path: path},
-	}}
+	return corev1.Volume{Name: name,
+		HostPath: &corev1.HostPathVolumeSource{Path: path}}
 }
 
 func TestMakeDaemonSetDefaultVolumes(t *testing.T) {
@@ -66,10 +63,9 @@ func TestMakeDaemonSetInternalMountPropagation(t *testing.T) {
 
 func TestMakeDaemonSetCustomVolumes(t *testing.T) {
 	customVolumes := []corev1.Volume{
-		{Name: "pvc-volume", VolumeSource: corev1.VolumeSource{
-			PersistentVolumeClaim: &corev1.PersistentVolumeClaimVolumeSource{ClaimName: "pvc"},
-		}},
-		{Name: "emptydir-volume", VolumeSource: corev1.VolumeSource{EmptyDir: &corev1.EmptyDirVolumeSource{}}},
+		{Name: "pvc-volume",
+			PersistentVolumeClaim: &corev1.PersistentVolumeClaimVolumeSource{ClaimName: "pvc"}},
+		{Name: "emptydir-volume", EmptyDir: &corev1.EmptyDirVolumeSource{}},
 	}
 	customVolumeMounts := []corev1.VolumeMount{
 		{Name: "pvc-volume", MountPath: "/mnt/pvc"},
@@ -139,7 +135,7 @@ func TestMakeDaemonSetPositionDBAndSecrets(t *testing.T) {
 func TestMakeDaemonSetLabels(t *testing.T) {
 	g := NewWithT(t)
 	fb := fluentbitv1alpha2.FluentBit{
-		ObjectMeta: metav1.ObjectMeta{Labels: map[string]string{"from": "metadata"}},
+		Labels: map[string]string{"from": "metadata"},
 	}
 
 	// Without spec.labels the labels of the FluentBit resource are used.

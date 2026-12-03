@@ -58,12 +58,10 @@ func MakeStatefulSet(fd fluentdv1alpha1.Fluentd) *appsv1.StatefulSet {
 	defaultFsGroup := DefaultFsGroup
 
 	sts := appsv1.StatefulSet{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:        fd.Name,
-			Namespace:   fd.Namespace,
-			Labels:      labels,
-			Annotations: makeFluentdWorkloadAnnotations(fd),
-		},
+		Name:        fd.Name,
+		Namespace:   fd.Namespace,
+		Labels:      labels,
+		Annotations: makeFluentdWorkloadAnnotations(fd),
 		Spec: appsv1.StatefulSetSpec{
 			Replicas: &replicas,
 			Selector: &metav1.LabelSelector{
@@ -82,10 +80,8 @@ func MakeStatefulSet(fd fluentdv1alpha1.Fluentd) *appsv1.StatefulSet {
 					Volumes: []corev1.Volume{
 						{
 							Name: SecretVolName,
-							VolumeSource: corev1.VolumeSource{
-								Secret: &corev1.SecretVolumeSource{
-									SecretName: fmt.Sprintf("%s-config", fd.Name),
-								},
+							Secret: &corev1.SecretVolumeSource{
+								SecretName: fmt.Sprintf("%s-config", fd.Name),
 							},
 						},
 					},

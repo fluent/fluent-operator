@@ -6,7 +6,6 @@ import (
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins"
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins/output"
 	. "github.com/onsi/gomega"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 var (
@@ -138,14 +137,10 @@ func TestClusterOutputList_Load(t *testing.T) {
 	}
 
 	syslogOut := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "syslog_output0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "syslog_output0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_syslog_alias",
 			Match: "logs.foo.bar",
@@ -171,14 +166,10 @@ func TestClusterOutputList_Load(t *testing.T) {
 	}
 
 	httpOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "http_output_0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "http_output_0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_http_alias",
 			Match: "logs.foo.bar",
@@ -198,14 +189,10 @@ func TestClusterOutputList_Load(t *testing.T) {
 	}
 
 	openSearchOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "opensearch_output_0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "opensearch_output_0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_opensearch_alias",
 			Match: "*",
@@ -223,14 +210,10 @@ func TestClusterOutputList_Load(t *testing.T) {
 	addLabels["app"] = "fluent-bit"
 	addLabels["color"] = "blue"
 	prometheusRemoteWriteOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "prometheus_remote_write_output_0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "prometheus_remote_write_output_0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_prometheus_remote_write_alias",
 			Match: "logs.foo.bar",
@@ -278,14 +261,10 @@ func TestClusterOutputList_Load_As_Yaml(t *testing.T) {
 	}
 
 	syslogOut := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "syslog_output0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "syslog_output0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_syslog_alias",
 			Match: "logs.foo.bar",
@@ -311,14 +290,10 @@ func TestClusterOutputList_Load_As_Yaml(t *testing.T) {
 	}
 
 	httpOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "http_output_0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "http_output_0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_http_alias",
 			Match: "logs.foo.bar",
@@ -338,14 +313,10 @@ func TestClusterOutputList_Load_As_Yaml(t *testing.T) {
 	}
 
 	openSearchOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "opensearch_output_0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "opensearch_output_0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_opensearch_alias",
 			Match: "*",
@@ -363,14 +334,10 @@ func TestClusterOutputList_Load_As_Yaml(t *testing.T) {
 	addLabels["app"] = "fluent-bit"
 	addLabels["color"] = "blue"
 	prometheusRemoteWriteOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "prometheus_remote_write_output_0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "prometheus_remote_write_output_0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_prometheus_remote_write_alias",
 			Match: "logs.foo.bar",
@@ -389,14 +356,11 @@ func TestClusterOutputList_Load_As_Yaml(t *testing.T) {
 			},
 		},
 	}
-	nullOutput := ClusterOutput{TypeMeta: metav1.TypeMeta{
+	nullOutput := ClusterOutput{
 		APIVersion: "fluentbit.fluent.io/v1alpha2",
 		Kind:       "ClusterOutput",
-	},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "null",
-			Labels: labels,
-		},
+		Name:       "null",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Match: "*",
 			Null:  &output.Null{},
@@ -422,13 +386,9 @@ func TestLokiOutputWithStructuredMetadata_Load(t *testing.T) {
 	sl := plugins.NewSecretLoader(nil, "testnamespace")
 
 	lokiOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name: "loki_output_with_metadata",
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "loki_output_with_metadata",
 		Spec: OutputSpec{
 			Match: "kube.*",
 			Loki: &output.Loki{
@@ -475,13 +435,9 @@ func TestLokiOutputWithStructuredMetadata_LoadAsYaml(t *testing.T) {
 	sl := plugins.NewSecretLoader(nil, "testnamespace")
 
 	lokiOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name: "loki_output_with_metadata",
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "loki_output_with_metadata",
 		Spec: OutputSpec{
 			Match: "kube.*",
 			Loki: &output.Loki{
@@ -529,7 +485,7 @@ func TestForwardOutput_RetainMetadataInForwardMode(t *testing.T) {
 
 	// nil: field should be omitted
 	nilOut := ClusterOutputList{Items: []ClusterOutput{{
-		ObjectMeta: metav1.ObjectMeta{Name: "fwd-nil"},
+		Name: "fwd-nil",
 		Spec: OutputSpec{
 			Match:   "kube.*",
 			Forward: &output.Forward{Host: "fluentd.svc", Port: new(int32(24224))},
@@ -541,7 +497,7 @@ func TestForwardOutput_RetainMetadataInForwardMode(t *testing.T) {
 
 	// false: field should be rendered as false
 	falseOut := ClusterOutputList{Items: []ClusterOutput{{
-		ObjectMeta: metav1.ObjectMeta{Name: "fwd-false"},
+		Name: "fwd-false",
 		Spec: OutputSpec{
 			Match: "kube.*",
 			Forward: &output.Forward{
@@ -557,7 +513,7 @@ func TestForwardOutput_RetainMetadataInForwardMode(t *testing.T) {
 
 	// true: field should be rendered as true
 	trueOut := ClusterOutputList{Items: []ClusterOutput{{
-		ObjectMeta: metav1.ObjectMeta{Name: "fwd-true"},
+		Name: "fwd-true",
 		Spec: OutputSpec{
 			Match: "kube.*",
 			Forward: &output.Forward{
@@ -575,13 +531,9 @@ func TestForwardOutput_RetainMetadataInForwardMode(t *testing.T) {
 func httpOutputWithWorkers() ClusterOutputList {
 	return ClusterOutputList{
 		Items: []ClusterOutput{{
-			TypeMeta: metav1.TypeMeta{
-				APIVersion: "fluentbit.fluent.io/v1alpha2",
-				Kind:       "ClusterOutput",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name: "http_output_with_workers",
-			},
+			APIVersion: "fluentbit.fluent.io/v1alpha2",
+			Kind:       "ClusterOutput",
+			Name:       "http_output_with_workers",
 			Spec: OutputSpec{
 				MatchRegex: "app.*",
 				RetryLimit: "8",

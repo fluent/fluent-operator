@@ -35,7 +35,7 @@ var (
 	logger       log.Logger
 	cmd          *exec.Cmd
 	mutex        sync.Mutex
-	restartTimes int32
+	restartTimes atomic.Int32
 	timerCtx     context.Context
 	timerCancel  context.CancelFunc
 )
@@ -226,7 +226,7 @@ func wait() error {
 	// Once the fluentd has executed for 10 minutes without any problems,
 	// it should resets the restart backoff timer.
 	if time.Since(startTime) >= ResetTime {
-		atomic.StoreInt32(&restartTimes, 0)
+		restartTimes.Store(0)
 	}
 
 	mutex.Lock()
@@ -237,10 +237,7 @@ func wait() error {
 
 func backoff() {
 
-	delayTime := time.Duration(math.Pow(2, float64(atomic.LoadInt32(&restartTimes)))) * time.Second
-	if delayTime >= MaxDelayTime {
-		delayTime = MaxDelayTime
-	}
+	delayTime := min(time.Duration(math.Pow(2, float64(restartTimes.Load())))*time.Second, MaxDelayTime)
 
 	_ = level.Info(logger).Log("msg", "backoff", "delay", delayTime)
 
@@ -253,13 +250,13 @@ func backoff() {
 	case <-timerCtx.Done():
 		_ = level.Info(logger).Log("msg", "context cancel", "actual", time.Since(startTime), "expected", delayTime)
 
-		atomic.StoreInt32(&restartTimes, 0)
+		restartTimes.Store(0)
 
 		return
 	case <-timer.C:
 		_ = level.Info(logger).Log("msg", "backoff timer done", "actual", time.Since(startTime), "expected", delayTime)
 
-		atomic.AddInt32(&restartTimes, 1)
+		restartTimes.Add(1)
 
 		return
 	}
@@ -296,5 +293,5 @@ func reloadOrStop() {
 
 func resetTimer() {
 	timerCancel()
-	atomic.StoreInt32(&restartTimes, 0)
+	restartTimes.Store(0)
 }

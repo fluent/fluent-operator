@@ -69,10 +69,8 @@ func (r *FluentdReconciler) handleFinalizer(ctx context.Context, instance *fluen
 
 func (r *FluentdReconciler) delete(ctx context.Context, fd *fluentdv1alpha1.Fluentd) error {
 	sa := corev1.ServiceAccount{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      fd.Name,
-			Namespace: fd.Namespace,
-		},
+		Name:      fd.Name,
+		Namespace: fd.Namespace,
 	}
 	if err := r.Delete(ctx, &sa); err != nil && !errors.IsNotFound(err) {
 		return err
@@ -80,30 +78,24 @@ func (r *FluentdReconciler) delete(ctx context.Context, fd *fluentdv1alpha1.Flue
 	// TODO: clusterrole, clusterrolebinding
 
 	sts := appsv1.StatefulSet{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      fd.Name,
-			Namespace: fd.Namespace,
-		},
+		Name:      fd.Name,
+		Namespace: fd.Namespace,
 	}
 	if err := r.Delete(ctx, &sts); err != nil && !errors.IsNotFound(err) {
 		return err
 	}
 
 	ds := appsv1.DaemonSet{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      fd.Name,
-			Namespace: fd.Namespace,
-		},
+		Name:      fd.Name,
+		Namespace: fd.Namespace,
 	}
 	if err := r.Delete(ctx, &ds); err != nil && !errors.IsNotFound(err) {
 		return err
 	}
 
 	svc := corev1.Service{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      fd.Name,
-			Namespace: fd.Namespace,
-		},
+		Name:      fd.Name,
+		Namespace: fd.Namespace,
 	}
 	if err := r.Delete(ctx, &svc); err != nil && !errors.IsNotFound(err) {
 		return err

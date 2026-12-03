@@ -4,7 +4,6 @@ import (
 	fluentbitv1alpha2 "github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2"
 
 	corev1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/util/intstr"
 )
 
@@ -42,11 +41,9 @@ func MakeFluentbitService(fb fluentbitv1alpha2.FluentBit) *corev1.Service {
 	}
 
 	svc := corev1.Service{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      name,
-			Namespace: fb.Namespace,
-			Labels:    labels,
-		},
+		Name:      name,
+		Namespace: fb.Namespace,
+		Labels:    labels,
 		Spec: corev1.ServiceSpec{
 			Selector: podLabelSelector,
 			Type:     corev1.ServiceTypeClusterIP,

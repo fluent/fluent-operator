@@ -1228,10 +1228,8 @@ var (
 	bufferTotalLimitSize = "5GB"
 
 	buffer = common.Buffer{
-		BufferCommon: common.BufferCommon{
-			Id:   &bufferId,
-			Type: &bufferType,
-		},
+		Id:             &bufferId,
+		Type:           &bufferType,
 		Path:           &bufferPath,
 		Tag:            bufferTag,
 		TotalLimitSize: &bufferTotalLimitSize,
@@ -1250,7 +1248,7 @@ var (
 	}
 
 	serversDiscovery = common.ServiceDiscovery{
-		SDCommon: common.SDCommon{Type: &sdType},
+		Type: &sdType,
 		FileServiceDiscovery: &common.FileServiceDiscovery{
 			Path: &sdPath,
 		},
@@ -1271,11 +1269,9 @@ var (
 var (
 	GlobalInputs = []input.Input{
 		{
-			InputCommon: input.InputCommon{
-				Id:       &forwardId,
-				LogLevel: &forwardLogLevel,
-				Label:    &forwardLabel,
-			},
+			Id:       &forwardId,
+			LogLevel: &forwardLogLevel,
+			Label:    &forwardLabel,
 			Forward: &input.Forward{
 				Transport: &common.Transport{
 					Protocol:       &transportTls,
@@ -1412,9 +1408,7 @@ func CreateFluentdFilterSpecs() (fluentdv1alpha1.FilterSpec, fluentdv1alpha1.Fil
 			{
 				Stdout: &filter.Stdout{
 					Format: &common.Format{
-						FormatCommon: common.FormatCommon{
-							Type: &formatType,
-						},
+						Type: &formatType,
 					},
 				},
 			},
@@ -1426,12 +1420,8 @@ func CreateFluentdFilterSpecs() (fluentdv1alpha1.FilterSpec, fluentdv1alpha1.Fil
 			{
 				Parser: &filter.Parser{
 					Parse: &common.Parse{
-						ParseCommon: common.ParseCommon{
-							Type: &regexpParser,
-						},
-						Time: common.Time{
-							TimeFormat: &timeFormat,
-						},
+						Type:       &regexpParser,
+						TimeFormat: &timeFormat,
 						Expression: &regexpExpression,
 					},
 				},
@@ -1439,9 +1429,7 @@ func CreateFluentdFilterSpecs() (fluentdv1alpha1.FilterSpec, fluentdv1alpha1.Fil
 			{
 				Stdout: &filter.Stdout{
 					Format: &common.Format{
-						FormatCommon: common.FormatCommon{
-							Type: &formatType,
-						},
+						Type: &formatType,
 					},
 				},
 			},
@@ -1455,18 +1443,14 @@ func CreateFluentdOutputSpecs() (fluentdv1alpha1.OutputSpec, fluentdv1alpha1.Out
 	outputSpec1 := fluentdv1alpha1.OutputSpec{
 		Outputs: []output.Output{
 			{
-				BufferSection: common.BufferSection{
-					Buffer: &buffer,
-				},
+				Buffer: &buffer,
 				Forward: &output.Forward{
 					Servers:          servers,
 					ServiceDiscovery: &serversDiscovery,
 				},
 			},
 			{
-				BufferSection: common.BufferSection{
-					Buffer: &buffer,
-				},
+				Buffer: &buffer,
 				Kafka: &output.Kafka2{
 					Brokers: &brokers,
 				},
@@ -1477,18 +1461,14 @@ func CreateFluentdOutputSpecs() (fluentdv1alpha1.OutputSpec, fluentdv1alpha1.Out
 	outputSpec2 := fluentdv1alpha1.OutputSpec{
 		Outputs: []output.Output{
 			{
-				BufferSection: common.BufferSection{
-					Buffer: &buffer,
-				},
+				Buffer: &buffer,
 				Forward: &output.Forward{
 					Servers:          servers,
 					ServiceDiscovery: &serversDiscovery,
 				},
 			},
 			{
-				BufferSection: common.BufferSection{
-					Buffer: &buffer,
-				},
+				Buffer: &buffer,
 				Http: &output.Http{
 					Auth:        &auth,
 					Endpoint:    &endpoint,
@@ -1501,9 +1481,7 @@ func CreateFluentdOutputSpecs() (fluentdv1alpha1.OutputSpec, fluentdv1alpha1.Out
 	outputSpec3 := fluentdv1alpha1.OutputSpec{
 		Outputs: []output.Output{
 			{
-				BufferSection: common.BufferSection{
-					Buffer: &buffer,
-				},
+				Buffer: &buffer,
 				Http: &output.Http{
 					Auth:        &auth,
 					Endpoint:    &endpoint,
@@ -1511,9 +1489,7 @@ func CreateFluentdOutputSpecs() (fluentdv1alpha1.OutputSpec, fluentdv1alpha1.Out
 				},
 			},
 			{
-				BufferSection: common.BufferSection{
-					Buffer: &buffer,
-				},
+				Buffer: &buffer,
 				Kafka: &output.Kafka2{
 					Brokers: &brokers,
 				},

@@ -21,7 +21,6 @@ import (
 	"testing"
 
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins/input"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/yaml"
 
 	fluentbitv1alpha2 "github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2"
@@ -35,7 +34,7 @@ import (
 func TestGenerateRewriteTagConfigYaml(t *testing.T) {
 	r := &FluentBitConfigReconciler{}
 	cfg := fluentbitv1alpha2.FluentBitConfig{
-		ObjectMeta: metav1.ObjectMeta{Namespace: "foobar"},
+		Namespace: "foobar",
 	}
 	inputs := fluentbitv1alpha2.ClusterInputList{
 		Items: []fluentbitv1alpha2.ClusterInput{
@@ -106,7 +105,7 @@ func TestGenerateRewriteTagConfigYaml(t *testing.T) {
 func TestGenerateRewriteTagConfigAliasClassic(t *testing.T) {
 	r := &FluentBitConfigReconciler{}
 	cfg := fluentbitv1alpha2.FluentBitConfig{
-		ObjectMeta: metav1.ObjectMeta{Namespace: "my-app"},
+		Namespace: "my-app",
 	}
 	inputs := fluentbitv1alpha2.ClusterInputList{
 		Items: []fluentbitv1alpha2.ClusterInput{
@@ -181,8 +180,8 @@ func TestGenerateRewriteTagConfigRuleKey(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			cfg := fluentbitv1alpha2.FluentBitConfig{
-				ObjectMeta: metav1.ObjectMeta{Namespace: "test"},
-				Spec:       fluentbitv1alpha2.NamespacedFluentBitCfgSpec{Service: tc.service},
+				Namespace: "test",
+				Spec:      fluentbitv1alpha2.NamespacedFluentBitCfgSpec{Service: tc.service},
 			}
 			out, err := r.generateRewriteTagConfig(cfg, inputs, nil, tc.clusterService)
 			if err != nil {
