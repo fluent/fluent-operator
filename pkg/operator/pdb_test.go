@@ -4,7 +4,6 @@ import (
 	"testing"
 
 	. "github.com/onsi/gomega"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/util/intstr"
 
 	fluentdv1alpha1 "github.com/fluent/fluent-operator/v3/apis/fluentd/v1alpha1"
@@ -13,7 +12,7 @@ import (
 func newCollectorFluentd(pdb *fluentdv1alpha1.PodDisruptionBudget) fluentdv1alpha1.Fluentd {
 	replicas := int32(3)
 	return fluentdv1alpha1.Fluentd{
-		ObjectMeta: metav1.ObjectMeta{Name: "fluentd", Namespace: "logging", Labels: map[string]string{"team": "obs"}},
+		Name: "fluentd", Namespace: "logging", Labels: map[string]string{"team": "obs"},
 		Spec: fluentdv1alpha1.FluentdSpec{
 			Replicas:            &replicas,
 			PodDisruptionBudget: pdb,

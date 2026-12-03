@@ -59,7 +59,7 @@ func newCollectorTestObjects() []client.Object {
 
 	return []client.Object{
 		&fluentbitv1alpha2.ClusterFluentBitConfig{
-			ObjectMeta: metav1.ObjectMeta{Name: testConfigName},
+			Name: testConfigName,
 			Spec: fluentbitv1alpha2.FluentBitConfigSpec{
 				InputSelector:  selector,
 				FilterSelector: selector,
@@ -67,27 +67,23 @@ func newCollectorTestObjects() []client.Object {
 			},
 		},
 		&fluentbitv1alpha2.ClusterInput{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:   "collector-forward",
-				Labels: map[string]string{"fluentbit.fluent.io/enabled": "true"},
-			},
+			Name:   "collector-forward",
+			Labels: map[string]string{"fluentbit.fluent.io/enabled": "true"},
 			Spec: fluentbitv1alpha2.InputSpec{
 				Forward: &input.Forward{Port: new(int32(24224))},
 			},
 		},
 		&fluentbitv1alpha2.ClusterOutput{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:   "collector-stdout",
-				Labels: map[string]string{"fluentbit.fluent.io/enabled": "true"},
-			},
+			Name:   "collector-stdout",
+			Labels: map[string]string{"fluentbit.fluent.io/enabled": "true"},
 			Spec: fluentbitv1alpha2.OutputSpec{
 				Match:  "*",
 				Stdout: &output.Stdout{},
 			},
 		},
 		&fluentbitv1alpha2.Collector{
-			ObjectMeta: metav1.ObjectMeta{Name: "collector", Namespace: testCollectorNamespace},
-			Spec:       fluentbitv1alpha2.CollectorSpec{FluentBitConfigName: testConfigName},
+			Name: "collector", Namespace: testCollectorNamespace,
+			Spec: fluentbitv1alpha2.CollectorSpec{FluentBitConfigName: testConfigName},
 		},
 	}
 }
@@ -198,7 +194,7 @@ func TestCollectorDoesNotOverrideFluentBitConfig(t *testing.T) {
 	pinned := testCollectorNamespace
 	objs[0].(*fluentbitv1alpha2.ClusterFluentBitConfig).Spec.Namespace = &pinned
 	objs = append(objs, &fluentbitv1alpha2.FluentBit{
-		ObjectMeta: metav1.ObjectMeta{Name: "fluent-bit", Namespace: testCollectorNamespace},
+		Name: "fluent-bit", Namespace: testCollectorNamespace,
 		Spec: fluentbitv1alpha2.FluentBitSpec{
 			FluentBitConfigName: testConfigName,
 			NamespacedFluentBitCfgSelector: metav1.LabelSelector{
@@ -230,22 +226,22 @@ func TestCollectorsForSecret(t *testing.T) {
 	s := newConfigTestScheme(t)
 	cli := fake.NewClientBuilder().WithScheme(s).WithObjects(
 		&fluentbitv1alpha2.Collector{
-			ObjectMeta: metav1.ObjectMeta{Name: "matching", Namespace: testCollectorNamespace},
-			Spec:       fluentbitv1alpha2.CollectorSpec{FluentBitConfigName: testConfigName},
+			Name: "matching", Namespace: testCollectorNamespace,
+			Spec: fluentbitv1alpha2.CollectorSpec{FluentBitConfigName: testConfigName},
 		},
 		&fluentbitv1alpha2.Collector{
-			ObjectMeta: metav1.ObjectMeta{Name: "other-config", Namespace: testCollectorNamespace},
-			Spec:       fluentbitv1alpha2.CollectorSpec{FluentBitConfigName: "something-else"},
+			Name: "other-config", Namespace: testCollectorNamespace,
+			Spec: fluentbitv1alpha2.CollectorSpec{FluentBitConfigName: "something-else"},
 		},
 		&fluentbitv1alpha2.Collector{
-			ObjectMeta: metav1.ObjectMeta{Name: "other-namespace", Namespace: "elsewhere"},
-			Spec:       fluentbitv1alpha2.CollectorSpec{FluentBitConfigName: testConfigName},
+			Name: "other-namespace", Namespace: "elsewhere",
+			Spec: fluentbitv1alpha2.CollectorSpec{FluentBitConfigName: testConfigName},
 		},
 	).Build()
 
 	r := &CollectorReconciler{Client: cli, Log: logf.Log, Scheme: s}
 	reqs := r.collectorsForSecret(context.Background(), &corev1.Secret{
-		ObjectMeta: metav1.ObjectMeta{Name: testConfigName, Namespace: testCollectorNamespace},
+		Name: testConfigName, Namespace: testCollectorNamespace,
 	})
 
 	if len(reqs) != 1 {
@@ -275,7 +271,7 @@ func TestFluentBitNamespacedConfigStillRendered(t *testing.T) {
 
 	objs := []client.Object{
 		&fluentbitv1alpha2.ClusterFluentBitConfig{
-			ObjectMeta: metav1.ObjectMeta{Name: testConfigName},
+			Name: testConfigName,
 			Spec: fluentbitv1alpha2.FluentBitConfigSpec{
 				InputSelector:  selector,
 				FilterSelector: selector,
@@ -283,36 +279,30 @@ func TestFluentBitNamespacedConfigStillRendered(t *testing.T) {
 			},
 		},
 		&fluentbitv1alpha2.ClusterInput{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:   "tail",
-				Labels: map[string]string{"fluentbit.fluent.io/enabled": "true"},
-			},
+			Name:   "tail",
+			Labels: map[string]string{"fluentbit.fluent.io/enabled": "true"},
 			Spec: fluentbitv1alpha2.InputSpec{
 				Tail: &input.Tail{Tag: "kube.*", Path: "/var/log/containers/*.log"},
 			},
 		},
 		&fluentbitv1alpha2.FluentBit{
-			ObjectMeta: metav1.ObjectMeta{Name: "fluent-bit", Namespace: "fluent"},
+			Name: "fluent-bit", Namespace: "fluent",
 			Spec: fluentbitv1alpha2.FluentBitSpec{
 				FluentBitConfigName:            testConfigName,
 				NamespacedFluentBitCfgSelector: selector,
 			},
 		},
 		&fluentbitv1alpha2.FluentBitConfig{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "tenant",
-				Namespace: "tenant-a",
-				Labels:    map[string]string{"fluentbit.fluent.io/enabled": "true"},
-			},
-			Spec: fluentbitv1alpha2.NamespacedFluentBitCfgSpec{OutputSelector: selector},
+			Name:      "tenant",
+			Namespace: "tenant-a",
+			Labels:    map[string]string{"fluentbit.fluent.io/enabled": "true"},
+			Spec:      fluentbitv1alpha2.NamespacedFluentBitCfgSpec{OutputSelector: selector},
 		},
 		&fluentbitv1alpha2.Output{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "tenant-stdout",
-				Namespace: "tenant-a",
-				Labels:    map[string]string{"fluentbit.fluent.io/enabled": "true"},
-			},
-			Spec: fluentbitv1alpha2.OutputSpec{Match: "*", Stdout: &output.Stdout{}},
+			Name:      "tenant-stdout",
+			Namespace: "tenant-a",
+			Labels:    map[string]string{"fluentbit.fluent.io/enabled": "true"},
+			Spec:      fluentbitv1alpha2.OutputSpec{Match: "*", Stdout: &output.Stdout{}},
 		},
 	}
 
@@ -376,11 +366,9 @@ func TestIsFluentBitConfigSecret(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			sec := &corev1.Secret{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:        testConfigName,
-					Namespace:   testCollectorNamespace,
-					Annotations: tt.annotations,
-				},
+				Name:        testConfigName,
+				Namespace:   testCollectorNamespace,
+				Annotations: tt.annotations,
 			}
 			if got := isFluentBitConfigSecret(sec); got != tt.want {
 				t.Errorf("isFluentBitConfigSecret() = %v, want %v", got, tt.want)

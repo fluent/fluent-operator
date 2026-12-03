@@ -108,10 +108,8 @@ func (r *FluentBitConfigReconciler) updateSecretIfNeeded(
 	newConfigHash := computeConfigHash(configFileName, mainAppCfg, parserCfg, multilineParserCfg, scripts)
 
 	sec := &corev1.Secret{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      cfgName,
-			Namespace: ns,
-		},
+		Name:      cfgName,
+		Namespace: ns,
 	}
 	existingSecret := &corev1.Secret{}
 	err := r.Get(ctx, client.ObjectKey{Name: cfgName, Namespace: ns}, existingSecret)
@@ -690,9 +688,7 @@ func (r *FluentBitConfigReconciler) generateRewriteTagConfig(
 
 	ruleKey := namespaceRoutingRuleKey(cfg.Spec.Service, clusterService)
 	rewriteTag := &filter.RewriteTag{
-		CommonParams: plugins.CommonParams{
-			Alias: fmt.Sprintf("namespace-routing-%s", cfg.Namespace),
-		},
+		Alias: fmt.Sprintf("namespace-routing-%s", cfg.Namespace),
 		Rules: []string{
 			fmt.Sprintf("%s ^(%s)$ %x.$TAG false", ruleKey, cfg.Namespace, md5.Sum([]byte(cfg.Namespace))),
 		},

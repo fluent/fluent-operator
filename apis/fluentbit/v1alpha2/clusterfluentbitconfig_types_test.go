@@ -7,7 +7,6 @@ import (
 	"testing"
 
 	. "github.com/onsi/gomega"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/yaml"
 
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins"
@@ -432,14 +431,10 @@ func Test_FluentBitConfig_RenderMainConfig(t *testing.T) {
 	disableInotifyWatcher := new(true)
 
 	inputObj := &ClusterInput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterInput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "input0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterInput",
+		Name:       "input0",
+		Labels:     labels,
 		Spec: InputSpec{
 			Alias: "input0_alias",
 			Tail: &input.Tail{
@@ -461,14 +456,10 @@ func Test_FluentBitConfig_RenderMainConfig(t *testing.T) {
 	}
 
 	filterObj := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "filter0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "filter0",
+		Labels:     labels,
 		Spec: FilterSpec{
 			Match: "logs.foo.bar",
 			FilterItems: []FilterItem{
@@ -521,14 +512,10 @@ func Test_FluentBitConfig_RenderMainConfig(t *testing.T) {
 	}
 
 	syslogOut := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "syslog_output0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "syslog_output0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_syslog_alias",
 			Match: "logs.foo.bar",
@@ -554,14 +541,10 @@ func Test_FluentBitConfig_RenderMainConfig(t *testing.T) {
 	}
 
 	httpOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "http_output_0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "http_output_0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_http_alias",
 			Match: "logs.foo.bar",
@@ -581,14 +564,10 @@ func Test_FluentBitConfig_RenderMainConfig(t *testing.T) {
 	}
 
 	openSearchOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "opensearch_output_0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "opensearch_output_0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_opensearch_alias",
 			Match: "*",
@@ -602,14 +581,10 @@ func Test_FluentBitConfig_RenderMainConfig(t *testing.T) {
 	}
 
 	elasticSearchOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "elasticsearch_output_0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "elasticsearch_output_0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_elasticsearch_alias",
 			Match: "*",
@@ -624,14 +599,10 @@ func Test_FluentBitConfig_RenderMainConfig(t *testing.T) {
 	}
 
 	kafkaOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "kafka_output",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "kafka_output",
+		Labels:     labels,
 		Spec: OutputSpec{
 			CustomPlugin: &custom.CustomPlugin{
 				Config: "    Name    kafka\n    Topics    fluentbit\n    Match    *\n    Brokers    192.168.100.32:9092\n    rdkafka.debug    All\n    rdkafka.request.required.acks    1\n    rdkafka.log.connection.close    false\n    rdkafka.log_level    7\n    rdkafka.metadata.broker.list    192.168.100.32:9092",
@@ -665,14 +636,10 @@ func Test_FluentBitConfig_RenderMainConfigYaml(t *testing.T) {
 	disableInotifyWatcher := new(true)
 
 	inputObj := &ClusterInput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterInput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "input0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterInput",
+		Name:       "input0",
+		Labels:     labels,
 		Spec: InputSpec{
 			Alias: "input0_alias",
 			Tail: &input.Tail{
@@ -694,14 +661,10 @@ func Test_FluentBitConfig_RenderMainConfigYaml(t *testing.T) {
 	}
 
 	filterObj := &ClusterFilter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterFilter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "filter0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterFilter",
+		Name:       "filter0",
+		Labels:     labels,
 		Spec: FilterSpec{
 			Match: "logs.foo.bar",
 			FilterItems: []FilterItem{
@@ -754,14 +717,10 @@ func Test_FluentBitConfig_RenderMainConfigYaml(t *testing.T) {
 	}
 
 	syslogOut := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "syslog_output0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "syslog_output0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_syslog_alias",
 			Match: "logs.foo.bar",
@@ -787,14 +746,10 @@ func Test_FluentBitConfig_RenderMainConfigYaml(t *testing.T) {
 	}
 
 	httpOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "http_output_0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "http_output_0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_http_alias",
 			Match: "logs.foo.bar",
@@ -814,14 +769,10 @@ func Test_FluentBitConfig_RenderMainConfigYaml(t *testing.T) {
 	}
 
 	openSearchOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "opensearch_output_0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "opensearch_output_0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_opensearch_alias",
 			Match: "*",
@@ -835,14 +786,10 @@ func Test_FluentBitConfig_RenderMainConfigYaml(t *testing.T) {
 	}
 
 	elasticSearchOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "elasticsearch_output_0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "elasticsearch_output_0",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Alias: "output_elasticsearch_alias",
 			Match: "*",
@@ -857,14 +804,10 @@ func Test_FluentBitConfig_RenderMainConfigYaml(t *testing.T) {
 	}
 
 	kafkaOutput := ClusterOutput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterOutput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "kafka_output",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterOutput",
+		Name:       "kafka_output",
+		Labels:     labels,
 		Spec: OutputSpec{
 			CustomPlugin: &custom.CustomPlugin{
 				YamlConfig: &plugins.Config{Data: map[string]any{
@@ -886,15 +829,11 @@ func Test_FluentBitConfig_RenderMainConfigYaml(t *testing.T) {
 		{
 			Items: []Output{
 				{
-					TypeMeta: metav1.TypeMeta{
-						APIVersion: "fluentbit.fluent.io/v1alpha2",
-						Kind:       "ClusterOutput",
-					},
-					ObjectMeta: metav1.ObjectMeta{
-						Name:      "kafka_output_2",
-						Namespace: "test",
-						Labels:    labels,
-					},
+					APIVersion: "fluentbit.fluent.io/v1alpha2",
+					Kind:       "ClusterOutput",
+					Name:       "kafka_output_2",
+					Namespace:  "test",
+					Labels:     labels,
 					Spec: OutputSpec{
 						CustomPlugin: &custom.CustomPlugin{
 							YamlConfig: &plugins.Config{Data: map[string]any{
@@ -924,14 +863,10 @@ func TestRenderMainConfigK8s(t *testing.T) {
 	sl := plugins.NewSecretLoader(nil, "testnamespace")
 
 	inputObj := &ClusterInput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterInput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "input0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterInput",
+		Name:       "input0",
+		Labels:     labels,
 		Spec: InputSpec{
 			Tail: &input.Tail{
 				Tag:                    "kube.*",
@@ -954,15 +889,11 @@ func TestRenderMainConfigK8s(t *testing.T) {
 		Items: []ClusterOutput{},
 	}
 	filterObj := &Filter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "Filter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "filter0",
-			Namespace: "foo",
-			Labels:    labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "Filter",
+		Name:       "filter0",
+		Namespace:  "foo",
+		Labels:     labels,
 		Spec: FilterSpec{
 			Match: "kube.*",
 			FilterItems: []FilterItem{
@@ -982,15 +913,11 @@ func TestRenderMainConfigK8s(t *testing.T) {
 		},
 	}
 	outputObj := &Output{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "Output",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "output0",
-			Namespace: "foo",
-			Labels:    labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "Output",
+		Name:       "output0",
+		Namespace:  "foo",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Match: "kube.*",
 			OpenSearch: &output.OpenSearch{
@@ -1002,15 +929,11 @@ func TestRenderMainConfigK8s(t *testing.T) {
 	}
 
 	outputObjEs := &Output{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "Output",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "output1",
-			Namespace: "foo",
-			Labels:    labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "Output",
+		Name:       "output1",
+		Namespace:  "foo",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Match: "kube.*",
 			Elasticsearch: &output.Elasticsearch{
@@ -1047,14 +970,10 @@ func TestRenderMainConfigK8sInYaml(t *testing.T) {
 	sl := plugins.NewSecretLoader(nil, "testnamespace")
 
 	inputObj := &ClusterInput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterInput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "input0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterInput",
+		Name:       "input0",
+		Labels:     labels,
 		Spec: InputSpec{
 			Tail: &input.Tail{
 				Tag:                    "kube.*",
@@ -1073,14 +992,10 @@ func TestRenderMainConfigK8sInYaml(t *testing.T) {
 	filterList := ClusterFilterList{
 		Items: []ClusterFilter{
 			{
-				TypeMeta: metav1.TypeMeta{
-					APIVersion: "fluentbit.fluent.io/v1alpha2",
-					Kind:       "Filter",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name:   "cluster-filter",
-					Labels: labels,
-				},
+				APIVersion: "fluentbit.fluent.io/v1alpha2",
+				Kind:       "Filter",
+				Name:       "cluster-filter",
+				Labels:     labels,
 				Spec: FilterSpec{
 					Match: "kubernetes.*",
 					FilterItems: []FilterItem{
@@ -1097,14 +1012,10 @@ func TestRenderMainConfigK8sInYaml(t *testing.T) {
 	outputList := ClusterOutputList{
 		Items: []ClusterOutput{
 			{
-				TypeMeta: metav1.TypeMeta{
-					APIVersion: "fluentbit.fluent.io/v1alpha2",
-					Kind:       "Output",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name:   "cluster-output0",
-					Labels: labels,
-				},
+				APIVersion: "fluentbit.fluent.io/v1alpha2",
+				Kind:       "Output",
+				Name:       "cluster-output0",
+				Labels:     labels,
 				Spec: OutputSpec{
 					Match: "kube.*",
 					Elasticsearch: &output.Elasticsearch{
@@ -1117,15 +1028,11 @@ func TestRenderMainConfigK8sInYaml(t *testing.T) {
 		},
 	}
 	filterObj := &Filter{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "Filter",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "filter0",
-			Namespace: "foo",
-			Labels:    labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "Filter",
+		Name:       "filter0",
+		Namespace:  "foo",
+		Labels:     labels,
 		Spec: FilterSpec{
 			Match: "kube.*",
 			FilterItems: []FilterItem{
@@ -1145,15 +1052,11 @@ func TestRenderMainConfigK8sInYaml(t *testing.T) {
 		},
 	}
 	outputObj := &Output{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "Output",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "output0",
-			Namespace: "foo",
-			Labels:    labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "Output",
+		Name:       "output0",
+		Namespace:  "foo",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Match: "kube.*",
 			OpenSearch: &output.OpenSearch{
@@ -1165,15 +1068,11 @@ func TestRenderMainConfigK8sInYaml(t *testing.T) {
 	}
 
 	outputObjEs := &Output{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "Output",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "output1",
-			Namespace: "foo",
-			Labels:    labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "Output",
+		Name:       "output1",
+		Namespace:  "foo",
+		Labels:     labels,
 		Spec: OutputSpec{
 			Match: "kube.*",
 			Elasticsearch: &output.Elasticsearch{
@@ -1269,14 +1168,10 @@ func TestClusterFluentBitConfig_RenderParserConfig(t *testing.T) {
 	sl := plugins.NewSecretLoader(nil, "testnamespace")
 
 	clusterParser := &ClusterParser{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterParser",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "clusterparser0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterParser",
+		Name:       "clusterparser0",
+		Labels:     labels,
 		Spec: ParserSpec{
 			JSON: &parser.JSON{
 				TimeKey:    "time",
@@ -1289,15 +1184,11 @@ func TestClusterFluentBitConfig_RenderParserConfig(t *testing.T) {
 	}
 
 	nsParser := &Parser{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "Parser",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "parser0",
-			Namespace: "testnamespace",
-			Labels:    labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "Parser",
+		Name:       "parser0",
+		Namespace:  "testnamespace",
+		Labels:     labels,
 		Spec: ParserSpec{
 			Regex: &parser.Regex{
 				Regex:      ".*",
@@ -1313,14 +1204,10 @@ func TestClusterFluentBitConfig_RenderParserConfig(t *testing.T) {
 	}
 
 	nsClusterParser := &ClusterParser{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterParser",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "clusterparser1",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterParser",
+		Name:       "clusterparser1",
+		Labels:     labels,
 		Spec: ParserSpec{
 			LTSV: &parser.LSTV{
 				TimeKey:    "time",
@@ -1345,14 +1232,10 @@ func TestClusterFluentBitConfig_RenderMultilineParserConfig(t *testing.T) {
 	sl := plugins.NewSecretLoader(nil, "testnamespace")
 
 	clusterMultilineParser := &ClusterMultilineParser{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterMultilineParser",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "clustermultilineparser0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterMultilineParser",
+		Name:       "clustermultilineparser0",
+		Labels:     labels,
 		Spec: MultilineParserSpec{
 			MultilineParser: &multilineparser.MultilineParser{
 				Type:       "regex",
@@ -1366,15 +1249,11 @@ func TestClusterFluentBitConfig_RenderMultilineParserConfig(t *testing.T) {
 	}
 
 	nsMultilineParser := &MultilineParser{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "MultilineParser",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "multilineparser0",
-			Namespace: "testnamespace",
-			Labels:    labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "MultilineParser",
+		Name:       "multilineparser0",
+		Namespace:  "testnamespace",
+		Labels:     labels,
 		Spec: MultilineParserSpec{
 			MultilineParser: &multilineparser.MultilineParser{
 				Type:         "regex",
@@ -1401,14 +1280,10 @@ func TestClusterFluentBitConfig_RenderMultilineParserConfig(t *testing.T) {
 	}
 
 	nsClusterMultilineParser := &ClusterMultilineParser{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterMultilineParser",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "clustermultilineparser1",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterMultilineParser",
+		Name:       "clustermultilineparser1",
+		Labels:     labels,
 		Spec: MultilineParserSpec{
 			MultilineParser: &multilineparser.MultilineParser{
 				Type:         "regex",
@@ -1457,7 +1332,7 @@ func TestRenderMainConfigInYaml_RewriteTagConfigMergesIntoSingleFiltersSection(t
 	inputs := ClusterInputList{
 		Items: []ClusterInput{
 			{
-				ObjectMeta: metav1.ObjectMeta{Name: "input0"},
+				Name: "input0",
 				Spec: InputSpec{
 					Tail: &input.Tail{
 						Tag:  "logs.foo.bar",
@@ -1471,7 +1346,7 @@ func TestRenderMainConfigInYaml_RewriteTagConfigMergesIntoSingleFiltersSection(t
 	filters := ClusterFilterList{
 		Items: []ClusterFilter{
 			{
-				ObjectMeta: metav1.ObjectMeta{Name: "filter0"},
+				Name: "filter0",
 				Spec: FilterSpec{
 					Match: "logs.foo.bar",
 					FilterItems: []FilterItem{
@@ -1536,27 +1411,27 @@ func TestRenderMainConfig_ClusterFilterAfterNamespaceFilters(t *testing.T) {
 
 	inputs := ClusterInputList{
 		Items: []ClusterInput{{
-			ObjectMeta: metav1.ObjectMeta{Name: "input0"},
-			Spec:       InputSpec{Tail: &input.Tail{Tag: "kube.*", Path: "/var/log/containers/*.log"}},
+			Name: "input0",
+			Spec: InputSpec{Tail: &input.Tail{Tag: "kube.*", Path: "/var/log/containers/*.log"}},
 		}},
 	}
 	// The ordinal of the "after" filter is lower, it must still be placed after the namespaced filters.
 	filters := ClusterFilterList{
 		Items: []ClusterFilter{
 			{
-				ObjectMeta: metav1.ObjectMeta{Name: "after"},
-				Spec:       FilterSpec{Match: "kube.*", Ordinal: -1, AfterNamespaceFilters: true, FilterItems: modify("stage-cluster-after")},
+				Name: "after",
+				Spec: FilterSpec{Match: "kube.*", Ordinal: -1, AfterNamespaceFilters: true, FilterItems: modify("stage-cluster-after")},
 			},
 			{
-				ObjectMeta: metav1.ObjectMeta{Name: "before"},
-				Spec:       FilterSpec{Match: "kube.*", FilterItems: modify("stage-cluster-before")},
+				Name: "before",
+				Spec: FilterSpec{Match: "kube.*", FilterItems: modify("stage-cluster-before")},
 			},
 		},
 	}
 	nsFilters := []FilterList{{
 		Items: []Filter{{
-			ObjectMeta: metav1.ObjectMeta{Name: "ns", Namespace: "foo"},
-			Spec:       FilterSpec{Match: "kube.*", FilterItems: modify("stage-namespaced")},
+			Name: "ns", Namespace: "foo",
+			Spec: FilterSpec{Match: "kube.*", FilterItems: modify("stage-namespaced")},
 		}},
 	}}
 

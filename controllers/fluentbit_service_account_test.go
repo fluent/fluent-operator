@@ -24,7 +24,6 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	rbacv1 "k8s.io/api/rbac/v1"
 	"k8s.io/apimachinery/pkg/api/errors"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/types"
 	"k8s.io/client-go/kubernetes/scheme"
@@ -51,7 +50,7 @@ func newFluentBitTestScheme(t *testing.T) *runtime.Scheme {
 func TestDeleteServiceAccountOnlyDeletesItsOwn(t *testing.T) {
 	s := newFluentBitTestScheme(t)
 	fb := &fluentbitv1alpha2.FluentBit{
-		ObjectMeta: metav1.ObjectMeta{Name: "fluent-bit", Namespace: "logging", UID: types.UID("fb-uid")},
+		Name: "fluent-bit", Namespace: "logging", UID: types.UID("fb-uid"),
 	}
 	key := client.ObjectKey{Namespace: fb.Namespace, Name: fb.Name}
 
@@ -63,12 +62,12 @@ func TestDeleteServiceAccountOnlyDeletesItsOwn(t *testing.T) {
 		{name: "no ServiceAccount"},
 		{
 			name:        "owned by the FluentBit",
-			sa:          &corev1.ServiceAccount{ObjectMeta: metav1.ObjectMeta{Name: fb.Name, Namespace: fb.Namespace}},
+			sa:          &corev1.ServiceAccount{Name: fb.Name, Namespace: fb.Namespace},
 			wantDeleted: true,
 		},
 		{
 			name: "unrelated ServiceAccount with the same name",
-			sa:   &corev1.ServiceAccount{ObjectMeta: metav1.ObjectMeta{Name: fb.Name, Namespace: fb.Namespace}},
+			sa:   &corev1.ServiceAccount{Name: fb.Name, Namespace: fb.Namespace},
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -106,17 +105,15 @@ func TestDeleteServiceAccountOnlyDeletesItsOwn(t *testing.T) {
 func TestReconcileWithServiceAccountNameSkipsTheServiceAccount(t *testing.T) {
 	s := newFluentBitTestScheme(t)
 	fb := &fluentbitv1alpha2.FluentBit{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:       "fluent-bit",
-			Namespace:  "logging",
-			Finalizers: []string{fluentbitv1alpha2.FluentBitFinalizerName},
-		},
+		Name:       "fluent-bit",
+		Namespace:  "logging",
+		Finalizers: []string{fluentbitv1alpha2.FluentBitFinalizerName},
 		Spec: fluentbitv1alpha2.FluentBitSpec{
 			FluentBitConfigName: "fluent-bit-config",
 			ServiceAccountName:  "fluent-bit-irsa",
 		},
 	}
-	secret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "fluent-bit-config", Namespace: "logging"}}
+	secret := &corev1.Secret{Name: "fluent-bit-config", Namespace: "logging"}
 	cli := fake.NewClientBuilder().WithScheme(s).WithObjects(fb, secret).Build()
 	r := &FluentBitReconciler{Client: cli, Log: logf.Log, Scheme: s}
 

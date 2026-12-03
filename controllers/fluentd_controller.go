@@ -135,10 +135,8 @@ func (r *FluentdReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ct
 			return ctrl.Result{}, err
 		}
 		sts := appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      fd.Name,
-				Namespace: fd.Namespace,
-			},
+			Name:      fd.Name,
+			Namespace: fd.Namespace,
 		}
 		if err = r.Delete(ctx, &sts); err != nil && !errors.IsNotFound(err) {
 			return ctrl.Result{}, err
@@ -154,10 +152,8 @@ func (r *FluentdReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ct
 			return ctrl.Result{}, err
 		}
 		ds := appsv1.DaemonSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      fd.Name,
-				Namespace: fd.Namespace,
-			},
+			Name:      fd.Name,
+			Namespace: fd.Namespace,
 		}
 		if err = r.Delete(ctx, &ds); err != nil && !errors.IsNotFound(err) {
 			return ctrl.Result{}, err

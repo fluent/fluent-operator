@@ -7,7 +7,6 @@ import (
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins/params"
 	. "github.com/onsi/gomega"
 	corev1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
@@ -87,7 +86,7 @@ func TestInput_Kafka_ParamsRdkafkaSecrets(t *testing.T) {
 	g := NewGomegaWithT(t)
 
 	secret := &corev1.Secret{
-		ObjectMeta: metav1.ObjectMeta{Name: "kafka-credentials", Namespace: "test namespace"},
+		Name: "kafka-credentials", Namespace: "test namespace",
 		Data: map[string][]byte{
 			"username": []byte("api-key\n"),
 			"password": []byte("api-secret"),

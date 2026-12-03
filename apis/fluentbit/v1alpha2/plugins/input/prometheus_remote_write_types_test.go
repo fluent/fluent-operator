@@ -7,7 +7,6 @@ import (
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins/params"
 	. "github.com/onsi/gomega"
 	corev1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
@@ -63,7 +62,7 @@ func TestInput_PrometheusRemoteWrite_ParamsTLS(t *testing.T) {
 	g := NewGomegaWithT(t)
 
 	secret := &corev1.Secret{
-		ObjectMeta: metav1.ObjectMeta{Name: "remote-write-tls", Namespace: "test namespace"},
+		Name: "remote-write-tls", Namespace: "test namespace",
 		Data: map[string][]byte{
 			"key-password": []byte("s3cr3t"),
 		},

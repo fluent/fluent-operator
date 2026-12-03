@@ -7,7 +7,6 @@ import (
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins/params"
 	. "github.com/onsi/gomega"
 	v1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
@@ -15,7 +14,7 @@ func TestSplunk_Params(t *testing.T) {
 	g := NewGomegaWithT(t)
 	fcb := fake.ClientBuilder{}
 	fc := fcb.WithObjects(&v1.Secret{
-		ObjectMeta: metav1.ObjectMeta{Namespace: "test_namespace", Name: "splunk_secret"},
+		Namespace: "test_namespace", Name: "splunk_secret",
 		Data: map[string][]byte{
 			"splunk_token": []byte("expected_splunk_token"),
 		},
