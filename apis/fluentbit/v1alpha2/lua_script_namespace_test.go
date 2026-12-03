@@ -8,7 +8,6 @@ import (
 
 	. "github.com/onsi/gomega"
 	corev1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins"
@@ -17,13 +16,13 @@ import (
 
 func luaClusterFilter(name string, lua *filter.Lua) ClusterFilter {
 	return ClusterFilter{
-		ObjectMeta: metav1.ObjectMeta{Name: name},
-		Spec:       FilterSpec{FilterItems: []FilterItem{{Lua: lua}}},
+		Name: name,
+		Spec: FilterSpec{FilterItems: []FilterItem{{Lua: lua}}},
 	}
 }
 
 func luaScript(key string) corev1.ConfigMapKeySelector {
-	return corev1.ConfigMapKeySelector{LocalObjectReference: corev1.LocalObjectReference{Name: "scripts"}, Key: key}
+	return corev1.ConfigMapKeySelector{Name: "scripts", Key: key}
 }
 
 func namespacedScriptName(namespace, key string) string {
@@ -37,12 +36,12 @@ func clusterScriptName(namespace, configMap, key string) string {
 func luaScriptLoader() plugins.ConfigMapLoader {
 	return plugins.NewConfigMapLoader(fake.NewClientBuilder().WithObjects(
 		&corev1.ConfigMap{
-			ObjectMeta: metav1.ObjectMeta{Name: "scripts", Namespace: "fluent"},
-			Data:       map[string]string{"default.lua": "default script", "filter.lua": "fluent script"},
+			Name: "scripts", Namespace: "fluent",
+			Data: map[string]string{"default.lua": "default script", "filter.lua": "fluent script"},
 		},
 		&corev1.ConfigMap{
-			ObjectMeta: metav1.ObjectMeta{Name: "scripts", Namespace: "teams"},
-			Data:       map[string]string{"other.lua": "other script", "filter.lua": "teams script"},
+			Name: "scripts", Namespace: "teams",
+			Data: map[string]string{"other.lua": "other script", "filter.lua": "teams script"},
 		},
 	).Build(), "fluent")
 }
@@ -114,8 +113,8 @@ func TestRenderNamespacedLuaScriptIgnoresScriptNamespace(t *testing.T) {
 
 	lua := &filter.Lua{Script: luaScript("filter.lua"), ScriptNamespace: "teams", Call: "run"}
 	filters := []FilterList{{Items: []Filter{{
-		ObjectMeta: metav1.ObjectMeta{Name: "tenant", Namespace: "fluent"},
-		Spec:       FilterSpec{FilterItems: []FilterItem{{Lua: lua}}},
+		Name: "tenant", Namespace: "fluent",
+		Spec: FilterSpec{FilterItems: []FilterItem{{Lua: lua}}},
 	}}}}
 
 	scripts, err := ClusterFluentBitConfig{}.RenderNamespacedLuaScript(cl, filters)
@@ -140,17 +139,17 @@ func TestClusterAndNamespacedLuaScriptsDontCollide(t *testing.T) {
 	g := NewGomegaWithT(t)
 	cl := plugins.NewConfigMapLoader(fake.NewClientBuilder().WithObjects(
 		&corev1.ConfigMap{
-			ObjectMeta: metav1.ObjectMeta{Name: "admin-scripts", Namespace: "teams"},
-			Data:       map[string]string{"filter.lua": "admin script"},
+			Name: "admin-scripts", Namespace: "teams",
+			Data: map[string]string{"filter.lua": "admin script"},
 		},
 		&corev1.ConfigMap{
-			ObjectMeta: metav1.ObjectMeta{Name: "tenant-scripts", Namespace: "teams"},
-			Data:       map[string]string{"filter.lua": "tenant script"},
+			Name: "tenant-scripts", Namespace: "teams",
+			Data: map[string]string{"filter.lua": "tenant script"},
 		},
 	).Build(), "fluent")
 
 	selector := func(name string) corev1.ConfigMapKeySelector {
-		return corev1.ConfigMapKeySelector{LocalObjectReference: corev1.LocalObjectReference{Name: name}, Key: "filter.lua"}
+		return corev1.ConfigMapKeySelector{Name: name, Key: "filter.lua"}
 	}
 	clusterLua := &filter.Lua{Script: selector("admin-scripts"), ScriptNamespace: "teams", Call: "run"}
 	tenantLua := &filter.Lua{Script: selector("tenant-scripts"), Call: "run"}
@@ -159,8 +158,8 @@ func TestClusterAndNamespacedLuaScriptsDontCollide(t *testing.T) {
 		cl, ClusterFilterList{Items: []ClusterFilter{luaClusterFilter("admin", clusterLua)}}, "fluent")
 	g.Expect(err).NotTo(HaveOccurred())
 	tenantScripts, err := ClusterFluentBitConfig{}.RenderNamespacedLuaScript(cl, []FilterList{{Items: []Filter{{
-		ObjectMeta: metav1.ObjectMeta{Name: "tenant", Namespace: "teams"},
-		Spec:       FilterSpec{FilterItems: []FilterItem{{Lua: tenantLua}}},
+		Name: "tenant", Namespace: "teams",
+		Spec: FilterSpec{FilterItems: []FilterItem{{Lua: tenantLua}}},
 	}}}})
 	g.Expect(err).NotTo(HaveOccurred())
 

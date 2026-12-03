@@ -269,10 +269,8 @@ func (r *CollectorReconciler) mutate(obj client.Object, co *fluentbitv1alpha2.Co
 
 func (r *CollectorReconciler) delete(ctx context.Context, co *fluentbitv1alpha2.Collector) error {
 	sa := corev1.ServiceAccount{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      co.Name,
-			Namespace: co.Namespace,
-		},
+		Name:      co.Name,
+		Namespace: co.Namespace,
 	}
 	if err := r.Delete(ctx, &sa); err != nil && !errors.IsNotFound(err) {
 		return err
@@ -280,10 +278,8 @@ func (r *CollectorReconciler) delete(ctx context.Context, co *fluentbitv1alpha2.
 	// TODO: clusterrole, clusterrolebinding
 
 	sts := appsv1.StatefulSet{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      co.Name,
-			Namespace: co.Namespace,
-		},
+		Name:      co.Name,
+		Namespace: co.Namespace,
 	}
 	if err := r.Delete(ctx, &sts); err != nil && !errors.IsNotFound(err) {
 		return err
@@ -294,10 +290,8 @@ func (r *CollectorReconciler) delete(ctx context.Context, co *fluentbitv1alpha2.
 		svcName = co.Spec.Service.Name
 	}
 	svc := corev1.Service{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      svcName,
-			Namespace: co.Namespace,
-		},
+		Name:      svcName,
+		Namespace: co.Namespace,
 	}
 	if err := r.Delete(ctx, &svc); err != nil && !errors.IsNotFound(err) {
 		return err

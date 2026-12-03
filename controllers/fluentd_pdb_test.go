@@ -22,7 +22,6 @@ import (
 
 	policyv1 "k8s.io/api/policy/v1"
 	"k8s.io/apimachinery/pkg/api/errors"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/client-go/kubernetes/scheme"
 	ctrl "sigs.k8s.io/controller-runtime"
@@ -51,7 +50,7 @@ func newFluentdTestScheme(t *testing.T) *runtime.Scheme {
 func TestDeletePodDisruptionBudgetOnlyDeletesItsOwn(t *testing.T) {
 	s := newFluentdTestScheme(t)
 	fd := &fluentdv1alpha1.Fluentd{
-		ObjectMeta: metav1.ObjectMeta{Name: "fluentd", Namespace: "logging", UID: "fluentd-uid"},
+		Name: "fluentd", Namespace: "logging", UID: "fluentd-uid",
 	}
 	key := client.ObjectKey{Namespace: fd.Namespace, Name: fd.Name}
 
@@ -63,12 +62,12 @@ func TestDeletePodDisruptionBudgetOnlyDeletesItsOwn(t *testing.T) {
 		{name: "no PodDisruptionBudget"},
 		{
 			name:        "owned by the Fluentd resource",
-			pdb:         &policyv1.PodDisruptionBudget{ObjectMeta: metav1.ObjectMeta{Name: fd.Name, Namespace: fd.Namespace}},
+			pdb:         &policyv1.PodDisruptionBudget{Name: fd.Name, Namespace: fd.Namespace},
 			wantDeleted: true,
 		},
 		{
 			name: "written by hand",
-			pdb:  &policyv1.PodDisruptionBudget{ObjectMeta: metav1.ObjectMeta{Name: fd.Name, Namespace: fd.Namespace}},
+			pdb:  &policyv1.PodDisruptionBudget{Name: fd.Name, Namespace: fd.Namespace},
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

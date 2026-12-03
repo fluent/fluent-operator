@@ -4,7 +4,6 @@ import (
 	"testing"
 
 	corev1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/util/intstr"
 
 	fluentdv1alpha1 "github.com/fluent/fluent-operator/v3/apis/fluentd/v1alpha1"
@@ -66,8 +65,8 @@ func TestFluentdAdditionalPorts(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			fd := fluentdv1alpha1.Fluentd{
-				ObjectMeta: metav1.ObjectMeta{Name: "fluentd", Namespace: "logging"},
-				Spec:       fluentdv1alpha1.FluentdSpec{GlobalInputs: tc.inputs, Ports: tc.ports},
+				Name: "fluentd", Namespace: "logging",
+				Spec: fluentdv1alpha1.FluentdSpec{GlobalInputs: tc.inputs, Ports: tc.ports},
 			}
 
 			containerPorts := makeFluentdPorts(fd)
@@ -100,7 +99,7 @@ func TestFluentdAdditionalPorts(t *testing.T) {
 // unique or the StatefulSet and the Service are rejected.
 func TestFluentdMultipleInputsOfOneKind(t *testing.T) {
 	fd := fluentdv1alpha1.Fluentd{
-		ObjectMeta: metav1.ObjectMeta{Name: "fluentd", Namespace: "logging"},
+		Name: "fluentd", Namespace: "logging",
 		Spec: fluentdv1alpha1.FluentdSpec{GlobalInputs: []input.Input{
 			{Forward: &input.Forward{Port: new(int32(24224))}},
 			{Forward: &input.Forward{Port: new(int32(25224))}},

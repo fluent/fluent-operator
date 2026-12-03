@@ -4,7 +4,6 @@ import (
 	"testing"
 
 	. "github.com/onsi/gomega"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
 	fluentdv1alpha1 "github.com/fluent/fluent-operator/v3/apis/fluentd/v1alpha1"
 )
@@ -13,11 +12,9 @@ func TestFluentdWorkloadAnnotations(t *testing.T) {
 	t.Run("pod annotations are also set on the statefulset and daemonset", func(t *testing.T) {
 		g := NewGomegaWithT(t)
 		fd := fluentdv1alpha1.Fluentd{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:        "fluentd",
-				Namespace:   "logging",
-				Annotations: map[string]string{"owner": "resource", "shared": "resource"},
-			},
+			Name:        "fluentd",
+			Namespace:   "logging",
+			Annotations: map[string]string{"owner": "resource", "shared": "resource"},
 			Spec: fluentdv1alpha1.FluentdSpec{
 				Replicas:    new(int32(1)),
 				Annotations: map[string]string{"team": "obs", "shared": "spec"},
@@ -41,7 +38,7 @@ func TestFluentdWorkloadAnnotations(t *testing.T) {
 	t.Run("only pod annotations", func(t *testing.T) {
 		g := NewGomegaWithT(t)
 		fd := fluentdv1alpha1.Fluentd{
-			ObjectMeta: metav1.ObjectMeta{Name: "fluentd", Namespace: "logging"},
+			Name: "fluentd", Namespace: "logging",
 			Spec: fluentdv1alpha1.FluentdSpec{
 				Replicas:    new(int32(1)),
 				Annotations: map[string]string{"team": "obs"},
@@ -56,8 +53,8 @@ func TestFluentdWorkloadAnnotations(t *testing.T) {
 	t.Run("no annotations", func(t *testing.T) {
 		g := NewGomegaWithT(t)
 		fd := fluentdv1alpha1.Fluentd{
-			ObjectMeta: metav1.ObjectMeta{Name: "fluentd", Namespace: "logging"},
-			Spec:       fluentdv1alpha1.FluentdSpec{Replicas: new(int32(1))},
+			Name: "fluentd", Namespace: "logging",
+			Spec: fluentdv1alpha1.FluentdSpec{Replicas: new(int32(1))},
 		}
 
 		g.Expect(MakeStatefulSet(fd).Annotations).To(BeNil())

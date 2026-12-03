@@ -40,11 +40,9 @@ const outputTestNamespace = "team-a"
 
 func httpOutputWithPassword(name, secretName string) *fluentbitv1alpha2.Output {
 	return &fluentbitv1alpha2.Output{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      name,
-			Namespace: outputTestNamespace,
-			Labels:    map[string]string{"fluentbit.fluent.io/enabled": "true"},
-		},
+		Name:      name,
+		Namespace: outputTestNamespace,
+		Labels:    map[string]string{"fluentbit.fluent.io/enabled": "true"},
 		Spec: fluentbitv1alpha2.OutputSpec{
 			Match: "*",
 			HTTP: &output.HTTP{
@@ -68,15 +66,13 @@ func TestNamespacedOutputWithMissingSecretIsSkipped(t *testing.T) {
 	const namespace = "team-a"
 	selector := metav1.LabelSelector{MatchLabels: map[string]string{"fluentbit.fluent.io/enabled": "true"}}
 	cfg := &fluentbitv1alpha2.FluentBitConfig{
-		ObjectMeta: metav1.ObjectMeta{Name: "fluentbit-config", Namespace: namespace},
-		Spec:       fluentbitv1alpha2.NamespacedFluentBitCfgSpec{OutputSelector: selector},
+		Name: "fluentbit-config", Namespace: namespace,
+		Spec: fluentbitv1alpha2.NamespacedFluentBitCfgSpec{OutputSelector: selector},
 	}
 	customOutput := &fluentbitv1alpha2.Output{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "custom",
-			Namespace: namespace,
-			Labels:    map[string]string{"fluentbit.fluent.io/enabled": "true"},
-		},
+		Name:      "custom",
+		Namespace: namespace,
+		Labels:    map[string]string{"fluentbit.fluent.io/enabled": "true"},
 		Spec: fluentbitv1alpha2.OutputSpec{
 			CustomPlugin: &custom.CustomPlugin{Config: "Name stdout\nMatch *"},
 		},
@@ -84,15 +80,15 @@ func TestNamespacedOutputWithMissingSecretIsSkipped(t *testing.T) {
 	objs := []client.Object{
 		cfg,
 		&corev1.Secret{
-			ObjectMeta: metav1.ObjectMeta{Name: "present", Namespace: namespace},
-			Data:       map[string][]byte{"password": []byte("s3cret")},
+			Name: "present", Namespace: namespace,
+			Data: map[string][]byte{"password": []byte("s3cret")},
 		},
 		httpOutputWithPassword("with-secret", "present"),
 		httpOutputWithPassword("missing-secret", "absent"),
 		httpOutputWithPassword("missing-key", "present-without-key"),
 		&corev1.Secret{
-			ObjectMeta: metav1.ObjectMeta{Name: "present-without-key", Namespace: namespace},
-			Data:       map[string][]byte{"user": []byte("admin")},
+			Name: "present-without-key", Namespace: namespace,
+			Data: map[string][]byte{"user": []byte("admin")},
 		},
 		customOutput,
 	}
@@ -131,7 +127,7 @@ func TestNamespacedOutputWithMissingSecretIsSkipped(t *testing.T) {
 
 func newOutputTestConfig(namespace string) *fluentbitv1alpha2.FluentBitConfig {
 	return &fluentbitv1alpha2.FluentBitConfig{
-		ObjectMeta: metav1.ObjectMeta{Name: "fluentbit-config", Namespace: namespace},
+		Name: "fluentbit-config", Namespace: namespace,
 		Spec: fluentbitv1alpha2.NamespacedFluentBitCfgSpec{
 			OutputSelector: metav1.LabelSelector{MatchLabels: map[string]string{"fluentbit.fluent.io/enabled": "true"}},
 		},
@@ -168,8 +164,8 @@ func TestSkippedOutputComesBackWhenTheSecretIsCreated(t *testing.T) {
 	}
 
 	secret := &corev1.Secret{
-		ObjectMeta: metav1.ObjectMeta{Name: "created-later", Namespace: namespace},
-		Data:       map[string][]byte{"password": []byte("s3cret")},
+		Name: "created-later", Namespace: namespace,
+		Data: map[string][]byte{"password": []byte("s3cret")},
 	}
 	if err := cli.Create(context.Background(), secret); err != nil {
 		t.Fatal(err)
@@ -226,8 +222,8 @@ func TestOutputWithInvalidValueIsSkipped(t *testing.T) {
 	cli := fake.NewClientBuilder().WithScheme(s).WithObjects(
 		cfg, invalid, httpOutputWithPassword("valid", "present"),
 		&corev1.Secret{
-			ObjectMeta: metav1.ObjectMeta{Name: "present", Namespace: namespace},
-			Data:       map[string][]byte{"password": []byte("s3cret")},
+			Name: "present", Namespace: namespace,
+			Data: map[string][]byte{"password": []byte("s3cret")},
 		}).Build()
 	r := &FluentBitConfigReconciler{Client: cli, Log: logf.Log, Scheme: s}
 

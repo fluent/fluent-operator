@@ -240,10 +240,8 @@ func (r *FluentdConfigReconciler) Reconcile(ctx context.Context, req ctrl.Reques
 		secName := fmt.Sprintf("%s-config", fd.Name)
 
 		sec := &corev1.Secret{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      secName,
-				Namespace: fd.Namespace,
-			},
+			Name:      secName,
+			Namespace: fd.Namespace,
 		}
 
 		if _, err := controllerutil.CreateOrPatch(ctx, r.Client, sec, func() error {

@@ -49,7 +49,7 @@ func TestFluentBitMutateDaemonSetPreservesImmutableSelector(t *testing.T) {
 	// The DaemonSet as it exists in the cluster today, created when
 	// spec.labels only contained "app".
 	existing := &appsv1.DaemonSet{
-		ObjectMeta: metav1.ObjectMeta{Name: "fluent-bit", Namespace: "default"},
+		Name: "fluent-bit", Namespace: "default",
 		Spec: appsv1.DaemonSetSpec{
 			Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"app": testAppLabelValue}},
 			Template: corev1.PodTemplateSpec{
@@ -60,7 +60,7 @@ func TestFluentBitMutateDaemonSetPreservesImmutableSelector(t *testing.T) {
 
 	// The user then adds a label to the FluentBit CR.
 	fb := &fluentbitv1alpha2.FluentBit{
-		ObjectMeta: metav1.ObjectMeta{Name: "fluent-bit", Namespace: "default"},
+		Name: "fluent-bit", Namespace: "default",
 		Spec: fluentbitv1alpha2.FluentBitSpec{
 			Labels: map[string]string{"app": testAppLabelValue, "fluentbit.fluent.io/enabled": "true"},
 		},
@@ -100,7 +100,7 @@ func TestFluentBitMutateDaemonSetRemovedLabelDoesNotMutateSpec(t *testing.T) {
 	r := &FluentBitReconciler{Scheme: s}
 
 	existing := &appsv1.DaemonSet{
-		ObjectMeta: metav1.ObjectMeta{Name: "fluent-bit", Namespace: "default"},
+		Name: "fluent-bit", Namespace: "default",
 		Spec: appsv1.DaemonSetSpec{
 			Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"app": testAppLabelValue, "team": "logging"}},
 			Template: corev1.PodTemplateSpec{
@@ -112,8 +112,8 @@ func TestFluentBitMutateDaemonSetRemovedLabelDoesNotMutateSpec(t *testing.T) {
 	// The user removes "team" from the FluentBit CR's labels.
 	fbLabels := map[string]string{"app": testAppLabelValue}
 	fb := &fluentbitv1alpha2.FluentBit{
-		ObjectMeta: metav1.ObjectMeta{Name: "fluent-bit", Namespace: "default"},
-		Spec:       fluentbitv1alpha2.FluentBitSpec{Labels: fbLabels},
+		Name: "fluent-bit", Namespace: "default",
+		Spec: fluentbitv1alpha2.FluentBitSpec{Labels: fbLabels},
 	}
 
 	if err := r.mutate(existing, fb)(); err != nil {
@@ -159,8 +159,8 @@ func TestFluentBitMutateBindingsUseServiceAccountName(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			fb := &fluentbitv1alpha2.FluentBit{
-				ObjectMeta: metav1.ObjectMeta{Name: "fluent-bit", Namespace: "logging", UID: "uid"},
-				Spec:       fluentbitv1alpha2.FluentBitSpec{ServiceAccountName: tc.serviceAccount},
+				Name: "fluent-bit", Namespace: "logging", UID: "uid",
+				Spec: fluentbitv1alpha2.FluentBitSpec{ServiceAccountName: tc.serviceAccount},
 			}
 
 			crb := &rbacv1.ClusterRoleBinding{}
@@ -171,7 +171,7 @@ func TestFluentBitMutateBindingsUseServiceAccountName(t *testing.T) {
 				t.Errorf("ClusterRoleBinding subjects = %+v, want ServiceAccount logging/%s", crb.Subjects, tc.want)
 			}
 
-			rb := &rbacv1.RoleBinding{ObjectMeta: metav1.ObjectMeta{Namespace: "logging"}}
+			rb := &rbacv1.RoleBinding{Namespace: "logging"}
 			if err := r.mutate(rb, fb)(); err != nil {
 				t.Fatalf("mutate RoleBinding: %v", err)
 			}

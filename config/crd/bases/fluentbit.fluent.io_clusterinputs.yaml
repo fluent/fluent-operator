@@ -432,6 +432,26 @@ spec:
                 - brokers
                 - topics
                 type: object
+              kmsg:
+                description: Kmsg defines the Kernel Logs (kmsg) input plugin configuration
+                properties:
+                  prioLevel:
+                    description: |-
+                      PrioLevel drops kernel messages with a priority higher than this value (0 emerg to 7 debug).
+                      The default of 8 keeps every message.
+                    format: int32
+                    maximum: 8
+                    minimum: 0
+                    type: integer
+                  tag:
+                    description: Tag name associated to all records coming from this
+                      plugin.
+                    type: string
+                  threaded:
+                    description: Threaded mechanism allows input plugin to run in
+                      a separate thread which helps to desaturate the main pipeline.
+                    type: string
+                type: object
               kubernetesEvents:
                 description: KubernetesEvents defines the KubernetesEvents input plugin
                   configuration

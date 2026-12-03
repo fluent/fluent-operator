@@ -6,7 +6,6 @@ import (
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins"
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins/input"
 	. "github.com/onsi/gomega"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 var inputExpected = `[Input]
@@ -74,15 +73,11 @@ func TestClusterInputList_Load(t *testing.T) {
 	}
 
 	inputObj1 := &ClusterInput{
-		TypeMeta: metav1.TypeMeta{
 
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterInput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "input0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterInput",
+		Name:       "input0",
+		Labels:     labels,
 		Spec: InputSpec{
 			Alias: "input0_alias",
 			Tail: &input.Tail{
@@ -103,14 +98,10 @@ func TestClusterInputList_Load(t *testing.T) {
 		},
 	}
 	inputObj2 := &ClusterInput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterInput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "input2",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterInput",
+		Name:       "input2",
+		Labels:     labels,
 		Spec: InputSpec{
 			Alias: "input2_alias",
 			Dummy: &input.Dummy{
@@ -121,14 +112,10 @@ func TestClusterInputList_Load(t *testing.T) {
 		},
 	}
 	inputObj3 := &ClusterInput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterInput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "input3",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterInput",
+		Name:       "input3",
+		Labels:     labels,
 		Spec: InputSpec{
 			Alias: "input3_alias",
 			PrometheusScrapeMetrics: &input.PrometheusScrapeMetrics{
@@ -185,15 +172,11 @@ func TestFluentbitMetricClusterInputList_Load(t *testing.T) {
 	}
 
 	inputObj1 := &ClusterInput{
-		TypeMeta: metav1.TypeMeta{
 
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterInput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "input0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterInput",
+		Name:       "input0",
+		Labels:     labels,
 		Spec: InputSpec{
 			Alias: "input0_alias",
 			FluentBitMetrics: &input.FluentbitMetrics{
@@ -204,14 +187,10 @@ func TestFluentbitMetricClusterInputList_Load(t *testing.T) {
 		},
 	}
 	inputObj2 := &ClusterInput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterInput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "input1",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterInput",
+		Name:       "input1",
+		Labels:     labels,
 		Spec: InputSpec{
 			Alias: "input1_alias",
 			Forward: &input.Forward{
@@ -250,15 +229,11 @@ func TestClusterInputList_Load_As_Yaml(t *testing.T) {
 	}
 
 	inputObj1 := &ClusterInput{
-		TypeMeta: metav1.TypeMeta{
 
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterInput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "input0",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterInput",
+		Name:       "input0",
+		Labels:     labels,
 		Spec: InputSpec{
 			Alias: "input0_alias",
 			Tail: &input.Tail{
@@ -279,14 +254,10 @@ func TestClusterInputList_Load_As_Yaml(t *testing.T) {
 		},
 	}
 	inputObj2 := &ClusterInput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterInput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "input2",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterInput",
+		Name:       "input2",
+		Labels:     labels,
 		Spec: InputSpec{
 			Alias: "input2_alias",
 			Dummy: &input.Dummy{
@@ -297,14 +268,10 @@ func TestClusterInputList_Load_As_Yaml(t *testing.T) {
 		},
 	}
 	inputObj3 := &ClusterInput{
-		TypeMeta: metav1.TypeMeta{
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterInput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "input3",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterInput",
+		Name:       "input3",
+		Labels:     labels,
 		Spec: InputSpec{
 			Alias: "input3_alias",
 			PrometheusScrapeMetrics: &input.PrometheusScrapeMetrics{
@@ -364,15 +331,11 @@ func TestClusterInputListProcessors_Load_As_Yaml(t *testing.T) {
 	g := NewGomegaWithT(t)
 	sl := plugins.NewSecretLoader(nil, "testnamespace")
 	inputObj1 := &ClusterInput{
-		TypeMeta: metav1.TypeMeta{
 
-			APIVersion: "fluentbit.fluent.io/v1alpha2",
-			Kind:       "ClusterInput",
-		},
-		ObjectMeta: metav1.ObjectMeta{
-			Name:   "random",
-			Labels: labels,
-		},
+		APIVersion: "fluentbit.fluent.io/v1alpha2",
+		Kind:       "ClusterInput",
+		Name:       "random",
+		Labels:     labels,
 		Spec: InputSpec{
 			Alias: "input0_alias",
 			Dummy: &input.Dummy{
@@ -413,13 +376,9 @@ func TestClusterInputList_Load_PrometheusRemoteWrite(t *testing.T) {
 	inputs := ClusterInputList{
 		Items: []ClusterInput{
 			{
-				TypeMeta: metav1.TypeMeta{
-					APIVersion: "fluentbit.fluent.io/v1alpha2",
-					Kind:       "ClusterInput",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "input-prometheus-remote-write",
-				},
+				APIVersion: "fluentbit.fluent.io/v1alpha2",
+				Kind:       "ClusterInput",
+				Name:       "input-prometheus-remote-write",
 				Spec: InputSpec{
 					PrometheusRemoteWrite: &input.PrometheusRemoteWrite{
 						Tag:  "prom.rw",
@@ -458,13 +417,9 @@ func TestClusterInputList_Load_Kafka(t *testing.T) {
 	inputs := ClusterInputList{
 		Items: []ClusterInput{
 			{
-				TypeMeta: metav1.TypeMeta{
-					APIVersion: "fluentbit.fluent.io/v1alpha2",
-					Kind:       "ClusterInput",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "input-kafka",
-				},
+				APIVersion: "fluentbit.fluent.io/v1alpha2",
+				Kind:       "ClusterInput",
+				Name:       "input-kafka",
 				Spec: InputSpec{
 					Kafka: &input.Kafka{
 						Tag:     "kafka.logs",

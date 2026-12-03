@@ -4,7 +4,6 @@ import (
 	"testing"
 
 	corev1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/util/intstr"
 
 	fluentdv1alpha1 "github.com/fluent/fluent-operator/v3/apis/fluentd/v1alpha1"
@@ -47,8 +46,8 @@ func TestFluentdInputPorts(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			fd := fluentdv1alpha1.Fluentd{
-				ObjectMeta: metav1.ObjectMeta{Name: "fluentd", Namespace: "logging"},
-				Spec:       fluentdv1alpha1.FluentdSpec{GlobalInputs: []input.Input{tc.input}},
+				Name: "fluentd", Namespace: "logging",
+				Spec: fluentdv1alpha1.FluentdSpec{GlobalInputs: []input.Input{tc.input}},
 			}
 
 			var containerPort *corev1.ContainerPort
