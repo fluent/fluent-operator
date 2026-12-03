@@ -53,7 +53,8 @@ func main() {
 	flag.StringVar(&parserCfgPath, "R", defaultParserCfgPath, "Specify a parser config file")
 	flag.DurationVar(&reloadDelay, "reload-delay", defaultReloadDelay,
 		"How long to wait before the config is reloaded: after the new version is published "+
-			"if the watch path is a Kubernetes volume, after the last change otherwise.")
+			"if the watch path is a Kubernetes volume (longer if its files are not all in place "+
+			"by then), after the last change otherwise.")
 	flag.DurationVar(&reloadMaxDelay, "reload-max-delay", defaultReloadMaxDelay,
 		"The longest a reload is postponed by further changes of a watch path that is not a "+
 			"Kubernetes volume. 0 means no limit.")
@@ -204,8 +205,9 @@ type watchOptions struct {
 	dataLink string
 	// generation is the target of dataLink fluent-bit was started with.
 	generation string
-	// delay is how long to wait before a reload: after a new target of dataLink is seen, or
-	// after the last change if dataLink is empty.
+	// delay is how long to wait before a reload: after a new target of dataLink is seen (the
+	// reload waits longer if the files of that version are not all visible by then), or after
+	// the last change if dataLink is empty.
 	delay time.Duration
 	// maxDelay limits how long further changes can postpone a reload, counted from the first
 	// change. Only used if dataLink is empty. 0 means no limit.
@@ -215,14 +217,36 @@ type watchOptions struct {
 	logger log.Logger
 }
 
+// volumePublished tells whether the kubelet has finished publishing the version "..data" points
+// to: every top-level entry of that version resolves through its user-visible path. The kubelet
+// creates the user-visible symlinks of new entries only after it has switched "..data", so until
+// then a config that refers to a new file cannot be loaded. If not, missing is what to wait for.
+func volumePublished(dataLink string) (missing string, ok bool) {
+	entries, err := os.ReadDir(dataLink)
+	if err != nil {
+		return dataLink, false
+	}
+	dir := filepath.Dir(dataLink)
+	for _, entry := range entries {
+		visible := filepath.Join(dir, entry.Name())
+		if _, err := os.Stat(visible); err != nil {
+			return visible, false
+		}
+	}
+	return "", true
+}
+
 // watchAndReload calls reload when the config in the watched path has changed.
 //
-// The kubelet prepares a new version of a mounted Secret or ConfigMap next to the current one
-// and publishes it by replacing the "..data" symlink. Files appearing in the volume are not a
-// config change yet: a reload at that moment makes fluent-bit load the previous version, and
-// fluent-bit drops the signals that arrive while that reload is running. So for such a volume
-// the only trigger is a new target of "..data"; events and poll ticks are just a reason to
-// look at it. The reload follows opts.delay after the switch.
+// The kubelet prepares a new version of a mounted Secret or ConfigMap next to the current one,
+// publishes it by replacing the "..data" symlink and then creates the user-visible symlinks of
+// the files that are new in this version. Files appearing in the volume are not a config change
+// yet: a reload at that moment makes fluent-bit load the previous version, and fluent-bit drops
+// the signals that arrive while that reload is running. So for such a volume the only trigger
+// is a new target of "..data"; events and poll ticks are just a reason to look at it. The
+// reload follows opts.delay after the switch, or later, once all the files of the new version
+// are reachable by their user-visible paths: a reload before that fails if the config refers
+// to a file that is still missing, and nothing would retry it.
 //
 // A path without "..data" has no such marker. There reload is called once the path has been
 // quiet for opts.delay, and no later than opts.maxDelay after the first change, so that a file
@@ -237,23 +261,44 @@ func watchAndReload(
 	// first one. Both are nil while there is nothing to reload.
 	var settle, deadline <-chan time.Time
 
+	// pending is set while a version of the volume has been switched to and not reloaded yet,
+	// waiting while it is reported as not completely published.
+	var pending, waiting bool
+
 	generation := opts.generation
-	checkGeneration := func() {
+	// checkVolume looks at the volume and reloads if there is a version that is due.
+	checkVolume := func() error {
 		target, err := os.Readlink(opts.dataLink)
 		if err != nil {
 			// Not a reason to reload: whatever is there is not a published version.
 			_ = level.Warn(opts.logger).Log("msg", "failed to read the published config version", "error", err)
-			return
+			return nil
 		}
-		if target == generation {
-			return
+		if target != generation {
+			generation = target
+			pending, waiting = true, false
+			settle = time.After(opts.delay)
+			return nil
 		}
-		generation = target
-		settle = time.After(opts.delay)
+		if !pending || settle != nil {
+			return nil
+		}
+		if missing, ok := volumePublished(opts.dataLink); !ok {
+			if !waiting {
+				waiting = true
+				_ = level.Info(opts.logger).Log("msg", "Config version is not completely published yet, "+
+					"postponing the reload", "version", generation, "missing", missing)
+			}
+			return nil
+		}
+		pending, waiting = false, false
+		return reload()
 	}
 	if opts.dataLink != "" {
 		// A version published before the watch was added gives no event.
-		checkGeneration()
+		if err := checkVolume(); err != nil {
+			return err
+		}
 	}
 
 	for {
@@ -264,7 +309,9 @@ func watchAndReload(
 			return nil
 		case event := <-watcher.Events():
 			if opts.dataLink != "" {
-				checkGeneration()
+				if err := checkVolume(); err != nil {
+					return err
+				}
 				continue
 			}
 			if !isValidEvent(event) {
@@ -276,10 +323,18 @@ func watchAndReload(
 			}
 		case <-opts.tick:
 			if opts.dataLink != "" {
-				checkGeneration()
+				if err := checkVolume(); err != nil {
+					return err
+				}
 			}
 		case <-settle:
 			settle, deadline = nil, nil
+			if opts.dataLink != "" {
+				if err := checkVolume(); err != nil {
+					return err
+				}
+				continue
+			}
 			if err := reload(); err != nil {
 				return err
 			}

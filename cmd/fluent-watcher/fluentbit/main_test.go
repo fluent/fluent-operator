@@ -107,14 +107,22 @@ func publishVolume(t *testing.T, dir, version string) {
 		t.Fatal(err)
 	}
 
-	visible := filepath.Join(dir, testConfigName)
-	if _, err := os.Lstat(visible); os.IsNotExist(err) {
-		if err := os.Symlink(filepath.Join(dataLinkName, testConfigName), visible); err != nil {
+	linkVisible(t, dir, testConfigName)
+	if oldTsDir != "" {
+		if err := os.RemoveAll(filepath.Join(dir, oldTsDir)); err != nil {
 			t.Fatal(err)
 		}
 	}
-	if oldTsDir != "" {
-		if err := os.RemoveAll(filepath.Join(dir, oldTsDir)); err != nil {
+}
+
+// linkVisible creates the user-visible symlink of a file of the volume if it is missing. The
+// kubelet does that after the switch of "..data".
+func linkVisible(t *testing.T, dir, name string) {
+	t.Helper()
+
+	visible := filepath.Join(dir, name)
+	if _, err := os.Lstat(visible); os.IsNotExist(err) {
+		if err := os.Symlink(filepath.Join(dataLinkName, name), visible); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -172,6 +180,77 @@ func TestWatchAndReloadWaitsForASlowPublish(t *testing.T) {
 
 			publishVolume(t, dir, "v2")
 			expectReload(t, reloads, "v2")
+			expectNoReload(t, reloads, 3*testReloadDelay)
+		})
+	}
+}
+
+// The new version adds a file the config refers to. The kubelet switches "..data" first and
+// creates the user-visible symlink of the new file after that; here that takes longer than the
+// reload delay. A reload in between fails in fluent-bit and is not repeated, so there has to be
+// exactly one, after the symlink is there.
+func TestWatchAndReloadWaitsForTheVisibleLinksOfNewFiles(t *testing.T) {
+	const scriptName = "new.lua"
+
+	for name, poll := range map[string]bool{"events": false, "poll": true} {
+		t.Run(name, func(t *testing.T) {
+			dir := t.TempDir()
+			writeVolume(t, dir, "v1", "v1")
+
+			opts := watchOptions{
+				dataLink:   findDataLink(dir),
+				generation: "..v1",
+				delay:      testReloadDelay,
+				maxDelay:   testReloadMaxDelay,
+				logger:     log.NewNopLogger(),
+			}
+			var watcher filenotify.FileWatcher
+			if poll {
+				watcher = filenotify.NewPollingWatcher(testPollInterval)
+				ticker := time.NewTicker(testPollInterval)
+				t.Cleanup(ticker.Stop)
+				opts.tick = ticker.C
+			} else {
+				var err error
+				if watcher, err = filenotify.NewEventWatcher(); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if err := watcher.Add(dir); err != nil {
+				t.Fatal(err)
+			}
+
+			// A reload reports the script as fluent-bit would find it: by its visible path.
+			ctx, cancel := context.WithCancel(context.Background())
+			reloads := make(chan string, 16)
+			done := make(chan struct{})
+			go func() {
+				defer close(done)
+				_ = watchAndReload(ctx, ctx, watcher, opts, func() error {
+					script, err := os.ReadFile(filepath.Join(dir, scriptName))
+					if err != nil {
+						reloads <- "script is missing"
+						return nil
+					}
+					reloads <- string(script)
+					return nil
+				})
+			}()
+			t.Cleanup(func() {
+				cancel()
+				<-done
+				_ = watcher.Close()
+			})
+
+			stageVolume(t, dir, "v2", "v2")
+			if err := os.WriteFile(filepath.Join(dir, "..v2", scriptName), []byte("script v2"), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			publishVolume(t, dir, "v2")
+			expectNoReload(t, reloads, testReloadMaxDelay+testReloadDelay)
+
+			linkVisible(t, dir, scriptName)
+			expectReload(t, reloads, "script v2")
 			expectNoReload(t, reloads, 3*testReloadDelay)
 		})
 	}
