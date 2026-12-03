@@ -28,4 +28,5 @@ testbin/
 charts/fluent-operator.tgz
 
 .cache
-.claude
+.claude/*
+!.claude/skills/
