@@ -55,6 +55,8 @@ type Kafka struct {
 	RdkafkaSecrets map[string]plugins.Secret `json:"rdkafkaSecrets,omitempty"`
 	// Limit of memory the input can use for records that are not flushed yet, e.g. 50M.
 	// When the limit is reached, the input stops polling Kafka until the records are flushed.
+	// If it stops for longer than the consumer's max.poll.interval.ms, 5 minutes by default, the consumer leaves the group
+	// and the group rebalances, so raise rdkafka.max.poll.interval.ms if the outputs can fall behind for longer.
 	// Only applies to memory buffering.
 	// +kubebuilder:validation:Pattern:="^\\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$"
 	MemBufLimit string `json:"memBufLimit,omitempty"`
@@ -64,6 +66,7 @@ type Kafka struct {
 	StorageType string `json:"storageType,omitempty"`
 	// Pause the input, so it stops polling Kafka, when the number of chunks loaded in memory reaches
 	// storage.max_chunks_up of the service. Only applies to filesystem buffering, defaults to off.
+	// A pause longer than max.poll.interval.ms makes the consumer leave the group, see memBufLimit.
 	// +kubebuilder:validation:Enum:=on;off
 	PauseOnChunksOverlimit string `json:"pauseOnChunksOverlimit,omitempty"`
 }
