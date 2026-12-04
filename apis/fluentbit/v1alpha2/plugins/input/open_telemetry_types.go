@@ -33,6 +33,8 @@ type OpenTelemetry struct {
 	Tag string `json:"tag,omitempty"`
 	// If true, tag will be created from uri. e.g. v1_metrics from /v1/metrics
 	TagFromURI *bool `json:"tagFromURI,omitempty"`
+	// Listener settings shared by the HTTP-based inputs, such as the number of listener threads.
+	HTTPServer *plugins.HTTPServer `json:"httpServer,omitempty"`
 }
 
 func (*OpenTelemetry) Name() string {
@@ -40,7 +42,7 @@ func (*OpenTelemetry) Name() string {
 }
 
 // implement Section() method
-func (ot *OpenTelemetry) Params(_ plugins.SecretLoader) (*params.KVs, error) {
+func (ot *OpenTelemetry) Params(sl plugins.SecretLoader) (*params.KVs, error) {
 	kvs := params.NewKVs()
 
 	plugins.InsertKVString(kvs, "listen", ot.Listen)
@@ -53,6 +55,14 @@ func (ot *OpenTelemetry) Params(_ plugins.SecretLoader) (*params.KVs, error) {
 	plugins.InsertKVField(kvs, "raw_traces", ot.RawTraces)
 	plugins.InsertKVField(kvs, "successful_response_code", ot.SuccessfulResponseCode)
 	plugins.InsertKVField(kvs, "tag_from_uri", ot.TagFromURI)
+
+	if ot.HTTPServer != nil {
+		httpServer, err := ot.HTTPServer.Params(sl)
+		if err != nil {
+			return nil, err
+		}
+		kvs.Merge(httpServer)
+	}
 
 	return kvs, nil
 }
