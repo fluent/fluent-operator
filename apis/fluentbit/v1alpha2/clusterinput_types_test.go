@@ -409,6 +409,52 @@ func TestClusterInputList_Load_PrometheusRemoteWrite(t *testing.T) {
 `))
 }
 
+func TestClusterInputList_Load_HTTPServer(t *testing.T) {
+	g := NewGomegaWithT(t)
+
+	sl := plugins.NewSecretLoader(nil, "testnamespace")
+
+	inputs := ClusterInputList{
+		Items: []ClusterInput{
+			{
+				APIVersion: "fluentbit.fluent.io/v1alpha2",
+				Kind:       "ClusterInput",
+				Name:       "input-opentelemetry",
+				Spec: InputSpec{
+					OpenTelemetry: &input.OpenTelemetry{
+						Port: new(int32(4318)),
+						HTTPServer: &plugins.HTTPServer{
+							HTTP2:              new(false),
+							Workers:            new(int32(4)),
+							HTTP1MaxHeaderSize: "64KiB",
+						},
+					},
+				},
+			},
+		},
+	}
+
+	clusterInputs, err := inputs.Load(sl)
+	g.Expect(err).NotTo(HaveOccurred())
+	g.Expect(clusterInputs).To(Equal(`[Input]
+    Name    opentelemetry
+    port    4318
+    http_server.http2    false
+    http_server.workers    4
+    http_server.http1_max_header_size    64KiB
+`))
+
+	clusterInputs, err = inputs.LoadAsYaml(sl, 0)
+	g.Expect(err).NotTo(HaveOccurred())
+	g.Expect(clusterInputs).To(Equal(`inputs:
+  - name: opentelemetry
+    port: 4318
+    http_server.http2: false
+    http_server.workers: 4
+    http_server.http1_max_header_size: 64KiB
+`))
+}
+
 func TestClusterInputList_Load_Kafka(t *testing.T) {
 	g := NewGomegaWithT(t)
 

@@ -30,6 +30,8 @@ type HTTP struct {
 	// Add an HTTP header key/value pair on success. Multiple headers can be set. Example: X-Custom custom-answer.
 	SuccessfulHeader string `json:"successfulHeader,omitempty"`
 	*plugins.TLS     `json:"tls,omitempty"`
+	// Listener settings shared by the HTTP-based inputs, such as the number of listener threads.
+	HTTPServer *plugins.HTTPServer `json:"httpServer,omitempty"`
 }
 
 func (*HTTP) Name() string {
@@ -56,6 +58,14 @@ func (h *HTTP) Params(sl plugins.SecretLoader) (*params.KVs, error) {
 
 	plugins.InsertKVField(kvs, "port", h.Port)
 	plugins.InsertKVField(kvs, "successful_response_code", h.SuccessfulResponseCode)
+
+	if h.HTTPServer != nil {
+		httpServer, err := h.HTTPServer.Params(sl)
+		if err != nil {
+			return nil, err
+		}
+		kvs.Merge(httpServer)
+	}
 
 	return kvs, nil
 }
