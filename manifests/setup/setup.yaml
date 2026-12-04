@@ -2687,6 +2687,61 @@ spec:
                       a JSON message,default 4M.
                     pattern: ^\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$
                     type: string
+                  httpServer:
+                    description: Listener settings shared by the HTTP-based inputs,
+                      such as the number of listener threads.
+                    properties:
+                      http1MaxHeaderSize:
+                        description: |-
+                          Maximum size of the request line and headers of an HTTP/1 request, e.g. 64KiB, defaults to 32KiB.
+                          K, KB and KiB all mean 1024 bytes. Requests whose headers reach the limit, for example because of large tokens,
+                          are dropped without a response. Requires Fluent Bit 5.2 or later.
+                        pattern: ^\d+([kKmMgG]([bB]|[iI][bB])?)?$
+                        type: string
+                      http2:
+                        description: Accept HTTP/2 requests in addition to HTTP/1.1,
+                          defaults to true.
+                        type: boolean
+                      idleTimeout:
+                        description: |-
+                          Time after which an idle connection is closed, e.g. 10s or 1m, defaults to 10s.
+                          Set it to 0 to keep idle connections open.
+                        pattern: ^\d+(s|m|h|d)?$
+                        type: string
+                      ingressQueueByteLimit:
+                        description: |-
+                          Maximum size of the requests waiting in the ingress queue when workers is greater than 1, e.g. 512M, defaults to 256M.
+                          Set it to 0 for no limit.
+                        pattern: ^\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$
+                        type: string
+                      ingressQueueEventLimit:
+                        description: |-
+                          Maximum number of requests waiting in the ingress queue when workers is greater than 1, defaults to 8192.
+                          Set it to 0 for no limit.
+                        format: int32
+                        minimum: 0
+                        type: integer
+                      maxConnections:
+                        description: Maximum number of concurrent connections, defaults
+                          to 0, which means no limit.
+                        format: int32
+                        minimum: 0
+                        type: integer
+                      maxDecodedBodySize:
+                        description: |-
+                          Maximum size of a request body after decompression, e.g. 200M. Defaults to 100M,
+                          except for the opentelemetry input, where it defaults to the request size limit of the input.
+                          Requires Fluent Bit 5.2 or later.
+                        pattern: ^\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$
+                        type: string
+                      workers:
+                        description: |-
+                          Number of listener threads, defaults to 1. With more than 1, the threads share the port
+                          and pass the requests to the input through the ingress queue.
+                        format: int32
+                        minimum: 1
+                        type: integer
+                    type: object
                   listen:
                     description: The address to listen on,default 0.0.0.0
                     type: string
@@ -3074,6 +3129,61 @@ spec:
                       a JSON message(default 4M).
                     pattern: ^\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$
                     type: string
+                  httpServer:
+                    description: Listener settings shared by the HTTP-based inputs,
+                      such as the number of listener threads.
+                    properties:
+                      http1MaxHeaderSize:
+                        description: |-
+                          Maximum size of the request line and headers of an HTTP/1 request, e.g. 64KiB, defaults to 32KiB.
+                          K, KB and KiB all mean 1024 bytes. Requests whose headers reach the limit, for example because of large tokens,
+                          are dropped without a response. Requires Fluent Bit 5.2 or later.
+                        pattern: ^\d+([kKmMgG]([bB]|[iI][bB])?)?$
+                        type: string
+                      http2:
+                        description: Accept HTTP/2 requests in addition to HTTP/1.1,
+                          defaults to true.
+                        type: boolean
+                      idleTimeout:
+                        description: |-
+                          Time after which an idle connection is closed, e.g. 10s or 1m, defaults to 10s.
+                          Set it to 0 to keep idle connections open.
+                        pattern: ^\d+(s|m|h|d)?$
+                        type: string
+                      ingressQueueByteLimit:
+                        description: |-
+                          Maximum size of the requests waiting in the ingress queue when workers is greater than 1, e.g. 512M, defaults to 256M.
+                          Set it to 0 for no limit.
+                        pattern: ^\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$
+                        type: string
+                      ingressQueueEventLimit:
+                        description: |-
+                          Maximum number of requests waiting in the ingress queue when workers is greater than 1, defaults to 8192.
+                          Set it to 0 for no limit.
+                        format: int32
+                        minimum: 0
+                        type: integer
+                      maxConnections:
+                        description: Maximum number of concurrent connections, defaults
+                          to 0, which means no limit.
+                        format: int32
+                        minimum: 0
+                        type: integer
+                      maxDecodedBodySize:
+                        description: |-
+                          Maximum size of a request body after decompression, e.g. 200M. Defaults to 100M,
+                          except for the opentelemetry input, where it defaults to the request size limit of the input.
+                          Requires Fluent Bit 5.2 or later.
+                        pattern: ^\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$
+                        type: string
+                      workers:
+                        description: |-
+                          Number of listener threads, defaults to 1. With more than 1, the threads share the port
+                          and pass the requests to the input through the ingress queue.
+                        format: int32
+                        minimum: 1
+                        type: integer
+                    type: object
                   listen:
                     description: The address to listen on,default 0.0.0.0
                     type: string
@@ -3121,6 +3231,61 @@ spec:
                       to 4M.
                     pattern: ^\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$
                     type: string
+                  httpServer:
+                    description: Listener settings shared by the HTTP-based inputs,
+                      such as the number of listener threads.
+                    properties:
+                      http1MaxHeaderSize:
+                        description: |-
+                          Maximum size of the request line and headers of an HTTP/1 request, e.g. 64KiB, defaults to 32KiB.
+                          K, KB and KiB all mean 1024 bytes. Requests whose headers reach the limit, for example because of large tokens,
+                          are dropped without a response. Requires Fluent Bit 5.2 or later.
+                        pattern: ^\d+([kKmMgG]([bB]|[iI][bB])?)?$
+                        type: string
+                      http2:
+                        description: Accept HTTP/2 requests in addition to HTTP/1.1,
+                          defaults to true.
+                        type: boolean
+                      idleTimeout:
+                        description: |-
+                          Time after which an idle connection is closed, e.g. 10s or 1m, defaults to 10s.
+                          Set it to 0 to keep idle connections open.
+                        pattern: ^\d+(s|m|h|d)?$
+                        type: string
+                      ingressQueueByteLimit:
+                        description: |-
+                          Maximum size of the requests waiting in the ingress queue when workers is greater than 1, e.g. 512M, defaults to 256M.
+                          Set it to 0 for no limit.
+                        pattern: ^\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$
+                        type: string
+                      ingressQueueEventLimit:
+                        description: |-
+                          Maximum number of requests waiting in the ingress queue when workers is greater than 1, defaults to 8192.
+                          Set it to 0 for no limit.
+                        format: int32
+                        minimum: 0
+                        type: integer
+                      maxConnections:
+                        description: Maximum number of concurrent connections, defaults
+                          to 0, which means no limit.
+                        format: int32
+                        minimum: 0
+                        type: integer
+                      maxDecodedBodySize:
+                        description: |-
+                          Maximum size of a request body after decompression, e.g. 200M. Defaults to 100M,
+                          except for the opentelemetry input, where it defaults to the request size limit of the input.
+                          Requires Fluent Bit 5.2 or later.
+                        pattern: ^\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$
+                        type: string
+                      workers:
+                        description: |-
+                          Number of listener threads, defaults to 1. With more than 1, the threads share the port
+                          and pass the requests to the input through the ingress queue.
+                        format: int32
+                        minimum: 1
+                        type: integer
+                    type: object
                   listen:
                     description: The address to listen on, defaults to 0.0.0.0.
                     type: string
