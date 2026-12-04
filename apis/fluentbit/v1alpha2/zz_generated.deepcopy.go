@@ -1498,6 +1498,11 @@ func (in *OutputSpec) DeepCopyInto(out *OutputSpec) {
 		*out = new(output.AzureBlob)
 		(*in).DeepCopyInto(*out)
 	}
+	if in.AzureKusto != nil {
+		in, out := &in.AzureKusto, &out.AzureKusto
+		*out = new(output.AzureKusto)
+		(*in).DeepCopyInto(*out)
+	}
 	if in.AzureLogAnalytics != nil {
 		in, out := &in.AzureLogAnalytics, &out.AzureLogAnalytics
 		*out = new(output.AzureLogAnalytics)

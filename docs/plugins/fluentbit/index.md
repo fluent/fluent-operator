@@ -27,6 +27,7 @@
   - [throttle](filter/throttle.md)
   - [type converter](filter/type_converter.md)
 - [ClusterOutput](../../fluentbit.md#ClusterOutput)
+  - [azure kusto](output/azure_kusto.md)
   - [datadog](output/data_dog.md)
   - [elasticsearch](output/elasticsearch.md)
   - [file](output/file.md)

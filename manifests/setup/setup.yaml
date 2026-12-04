@@ -5117,6 +5117,369 @@ spec:
                 - containerName
                 - sharedKey
                 type: object
+              azureKusto:
+                description: AzureKusto defines AzureKusto Output Configuration
+                properties:
+                  authType:
+                    description: |-
+                      Authentication method, defaults to service_principal.
+                      service_principal requires tenantID, clientID and clientSecret.
+                      managed_identity requires clientID, set to system for a system-assigned identity or to the client ID of a user-assigned identity.
+                      workload_identity requires tenantID and clientID, and reads the federated token from workloadIdentityTokenFile.
+                    enum:
+                    - service_principal
+                    - managed_identity
+                    - workload_identity
+                    type: string
+                  azureKustoBufferKey:
+                    description: |-
+                      Name of the subdirectory of bufferDir that holds the buffer files of this output, defaults to key.
+                      Set a different value on each azureKusto output with buffering enabled.
+                    type: string
+                  blobUriLength:
+                    description: Length of the random string in the names of the blobs
+                      created when unifyTag is enabled, defaults to 64.
+                    format: int32
+                    minimum: 1
+                    type: integer
+                  bufferDir:
+                    description: |-
+                      Directory of the buffer files, defaults to /tmp/fluent-bit/azure-kusto/.
+                      To keep the files across pod restarts, mount a volume through the volumes and volumesMounts of the FluentBit resource and point bufferDir to it.
+                    type: string
+                  bufferFileDeleteEarly:
+                    description: Delete a buffer file as soon as its blob is uploaded,
+                      before its ingestion is queued, defaults to false.
+                    type: boolean
+                  bufferingEnabled:
+                    description: |-
+                      Buffer the records in files under bufferDir and ingest a file when it reaches uploadFileSize or is older than uploadTimeout,
+                      defaults to false.
+                    type: boolean
+                  clientID:
+                    description: Client ID of the Microsoft Entra application or of
+                      the managed identity.
+                    minLength: 1
+                    type: string
+                  clientSecret:
+                    description: Client secret of the Microsoft Entra application,
+                      used by service_principal.
+                    properties:
+                      valueFrom:
+                        description: ValueSource defines how to find a value's key.
+                        properties:
+                          secretKeyRef:
+                            description: Selects a key of a secret in the pod's namespace
+                            properties:
+                              key:
+                                description: The key of the secret to select from.  Must
+                                  be a valid secret key.
+                                type: string
+                              name:
+                                default: ""
+                                description: |-
+                                  Name of the referent.
+                                  This field is effectively required, but due to backwards compatibility is
+                                  allowed to be empty. Instances of this type with an empty value here are
+                                  almost certainly wrong.
+                                  More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+                                type: string
+                              optional:
+                                description: Specify whether the Secret or its key
+                                  must be defined
+                                type: boolean
+                            required:
+                            - key
+                            type: object
+                            x-kubernetes-map-type: atomic
+                        type: object
+                    type: object
+                  compressionEnabled:
+                    description: Gzip the payload sent to the cluster, defaults to
+                      true.
+                    type: boolean
+                  databaseName:
+                    description: Name of the database.
+                    minLength: 1
+                    type: string
+                  deleteOnMaxUploadError:
+                    description: Delete a buffer file that is given up after schedulerMaxRetries
+                      instead of keeping it on disk, defaults to false.
+                    type: boolean
+                  includeTagKey:
+                    description: Add the tag of the record to the ingested JSON under
+                      tagKey, defaults to true.
+                    type: boolean
+                  includeTimeKey:
+                    description: Add the timestamp of the record to the ingested JSON
+                      under timeKey, defaults to true.
+                    type: boolean
+                  ingestionEndpoint:
+                    description: Ingestion endpoint of the cluster, e.g. https://ingest-mycluster.eastus.kusto.windows.net.
+                    pattern: ^https://\S+$
+                    type: string
+                  ingestionEndpointConnectTimeout:
+                    description: Timeout for connecting to the ingestion endpoint
+                      and the storage resources, e.g. 60 or 1m, defaults to 60 seconds.
+                    pattern: ^\d+(s|m|h|d)?$
+                    type: string
+                  ingestionMappingReference:
+                    description: Name of a JSON ingestion mapping of the table that
+                      maps the ingested JSON to the table columns.
+                    type: string
+                  ingestionResourcesRefreshInterval:
+                    description: Interval for refreshing the ingestion resources of
+                      the cluster, e.g. 3600 or 1h, defaults to 3600 seconds.
+                    pattern: ^\d+(s|m|h|d)?$
+                    type: string
+                  ioTimeout:
+                    description: I/O timeout of the requests to Azure when buffering
+                      is enabled, e.g. 60s, defaults to 60s.
+                    pattern: ^\d+(s|m|h|d)?$
+                    type: string
+                  logKey:
+                    description: Key that holds the record in the ingested JSON, defaults
+                      to log.
+                    type: string
+                  networking:
+                    description: Include fluentbit networking options for this output-plugin
+                    properties:
+                      DNSMode:
+                        description: Select the primary DNS connection type (TCP or
+                          UDP).
+                        enum:
+                        - TCP
+                        - UDP
+                        type: string
+                      DNSPreferIPv4:
+                        description: Prioritize IPv4 DNS results when trying to establish
+                          a connection.
+                        type: boolean
+                      DNSPreferIPv6:
+                        description: Prioritize IPv6 DNS results when trying to establish
+                          a connection.
+                        type: boolean
+                      DNSResolver:
+                        description: Select the primary DNS resolver type (LEGACY
+                          or ASYNC).
+                        enum:
+                        - LEGACY
+                        - ASYNC
+                        type: string
+                      connectTimeout:
+                        description: Set maximum time expressed in seconds to wait
+                          for a TCP connection to be established, this include the
+                          TLS handshake time.
+                        format: int32
+                        type: integer
+                      connectTimeoutLogError:
+                        description: On connection timeout, specify if it should log
+                          an error. When disabled, the timeout is logged as a debug
+                          message.
+                        type: boolean
+                      ioTimeout:
+                        description: Set maximum time a connection can stay idle while
+                          assigned.
+                        format: int32
+                        type: integer
+                      keepalive:
+                        description: 'Enable or disable connection keepalive support.
+                          Accepts string enum values: on / off.'
+                        enum:
+                        - "on"
+                        - "off"
+                        type: string
+                      keepaliveIdleTimeout:
+                        description: Set maximum time expressed in seconds for an
+                          idle keepalive connection.
+                        format: int32
+                        type: integer
+                      keepaliveMaxRecycle:
+                        description: Set maximum number of times a keepalive connection
+                          can be used before it is retired.
+                        format: int32
+                        type: integer
+                      maxWorkerConnections:
+                        description: Set maximum number of TCP connections that can
+                          be established per worker.
+                        format: int32
+                        type: integer
+                      proxyEnvIgnore:
+                        description: Ignore the environment variables HTTP_PROXY,
+                          HTTPS_PROXY and NO_PROXY when set.
+                        type: boolean
+                      sourceAddress:
+                        description: Specify network address to bind for data traffic.
+                        type: string
+                      tcpKeepalive:
+                        description: 'Enable or disable Keepalive support. Accepts
+                          string enum values: on / off.'
+                        enum:
+                        - "on"
+                        - "off"
+                        type: string
+                      tcpKeepaliveInterval:
+                        description: Interval between TCP keepalive probes when no
+                          response is received on a keepidle probe.
+                        format: int32
+                        type: integer
+                      tcpKeepaliveProbes:
+                        description: Number of unacknowledged probes to consider a
+                          connection dead.
+                        format: int32
+                        type: integer
+                      tcpKeepaliveTime:
+                        description: Interval between the last data packet sent and
+                          the first TCP keepalive probe.
+                        format: int32
+                        type: integer
+                    type: object
+                  schedulerMaxRetries:
+                    description: Number of failed attempts to ingest a buffer file
+                      after which it is given up, see deleteOnMaxUploadError, defaults
+                      to 3.
+                    format: int32
+                    minimum: 1
+                    type: integer
+                  storeDirLimitSize:
+                    description: Maximum size of the buffer directory, defaults to
+                      8G.
+                    pattern: ^\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$
+                    type: string
+                  tableName:
+                    description: Name of the table the records are ingested into.
+                    minLength: 1
+                    type: string
+                  tagKey:
+                    description: Key that holds the tag when includeTagKey is enabled,
+                      defaults to tag.
+                    type: string
+                  tenantID:
+                    description: Microsoft Entra tenant ID of the application.
+                    minLength: 1
+                    type: string
+                  timeKey:
+                    description: Key that holds the timestamp when includeTimeKey
+                      is enabled, defaults to timestamp.
+                    type: string
+                  tls:
+                    description: TLS settings of the connections to Azure. TLS is
+                      always enabled for this output.
+                    properties:
+                      caFile:
+                        description: Absolute path to CA certificate file
+                        type: string
+                      caPath:
+                        description: Absolute path to scan for certificate files
+                        type: string
+                      crtFile:
+                        description: Absolute path to Certificate file
+                        type: string
+                      debug:
+                        description: |-
+                          Set TLS debug verbosity level.
+                          It accept the following values: 0 (No debug), 1 (Error), 2 (State change), 3 (Informational) and 4 Verbose
+                        enum:
+                        - 0
+                        - 1
+                        - 2
+                        - 3
+                        - 4
+                        format: int32
+                        type: integer
+                      keyFile:
+                        description: Absolute path to private Key file
+                        type: string
+                      keyPassword:
+                        description: Optional password for tls.key_file file
+                        properties:
+                          valueFrom:
+                            description: ValueSource defines how to find a value's
+                              key.
+                            properties:
+                              secretKeyRef:
+                                description: Selects a key of a secret in the pod's
+                                  namespace
+                                properties:
+                                  key:
+                                    description: The key of the secret to select from.  Must
+                                      be a valid secret key.
+                                    type: string
+                                  name:
+                                    default: ""
+                                    description: |-
+                                      Name of the referent.
+                                      This field is effectively required, but due to backwards compatibility is
+                                      allowed to be empty. Instances of this type with an empty value here are
+                                      almost certainly wrong.
+                                      More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+                                    type: string
+                                  optional:
+                                    description: Specify whether the Secret or its
+                                      key must be defined
+                                    type: boolean
+                                required:
+                                - key
+                                type: object
+                                x-kubernetes-map-type: atomic
+                            type: object
+                        type: object
+                      verify:
+                        description: Force certificate validation
+                        type: boolean
+                      vhost:
+                        description: Hostname to be used for TLS SNI extension
+                        type: string
+                    type: object
+                  totalLimitSize:
+                    description: Limit of disk space the chunks of this output can
+                      use when filesystem storage is enabled, e.g. 5G.
+                    pattern: ^\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$
+                    type: string
+                  unifyTag:
+                    description: |-
+                      Buffer the records of all tags in a single file instead of one file per tag, defaults to true.
+                      When enabled, the blobs are named with a random string of blobUriLength characters instead of the encoded tag.
+                    type: boolean
+                  uploadFileSize:
+                    description: Size at which a buffer file is ingested, from 1M
+                      to 4G, defaults to 200M.
+                    pattern: ^\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$
+                    type: string
+                  uploadTimeout:
+                    description: Ingest a buffer file once it is older than this,
+                      even if it hasn't reached uploadFileSize, e.g. 30m, defaults
+                      to 30m.
+                    pattern: ^\d+(s|m|h|d)?$
+                    type: string
+                  workers:
+                    description: Number of dedicated threads for this output, defaults
+                      to 0, so the records are flushed in the main thread.
+                    format: int32
+                    minimum: 0
+                    type: integer
+                  workloadIdentityTokenFile:
+                    description: |-
+                      Path of the federated token used by workload_identity,
+                      defaults to /var/run/secrets/azure/tokens/azure-identity-token where the Azure Workload Identity webhook mounts it.
+                    type: string
+                required:
+                - databaseName
+                - ingestionEndpoint
+                - tableName
+                type: object
+                x-kubernetes-validations:
+                - message: tenantID, clientID and clientSecret are required when authType
+                    is service_principal
+                  rule: (has(self.authType) && self.authType != 'service_principal')
+                    || (has(self.tenantID) && has(self.clientID) && has(self.clientSecret))
+                - message: clientID is required when authType is managed_identity,
+                    set it to system for a system-assigned identity
+                  rule: '!has(self.authType) || self.authType != ''managed_identity''
+                    || has(self.clientID)'
+                - message: tenantID and clientID are required when authType is workload_identity
+                  rule: '!has(self.authType) || self.authType != ''workload_identity''
+                    || (has(self.tenantID) && has(self.clientID))'
               azureLogAnalytics:
                 description: AzureLogAnalytics defines AzureLogAnalytics Output Configuration
                 properties:
@@ -37253,6 +37616,369 @@ spec:
                 - containerName
                 - sharedKey
                 type: object
+              azureKusto:
+                description: AzureKusto defines AzureKusto Output Configuration
+                properties:
+                  authType:
+                    description: |-
+                      Authentication method, defaults to service_principal.
+                      service_principal requires tenantID, clientID and clientSecret.
+                      managed_identity requires clientID, set to system for a system-assigned identity or to the client ID of a user-assigned identity.
+                      workload_identity requires tenantID and clientID, and reads the federated token from workloadIdentityTokenFile.
+                    enum:
+                    - service_principal
+                    - managed_identity
+                    - workload_identity
+                    type: string
+                  azureKustoBufferKey:
+                    description: |-
+                      Name of the subdirectory of bufferDir that holds the buffer files of this output, defaults to key.
+                      Set a different value on each azureKusto output with buffering enabled.
+                    type: string
+                  blobUriLength:
+                    description: Length of the random string in the names of the blobs
+                      created when unifyTag is enabled, defaults to 64.
+                    format: int32
+                    minimum: 1
+                    type: integer
+                  bufferDir:
+                    description: |-
+                      Directory of the buffer files, defaults to /tmp/fluent-bit/azure-kusto/.
+                      To keep the files across pod restarts, mount a volume through the volumes and volumesMounts of the FluentBit resource and point bufferDir to it.
+                    type: string
+                  bufferFileDeleteEarly:
+                    description: Delete a buffer file as soon as its blob is uploaded,
+                      before its ingestion is queued, defaults to false.
+                    type: boolean
+                  bufferingEnabled:
+                    description: |-
+                      Buffer the records in files under bufferDir and ingest a file when it reaches uploadFileSize or is older than uploadTimeout,
+                      defaults to false.
+                    type: boolean
+                  clientID:
+                    description: Client ID of the Microsoft Entra application or of
+                      the managed identity.
+                    minLength: 1
+                    type: string
+                  clientSecret:
+                    description: Client secret of the Microsoft Entra application,
+                      used by service_principal.
+                    properties:
+                      valueFrom:
+                        description: ValueSource defines how to find a value's key.
+                        properties:
+                          secretKeyRef:
+                            description: Selects a key of a secret in the pod's namespace
+                            properties:
+                              key:
+                                description: The key of the secret to select from.  Must
+                                  be a valid secret key.
+                                type: string
+                              name:
+                                default: ""
+                                description: |-
+                                  Name of the referent.
+                                  This field is effectively required, but due to backwards compatibility is
+                                  allowed to be empty. Instances of this type with an empty value here are
+                                  almost certainly wrong.
+                                  More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+                                type: string
+                              optional:
+                                description: Specify whether the Secret or its key
+                                  must be defined
+                                type: boolean
+                            required:
+                            - key
+                            type: object
+                            x-kubernetes-map-type: atomic
+                        type: object
+                    type: object
+                  compressionEnabled:
+                    description: Gzip the payload sent to the cluster, defaults to
+                      true.
+                    type: boolean
+                  databaseName:
+                    description: Name of the database.
+                    minLength: 1
+                    type: string
+                  deleteOnMaxUploadError:
+                    description: Delete a buffer file that is given up after schedulerMaxRetries
+                      instead of keeping it on disk, defaults to false.
+                    type: boolean
+                  includeTagKey:
+                    description: Add the tag of the record to the ingested JSON under
+                      tagKey, defaults to true.
+                    type: boolean
+                  includeTimeKey:
+                    description: Add the timestamp of the record to the ingested JSON
+                      under timeKey, defaults to true.
+                    type: boolean
+                  ingestionEndpoint:
+                    description: Ingestion endpoint of the cluster, e.g. https://ingest-mycluster.eastus.kusto.windows.net.
+                    pattern: ^https://\S+$
+                    type: string
+                  ingestionEndpointConnectTimeout:
+                    description: Timeout for connecting to the ingestion endpoint
+                      and the storage resources, e.g. 60 or 1m, defaults to 60 seconds.
+                    pattern: ^\d+(s|m|h|d)?$
+                    type: string
+                  ingestionMappingReference:
+                    description: Name of a JSON ingestion mapping of the table that
+                      maps the ingested JSON to the table columns.
+                    type: string
+                  ingestionResourcesRefreshInterval:
+                    description: Interval for refreshing the ingestion resources of
+                      the cluster, e.g. 3600 or 1h, defaults to 3600 seconds.
+                    pattern: ^\d+(s|m|h|d)?$
+                    type: string
+                  ioTimeout:
+                    description: I/O timeout of the requests to Azure when buffering
+                      is enabled, e.g. 60s, defaults to 60s.
+                    pattern: ^\d+(s|m|h|d)?$
+                    type: string
+                  logKey:
+                    description: Key that holds the record in the ingested JSON, defaults
+                      to log.
+                    type: string
+                  networking:
+                    description: Include fluentbit networking options for this output-plugin
+                    properties:
+                      DNSMode:
+                        description: Select the primary DNS connection type (TCP or
+                          UDP).
+                        enum:
+                        - TCP
+                        - UDP
+                        type: string
+                      DNSPreferIPv4:
+                        description: Prioritize IPv4 DNS results when trying to establish
+                          a connection.
+                        type: boolean
+                      DNSPreferIPv6:
+                        description: Prioritize IPv6 DNS results when trying to establish
+                          a connection.
+                        type: boolean
+                      DNSResolver:
+                        description: Select the primary DNS resolver type (LEGACY
+                          or ASYNC).
+                        enum:
+                        - LEGACY
+                        - ASYNC
+                        type: string
+                      connectTimeout:
+                        description: Set maximum time expressed in seconds to wait
+                          for a TCP connection to be established, this include the
+                          TLS handshake time.
+                        format: int32
+                        type: integer
+                      connectTimeoutLogError:
+                        description: On connection timeout, specify if it should log
+                          an error. When disabled, the timeout is logged as a debug
+                          message.
+                        type: boolean
+                      ioTimeout:
+                        description: Set maximum time a connection can stay idle while
+                          assigned.
+                        format: int32
+                        type: integer
+                      keepalive:
+                        description: 'Enable or disable connection keepalive support.
+                          Accepts string enum values: on / off.'
+                        enum:
+                        - "on"
+                        - "off"
+                        type: string
+                      keepaliveIdleTimeout:
+                        description: Set maximum time expressed in seconds for an
+                          idle keepalive connection.
+                        format: int32
+                        type: integer
+                      keepaliveMaxRecycle:
+                        description: Set maximum number of times a keepalive connection
+                          can be used before it is retired.
+                        format: int32
+                        type: integer
+                      maxWorkerConnections:
+                        description: Set maximum number of TCP connections that can
+                          be established per worker.
+                        format: int32
+                        type: integer
+                      proxyEnvIgnore:
+                        description: Ignore the environment variables HTTP_PROXY,
+                          HTTPS_PROXY and NO_PROXY when set.
+                        type: boolean
+                      sourceAddress:
+                        description: Specify network address to bind for data traffic.
+                        type: string
+                      tcpKeepalive:
+                        description: 'Enable or disable Keepalive support. Accepts
+                          string enum values: on / off.'
+                        enum:
+                        - "on"
+                        - "off"
+                        type: string
+                      tcpKeepaliveInterval:
+                        description: Interval between TCP keepalive probes when no
+                          response is received on a keepidle probe.
+                        format: int32
+                        type: integer
+                      tcpKeepaliveProbes:
+                        description: Number of unacknowledged probes to consider a
+                          connection dead.
+                        format: int32
+                        type: integer
+                      tcpKeepaliveTime:
+                        description: Interval between the last data packet sent and
+                          the first TCP keepalive probe.
+                        format: int32
+                        type: integer
+                    type: object
+                  schedulerMaxRetries:
+                    description: Number of failed attempts to ingest a buffer file
+                      after which it is given up, see deleteOnMaxUploadError, defaults
+                      to 3.
+                    format: int32
+                    minimum: 1
+                    type: integer
+                  storeDirLimitSize:
+                    description: Maximum size of the buffer directory, defaults to
+                      8G.
+                    pattern: ^\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$
+                    type: string
+                  tableName:
+                    description: Name of the table the records are ingested into.
+                    minLength: 1
+                    type: string
+                  tagKey:
+                    description: Key that holds the tag when includeTagKey is enabled,
+                      defaults to tag.
+                    type: string
+                  tenantID:
+                    description: Microsoft Entra tenant ID of the application.
+                    minLength: 1
+                    type: string
+                  timeKey:
+                    description: Key that holds the timestamp when includeTimeKey
+                      is enabled, defaults to timestamp.
+                    type: string
+                  tls:
+                    description: TLS settings of the connections to Azure. TLS is
+                      always enabled for this output.
+                    properties:
+                      caFile:
+                        description: Absolute path to CA certificate file
+                        type: string
+                      caPath:
+                        description: Absolute path to scan for certificate files
+                        type: string
+                      crtFile:
+                        description: Absolute path to Certificate file
+                        type: string
+                      debug:
+                        description: |-
+                          Set TLS debug verbosity level.
+                          It accept the following values: 0 (No debug), 1 (Error), 2 (State change), 3 (Informational) and 4 Verbose
+                        enum:
+                        - 0
+                        - 1
+                        - 2
+                        - 3
+                        - 4
+                        format: int32
+                        type: integer
+                      keyFile:
+                        description: Absolute path to private Key file
+                        type: string
+                      keyPassword:
+                        description: Optional password for tls.key_file file
+                        properties:
+                          valueFrom:
+                            description: ValueSource defines how to find a value's
+                              key.
+                            properties:
+                              secretKeyRef:
+                                description: Selects a key of a secret in the pod's
+                                  namespace
+                                properties:
+                                  key:
+                                    description: The key of the secret to select from.  Must
+                                      be a valid secret key.
+                                    type: string
+                                  name:
+                                    default: ""
+                                    description: |-
+                                      Name of the referent.
+                                      This field is effectively required, but due to backwards compatibility is
+                                      allowed to be empty. Instances of this type with an empty value here are
+                                      almost certainly wrong.
+                                      More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+                                    type: string
+                                  optional:
+                                    description: Specify whether the Secret or its
+                                      key must be defined
+                                    type: boolean
+                                required:
+                                - key
+                                type: object
+                                x-kubernetes-map-type: atomic
+                            type: object
+                        type: object
+                      verify:
+                        description: Force certificate validation
+                        type: boolean
+                      vhost:
+                        description: Hostname to be used for TLS SNI extension
+                        type: string
+                    type: object
+                  totalLimitSize:
+                    description: Limit of disk space the chunks of this output can
+                      use when filesystem storage is enabled, e.g. 5G.
+                    pattern: ^\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$
+                    type: string
+                  unifyTag:
+                    description: |-
+                      Buffer the records of all tags in a single file instead of one file per tag, defaults to true.
+                      When enabled, the blobs are named with a random string of blobUriLength characters instead of the encoded tag.
+                    type: boolean
+                  uploadFileSize:
+                    description: Size at which a buffer file is ingested, from 1M
+                      to 4G, defaults to 200M.
+                    pattern: ^\d+(k|K|KB|kb|m|M|MB|mb|g|G|GB|gb)?$
+                    type: string
+                  uploadTimeout:
+                    description: Ingest a buffer file once it is older than this,
+                      even if it hasn't reached uploadFileSize, e.g. 30m, defaults
+                      to 30m.
+                    pattern: ^\d+(s|m|h|d)?$
+                    type: string
+                  workers:
+                    description: Number of dedicated threads for this output, defaults
+                      to 0, so the records are flushed in the main thread.
+                    format: int32
+                    minimum: 0
+                    type: integer
+                  workloadIdentityTokenFile:
+                    description: |-
+                      Path of the federated token used by workload_identity,
+                      defaults to /var/run/secrets/azure/tokens/azure-identity-token where the Azure Workload Identity webhook mounts it.
+                    type: string
+                required:
+                - databaseName
+                - ingestionEndpoint
+                - tableName
+                type: object
+                x-kubernetes-validations:
+                - message: tenantID, clientID and clientSecret are required when authType
+                    is service_principal
+                  rule: (has(self.authType) && self.authType != 'service_principal')
+                    || (has(self.tenantID) && has(self.clientID) && has(self.clientSecret))
+                - message: clientID is required when authType is managed_identity,
+                    set it to system for a system-assigned identity
+                  rule: '!has(self.authType) || self.authType != ''managed_identity''
+                    || has(self.clientID)'
+                - message: tenantID and clientID are required when authType is workload_identity
+                  rule: '!has(self.authType) || self.authType != ''workload_identity''
+                    || (has(self.tenantID) && has(self.clientID))'
               azureLogAnalytics:
                 description: AzureLogAnalytics defines AzureLogAnalytics Output Configuration
                 properties:
