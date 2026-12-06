@@ -50,6 +50,8 @@ type OutputSpec struct {
 
 	// AzureBlob defines AzureBlob Output Configuration
 	AzureBlob *output.AzureBlob `json:"azureBlob,omitempty"`
+	// AzureKusto defines AzureKusto Output Configuration
+	AzureKusto *output.AzureKusto `json:"azureKusto,omitempty"`
 	// AzureLogAnalytics defines AzureLogAnalytics Output Configuration
 	AzureLogAnalytics *output.AzureLogAnalytics `json:"azureLogAnalytics,omitempty"`
 	// AzureLogsIngestion defines AzureLogsIngestion Output Configuration

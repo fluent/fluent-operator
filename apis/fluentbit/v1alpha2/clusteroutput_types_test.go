@@ -588,3 +588,74 @@ func TestHTTPOutputWithWorkers_LoadAsYaml(t *testing.T) {
 	g.Expect(err).NotTo(HaveOccurred())
 	g.Expect(result).To(Equal(expected))
 }
+
+func azureKustoOutput() ClusterOutputList {
+	return ClusterOutputList{
+		Items: []ClusterOutput{{
+			TypeMeta: metav1.TypeMeta{
+				APIVersion: "fluentbit.fluent.io/v1alpha2",
+				Kind:       "ClusterOutput",
+			},
+			ObjectMeta: metav1.ObjectMeta{
+				Name: "azure_kusto_output",
+			},
+			Spec: OutputSpec{
+				Match: "kube.*",
+				AzureKusto: &output.AzureKusto{
+					AuthType:          "managed_identity",
+					ClientID:          "system",
+					IngestionEndpoint: "https://ingest-logs.eastus.kusto.windows.net",
+					DatabaseName:      "observability",
+					TableName:         "FluentBit",
+					BufferingEnabled:  new(true),
+					BufferDir:         "/var/lib/fluent-bit/azure-kusto/",
+					UploadFileSize:    "100M",
+				},
+			},
+		}},
+	}
+}
+
+func TestAzureKustoOutput_Load(t *testing.T) {
+	g := NewGomegaWithT(t)
+	sl := plugins.NewSecretLoader(nil, "testnamespace")
+
+	expected := `[Output]
+    Name    azure_kusto
+    Match    kube.*
+    auth_type    managed_identity
+    client_id    system
+    ingestion_endpoint    https://ingest-logs.eastus.kusto.windows.net
+    database_name    observability
+    table_name    FluentBit
+    buffering_enabled    true
+    buffer_dir    /var/lib/fluent-bit/azure-kusto/
+    upload_file_size    100M
+`
+
+	result, err := azureKustoOutput().Load(sl)
+	g.Expect(err).NotTo(HaveOccurred())
+	g.Expect(result).To(Equal(expected))
+}
+
+func TestAzureKustoOutput_LoadAsYaml(t *testing.T) {
+	g := NewGomegaWithT(t)
+	sl := plugins.NewSecretLoader(nil, "testnamespace")
+
+	expected := `outputs:
+  - name: azure_kusto
+    match: "kube.*"
+    auth_type: managed_identity
+    client_id: system
+    ingestion_endpoint: https://ingest-logs.eastus.kusto.windows.net
+    database_name: observability
+    table_name: FluentBit
+    buffering_enabled: true
+    buffer_dir: /var/lib/fluent-bit/azure-kusto/
+    upload_file_size: 100M
+`
+
+	result, err := azureKustoOutput().LoadAsYaml(sl, 0)
+	g.Expect(err).NotTo(HaveOccurred())
+	g.Expect(result).To(Equal(expected))
+}

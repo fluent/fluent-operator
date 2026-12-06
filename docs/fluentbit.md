@@ -548,6 +548,7 @@ OutputSpec defines the desired state of ClusterOutput
 | alias | A user friendly alias name for this output plugin. Used in metrics for distinction of each configured output. | string |
 | logLevel | Set the plugin's logging verbosity level. Allowed values are: off, error, warn, info, debug and trace, Defaults to the SERVICE section's Log_Level | string |
 | azureBlob | AzureBlob defines AzureBlob Output Configuration | *[output.AzureBlob](plugins/fluentbit/output/azure_blob.md) |
+| azureKusto | AzureKusto defines AzureKusto Output Configuration | *[output.AzureKusto](plugins/fluentbit/output/azure_kusto.md) |
 | azureLogAnalytics | AzureLogAnalytics defines AzureLogAnalytics Output Configuration | *[output.AzureLogAnalytics](plugins/fluentbit/output/azure_log_analytics.md) |
 | azureLogsIngestion | AzureLogsIngestion defines AzureLogsIngestion Output Configuration | *[output.AzureLogsIngestion](plugins/fluentbit/output/azure_logs_ingestion.md) |
 | cloudWatch | CloudWatch defines CloudWatch Output Configuration | *[output.CloudWatch](plugins/fluentbit/output/cloud_watch.md) |
