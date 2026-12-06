@@ -39,12 +39,10 @@ func MakeDaemonSet(fb fluentbitv1alpha2.FluentBit, logPath string) *appsv1.Daemo
 	}
 
 	ds := appsv1.DaemonSet{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:        fb.Name,
-			Namespace:   fb.Namespace,
-			Labels:      labels,
-			Annotations: dsAnnotations,
-		},
+		Name:        fb.Name,
+		Namespace:   fb.Namespace,
+		Labels:      labels,
+		Annotations: dsAnnotations,
 		Spec: appsv1.DaemonSetSpec{
 			Selector: &metav1.LabelSelector{
 				MatchLabels: labels,
@@ -158,10 +156,8 @@ func MakeDaemonSet(fb fluentbitv1alpha2.FluentBit, logPath string) *appsv1.Daemo
 	for _, secret := range fb.Spec.Secrets {
 		specTemplateSpec.Volumes = append(specTemplateSpec.Volumes, corev1.Volume{
 			Name: secret,
-			VolumeSource: corev1.VolumeSource{
-				Secret: &corev1.SecretVolumeSource{
-					SecretName: secret,
-				},
+			Secret: &corev1.SecretVolumeSource{
+				SecretName: secret,
 			},
 		})
 		specTemplateSpec.Containers[0].VolumeMounts = append(specTemplateSpec.Containers[0].VolumeMounts, corev1.VolumeMount{
@@ -224,10 +220,8 @@ func makeVolumes(fb fluentbitv1alpha2.FluentBit, logPath string) []corev1.Volume
 	volumes := []corev1.Volume{
 		{
 			Name: "config",
-			VolumeSource: corev1.VolumeSource{
-				Secret: &corev1.SecretVolumeSource{
-					SecretName: fb.Spec.FluentBitConfigName,
-				},
+			Secret: &corev1.SecretVolumeSource{
+				SecretName: fb.Spec.FluentBitConfigName,
 			},
 		},
 	}
@@ -236,26 +230,20 @@ func makeVolumes(fb fluentbitv1alpha2.FluentBit, logPath string) []corev1.Volume
 		logVolumes := []corev1.Volume{
 			{
 				Name: "varlibcontainers",
-				VolumeSource: corev1.VolumeSource{
-					HostPath: &corev1.HostPathVolumeSource{
-						Path: logPath,
-					},
+				HostPath: &corev1.HostPathVolumeSource{
+					Path: logPath,
 				},
 			},
 			{
 				Name: "varlogs",
-				VolumeSource: corev1.VolumeSource{
-					HostPath: &corev1.HostPathVolumeSource{
-						Path: "/var/log",
-					},
+				HostPath: &corev1.HostPathVolumeSource{
+					Path: "/var/log",
 				},
 			},
 			{
 				Name: "systemd",
-				VolumeSource: corev1.VolumeSource{
-					HostPath: &corev1.HostPathVolumeSource{
-						Path: "/var/log/journal",
-					},
+				HostPath: &corev1.HostPathVolumeSource{
+					Path: "/var/log/journal",
 				},
 			},
 		}

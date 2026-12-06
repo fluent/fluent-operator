@@ -29,12 +29,10 @@ func MakeFluentdDaemonSet(fd fluentdv1alpha1.Fluentd) *appsv1.DaemonSet {
 	}
 
 	ds := appsv1.DaemonSet{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:        fd.Name,
-			Namespace:   fd.Namespace,
-			Labels:      labels,
-			Annotations: makeFluentdWorkloadAnnotations(fd),
-		},
+		Name:        fd.Name,
+		Namespace:   fd.Namespace,
+		Labels:      labels,
+		Annotations: makeFluentdWorkloadAnnotations(fd),
 		Spec: appsv1.DaemonSetSpec{
 			Selector: &metav1.LabelSelector{
 				MatchLabels: labels,
@@ -52,26 +50,20 @@ func MakeFluentdDaemonSet(fd fluentdv1alpha1.Fluentd) *appsv1.DaemonSet {
 					Volumes: []corev1.Volume{
 						{
 							Name: SecretVolName,
-							VolumeSource: corev1.VolumeSource{
-								Secret: &corev1.SecretVolumeSource{
-									SecretName: fmt.Sprintf("%s-config", fd.Name),
-								},
+							Secret: &corev1.SecretVolumeSource{
+								SecretName: fmt.Sprintf("%s-config", fd.Name),
 							},
 						},
 						{
 							Name: "varlogs",
-							VolumeSource: corev1.VolumeSource{
-								HostPath: &corev1.HostPathVolumeSource{
-									Path: "/var/log",
-								},
+							HostPath: &corev1.HostPathVolumeSource{
+								Path: "/var/log",
 							},
 						},
 						{
 							Name: "systemd",
-							VolumeSource: corev1.VolumeSource{
-								HostPath: &corev1.HostPathVolumeSource{
-									Path: "/var/log/journal",
-								},
+							HostPath: &corev1.HostPathVolumeSource{
+								Path: "/var/log/journal",
 							},
 						},
 					},

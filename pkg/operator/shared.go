@@ -16,10 +16,8 @@ func configureBufferVolume(fd fluentdv1alpha1.Fluentd, specTemplateSpec *corev1.
 
 		if bufferpv.HostPath != nil {
 			specTemplateSpec.Volumes = append(specTemplateSpec.Volumes, corev1.Volume{
-				Name: bufferVolName,
-				VolumeSource: corev1.VolumeSource{
-					HostPath: bufferpv.HostPath,
-				},
+				Name:     bufferVolName,
+				HostPath: bufferpv.HostPath,
 			})
 
 			specTemplateSpec.Containers[0].VolumeMounts = append(specTemplateSpec.Containers[0].VolumeMounts, corev1.VolumeMount{
@@ -32,10 +30,8 @@ func configureBufferVolume(fd fluentdv1alpha1.Fluentd, specTemplateSpec *corev1.
 
 		if bufferpv.EmptyDir != nil {
 			specTemplateSpec.Volumes = append(specTemplateSpec.Volumes, corev1.Volume{
-				Name: bufferVolName,
-				VolumeSource: corev1.VolumeSource{
-					EmptyDir: bufferpv.EmptyDir,
-				},
+				Name:     bufferVolName,
+				EmptyDir: bufferpv.EmptyDir,
 			})
 
 			specTemplateSpec.Containers[0].VolumeMounts = append(specTemplateSpec.Containers[0].VolumeMounts, corev1.VolumeMount{

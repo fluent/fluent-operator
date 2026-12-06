@@ -42,9 +42,9 @@ func TestFilter_GeoIP2_ParamsCommonParams(t *testing.T) {
 	sl := plugins.NewSecretLoader(nil, "test namespace")
 
 	geoip2 := GeoIP2{
-		CommonParams: plugins.CommonParams{Alias: "geoip"},
-		Database:     "/geoip/GeoLite2-Country.mmdb",
-		LookupKeys:   []string{"ip"},
+		Alias:      "geoip",
+		Database:   "/geoip/GeoLite2-Country.mmdb",
+		LookupKeys: []string{"ip"},
 		Records: []GeoIP2Record{
 			{Key: "country", LookupKey: "ip", Value: "%{country.iso_code}"},
 		},
