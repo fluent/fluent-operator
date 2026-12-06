@@ -452,7 +452,7 @@ spec:
                   threaded:
                     description: Threaded mechanism allows input plugin to run in
                       a separate thread which helps to desaturate the main pipeline.
-                    type: string
+                    type: boolean
                 type: object
               kubernetesEvents:
                 description: KubernetesEvents defines the KubernetesEvents input plugin

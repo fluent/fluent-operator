@@ -233,7 +233,7 @@ func (in *Kmsg) DeepCopyInto(out *Kmsg) {
 	}
 	if in.Threaded != nil {
 		in, out := &in.Threaded, &out.Threaded
-		*out = new(string)
+		*out = new(bool)
 		**out = **in
 	}
 }

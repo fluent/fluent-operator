@@ -21,13 +21,13 @@ func TestKmsg_Params(t *testing.T) {
 	kmsg := Kmsg{
 		Tag:       "kernel",
 		PrioLevel: new(int32(4)),
-		Threaded:  new("on"),
+		Threaded:  new(true),
 	}
 
 	expected := params.NewKVs()
 	expected.Insert("Tag", "kernel")
 	expected.Insert("Prio_Level", "4")
-	expected.Insert("Threaded", "on")
+	expected.Insert("Threaded", "true")
 
 	kvs, err := kmsg.Params(sl)
 	g.Expect(err).NotTo(HaveOccurred())

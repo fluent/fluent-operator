@@ -8,6 +8,8 @@ import (
 // +kubebuilder:object:generate:=true
 
 // The kmsg input plugin reads the Linux kernel log buffer from /dev/kmsg. <br />
+// /dev/kmsg has to be mounted into the Fluent Bit pods through the FluentBit `volumes` and `volumeMounts`,
+// and reading it usually needs the CAP_SYSLOG capability or a privileged container. <br />
 // **For full documentation, refer to https://docs.fluentbit.io/manual/pipeline/inputs/kernel-logs**
 type Kmsg struct {
 	// Tag name associated to all records coming from this plugin.
@@ -18,7 +20,7 @@ type Kmsg struct {
 	// +kubebuilder:validation:Maximum:=8
 	PrioLevel *int32 `json:"prioLevel,omitempty"`
 	// Threaded mechanism allows input plugin to run in a separate thread which helps to desaturate the main pipeline.
-	Threaded *string `json:"threaded,omitempty"`
+	Threaded *bool `json:"threaded,omitempty"`
 }
 
 func (*Kmsg) Name() string {
