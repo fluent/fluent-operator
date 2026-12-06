@@ -645,8 +645,9 @@ spec:
                       default is all processes.
                     type: string
                   procfsPath:
-                    description: The mount point used to collect process information
-                      and metrics, default is /proc.
+                    description: |-
+                      The mount point used to collect process information and metrics, default is /proc.
+                      Set it to the path where the host's /proc is mounted to collect host processes.
                     type: string
                   scrapeInterval:
                     description: The rate at which metrics are collected from the
