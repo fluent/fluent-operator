@@ -20,14 +20,20 @@ release. If `.github/workflows/sync-helm-charts.yaml` exists on `master`, look f
 gh pr list -R fluent/helm-charts --state all --search "chore/fluent-operator-<tag> in:head"
 ```
 
-If a PR exists, skip to step 5 and review it. If the workflow run failed, check its logs before
-doing it by hand.
+If a PR exists, check out its branch in the helm-charts clone and continue at step 4: the
+workflow writes the CHANGELOG entries but doesn't review them. If the workflow run failed, check
+its logs before doing it by hand.
 
 ## 2. Prerequisites
 
 - The release tag and the previous tag exist locally: `git fetch upstream --tags`
   (the remote for fluent/fluent-operator may be named `upstream` or `origin`).
-- `helm`, `mise` (to run the helm-docs version CI uses) and `uvx` (for `rumdl`) are installed.
+- `helm`, `helm-docs`, `rsync` and `uvx` (for `rumdl`) are on `PATH`. Install them however you
+  like (Homebrew, mise, ...). The sync script calls `rsync` and `helm-docs` directly.
+- `helm-docs` is the latest release, because helm-charts CI uses it and other versions render
+  READMEs differently. Compare `helm-docs --version` with
+  `gh release view -R norwoodj/helm-docs --json tagName -q .tagName`. If they differ, upgrade it
+  (e.g. `brew upgrade helm-docs`) or tell the user before running anything.
 - A fluent/helm-charts clone, usually `../helm-charts`, with a fork remote to push to. Ask the
   user where it is if it isn't there. Branch from the latest `main` of fluent/helm-charts:
 
@@ -58,26 +64,32 @@ If the script isn't on `master` yet (#2092 not merged), take it from the PR and 
 
 ```shell
 git fetch upstream pull/2092/head:pr-2092
-git show pr-2092:hack/sync-helm-charts.sh > "$TMPDIR/sync-helm-charts.sh"
-sed -i.bak "s|^FLUENT_ROOT=.*|FLUENT_ROOT=$(pwd)|" "$TMPDIR/sync-helm-charts.sh"
-bash "$TMPDIR/sync-helm-charts.sh" v3.12.0 ../helm-charts
+SCRIPT=$(mktemp)
+git show pr-2092:hack/sync-helm-charts.sh > "$SCRIPT"
+sed -i.bak "s|^FLUENT_ROOT=.*|FLUENT_ROOT=$(pwd)|" "$SCRIPT"
+bash "$SCRIPT" v3.12.0 ../helm-charts
 ```
 
 The script refuses a tag that isn't newer than the published `appVersion` (e.g. a patch release
-on an older minor line). Do those by hand: copy the chart files, bump `version` and `appVersion`
-in each `Chart.yaml`, write the CHANGELOG entries, and run helm-docs as in step 6.
+on an older minor line). Don't work around it: publishing an older release from `main` would ship
+older operator code and CRDs under a newer chart version. Stop and ask the user how they want to
+release it.
 
 ## 4. Fix the generated CHANGELOGs
 
-The entries come straight from commit subjects, so read every `CHANGELOG.md` diff and fix:
+The entries come straight from commit subjects, so read every `CHANGELOG.md` diff and fix them.
+All diffs here are in the helm-charts clone, so use `git -C ../helm-charts diff` (or `cd` there
+first), not this repo:
 
 - **Upgrade notes.** Read the GitHub release notes (`gh release view <tag> -R fluent/fluent-operator`).
   Anything under "Upgrade Notes" or marked breaking must be in the `fluent-operator` chart
   CHANGELOG under `### Changed`, with what users must do and a link to the release.
-- **Values changes.** Read `git diff -- charts/fluent-operator/values.yaml`. A removed or changed
-  default needs a `### Changed` entry saying what changed and what users should set.
-- **RBAC changes.** Read the diff of `templates/fluent-operator-clusterRole.yaml` and mention
-  new permissions.
+- **Values changes.** Read `git -C ../helm-charts diff -- charts/fluent-operator/values.yaml`.
+  A removed or changed default needs a `### Changed` entry saying what changed and what users
+  should set.
+- **RBAC changes.** Read
+  `git -C ../helm-charts diff -- charts/fluent-operator/templates/fluent-operator-clusterRole.yaml`
+  and mention new permissions.
 - **Image bumps.** Commits from the bump-fluent-bit workflow have multi-line subjects and no
   PR number. Collapse them into one "Bumped default Fluent Bit image tag to `X`" line.
 - **Duplicates and noise.** Drop entries that say the same thing twice or that don't affect the
@@ -97,17 +109,14 @@ per change, PR link at the end, and a `[vX.Y.Z]` release link at the bottom of t
 Run from the helm-charts checkout. These mirror its `Validate PR` workflow.
 
 CI installs the **latest** helm-docs release, runs it over **every** chart, and fails if any
-file changes. A local helm-docs that is older or newer than the latest release renders the
-READMEs differently, so use the same version CI does:
+file changes. Use the version checked in step 2:
 
 ```shell
-HELM_DOCS=$(gh release view -R norwoodj/helm-docs --json tagName -q .tagName | sed 's/^v//')
 for c in fluent-operator fluent-operator-fluent-bit-crds fluent-operator-fluentd-crds; do
   helm lint charts/$c && helm template t charts/$c > /dev/null
 done
 # Run helm-docs on all charts, exactly as CI does.
-mise x "helm-docs@${HELM_DOCS}" -- helm-docs \
-  --template-files=./_templates.gotmpl --template-files=./_chart-readme.md.gotmpl
+helm-docs --template-files=./_templates.gotmpl --template-files=./_chart-readme.md.gotmpl
 git status --short
 uvx rumdl check charts/fluent-operator*
 ```
