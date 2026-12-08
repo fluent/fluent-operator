@@ -1,5 +1,25 @@
 # Change Log
 
+## [3.13.0](https://github.com/fluent/fluent-operator/compare/v3.12.0...v3.13.0) (2026-12-08)
+
+
+### Features
+
+* **fluentbit:** add the azure_kusto output ([#2173](https://github.com/fluent/fluent-operator/issues/2173)) ([f1f1836](https://github.com/fluent/fluent-operator/commit/f1f183696dcdfb85c6a07b4ef5b3a01df7a804cd))
+* **fluentbit:** add the shared HTTP server settings to the HTTP-based inputs ([#2175](https://github.com/fluent/fluent-operator/issues/2175)) ([adfac4d](https://github.com/fluent/fluent-operator/commit/adfac4d0a00dbb14055c257511735d01cdcfbcd5))
+
+
+### Bug Fixes
+
+* **ci:** avoid SIGPIPE in Fluent Bit tag check ([d9b331f](https://github.com/fluent/fluent-operator/commit/d9b331fd4dbaa0aa10ba2aff6dfad2ce995a9d4c))
+* **fluent-watcher:** reload fluent-bit after the config volume is switched ([#2140](https://github.com/fluent/fluent-operator/issues/2140)) ([e565523](https://github.com/fluent/fluent-operator/commit/e5655231f906ec27640fb4f3e7abecc81827f16d))
+* **fluentbit:** remove unused Azure Kusto test metadata ([89a1af6](https://github.com/fluent/fluent-operator/commit/89a1af664c9bba745efd2893a04f1b238f461880))
+
+
+### Dependencies
+
+* **deps:** Bump the k8s-io group across 1 directory with 3 updates ([ff3886b](https://github.com/fluent/fluent-operator/commit/ff3886b08083649e7ffcfe90be69eddbf0063193))
+
 ## [3.12.0](https://github.com/fluent/fluent-operator/compare/v3.11.0...v3.12.0) (2026-12-02)
 
 
