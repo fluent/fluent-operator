@@ -592,13 +592,6 @@ func TestHTTPOutputWithWorkers_LoadAsYaml(t *testing.T) {
 func azureKustoOutput() ClusterOutputList {
 	return ClusterOutputList{
 		Items: []ClusterOutput{{
-			TypeMeta: metav1.TypeMeta{
-				APIVersion: "fluentbit.fluent.io/v1alpha2",
-				Kind:       "ClusterOutput",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name: "azure_kusto_output",
-			},
 			Spec: OutputSpec{
 				Match: "kube.*",
 				AzureKusto: &output.AzureKusto{
