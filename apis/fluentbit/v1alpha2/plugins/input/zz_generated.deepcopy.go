@@ -406,14 +406,14 @@ func (in *PrometheusRemoteWrite) DeepCopyInto(out *PrometheusRemoteWrite) {
 		*out = new(bool)
 		**out = **in
 	}
-	if in.HTTPServer != nil {
-		in, out := &in.HTTPServer, &out.HTTPServer
-		*out = new(plugins.HTTPServer)
-		(*in).DeepCopyInto(*out)
-	}
 	if in.TLS != nil {
 		in, out := &in.TLS, &out.TLS
 		*out = new(plugins.TLS)
+		(*in).DeepCopyInto(*out)
+	}
+	if in.HTTPServer != nil {
+		in, out := &in.HTTPServer, &out.HTTPServer
+		*out = new(plugins.HTTPServer)
 		(*in).DeepCopyInto(*out)
 	}
 }

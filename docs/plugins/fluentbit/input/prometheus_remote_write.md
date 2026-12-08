@@ -13,5 +13,5 @@ The Prometheus Remote Write input plugin receives metrics sent with the Promethe
 | bufferChunkSize | Size of the chunks allocated to read a request, up to bufferMaxSize, defaults to 512K. | string |
 | successfulResponseCode | HTTP status code returned for a successfully ingested request, defaults to 201. | *int32 |
 | threaded | Run the input in its own thread instead of the main event loop. | *bool |
-| httpServer | Listener settings shared by the HTTP-based inputs, such as the number of listener threads. | *[plugins.HTTPServer](../http_server.md) |
 | tls | TLS settings of the listener. Set crtFile and keyFile to accept remote write requests over HTTPS. | *[plugins.TLS](../tls.md) |
+| httpServer | Listener settings shared by the HTTP-based inputs, such as the number of listener threads. | *[plugins.HTTPServer](../http_server.md) |
