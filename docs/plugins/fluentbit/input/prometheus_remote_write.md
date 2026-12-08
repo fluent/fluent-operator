@@ -14,3 +14,4 @@ The Prometheus Remote Write input plugin receives metrics sent with the Promethe
 | successfulResponseCode | HTTP status code returned for a successfully ingested request, defaults to 201. | *int32 |
 | threaded | Run the input in its own thread instead of the main event loop. | *bool |
 | tls | TLS settings of the listener. Set crtFile and keyFile to accept remote write requests over HTTPS. | *[plugins.TLS](../tls.md) |
+| httpServer | Listener settings shared by the HTTP-based inputs, such as the number of listener threads. | *[plugins.HTTPServer](../http_server.md) |

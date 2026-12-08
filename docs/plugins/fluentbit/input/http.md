@@ -13,3 +13,4 @@ The HTTP input plugin allows you to send custom records to an HTTP endpoint. **F
 | successfulResponseCode | It allows to set successful response code. 200, 201 and 204 are supported,default 201. | *int32 |
 | successfulHeader | Add an HTTP header key/value pair on success. Multiple headers can be set. Example: X-Custom custom-answer. | string |
 | tls |  | *[plugins.TLS](../tls.md) |
+| httpServer | Listener settings shared by the HTTP-based inputs, such as the number of listener threads. | *[plugins.HTTPServer](../http_server.md) |

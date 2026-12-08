@@ -14,3 +14,4 @@ The OpenTelemetry plugin allows you to ingest telemetry data as per the OTLP spe
 | successfulResponseCode | It allows to set successful response code. 200, 201 and 204 are supported(default 201). | *int32 |
 | tag | opentelemetry uses the tag value for incoming metrics. | string |
 | tagFromURI | If true, tag will be created from uri. e.g. v1_metrics from /v1/metrics | *bool |
+| httpServer | Listener settings shared by the HTTP-based inputs, such as the number of listener threads. | *[plugins.HTTPServer](../http_server.md) |

@@ -34,6 +34,7 @@ var (
 		"Secret":             "secret.md",
 		"plugins.TLS":        "../tls.md",
 		"plugins.Networking": "../net.md",
+		"plugins.HTTPServer": "../http_server.md",
 	}
 
 	kubernetes_link_templates = map[string]string{

@@ -37,6 +37,8 @@ type PrometheusRemoteWrite struct {
 	Threaded *bool `json:"threaded,omitempty"`
 	// TLS settings of the listener. Set crtFile and keyFile to accept remote write requests over HTTPS.
 	*plugins.TLS `json:"tls,omitempty"`
+	// Listener settings shared by the HTTP-based inputs, such as the number of listener threads.
+	HTTPServer *plugins.HTTPServer `json:"httpServer,omitempty"`
 }
 
 func (*PrometheusRemoteWrite) Name() string {
@@ -62,6 +64,14 @@ func (p *PrometheusRemoteWrite) Params(sl plugins.SecretLoader) (*params.KVs, er
 			return nil, err
 		}
 		kvs.Merge(tls)
+	}
+
+	if p.HTTPServer != nil {
+		httpServer, err := p.HTTPServer.Params(sl)
+		if err != nil {
+			return nil, err
+		}
+		kvs.Merge(httpServer)
 	}
 
 	return kvs, nil

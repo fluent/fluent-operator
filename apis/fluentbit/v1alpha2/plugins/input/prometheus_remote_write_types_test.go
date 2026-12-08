@@ -58,6 +58,38 @@ func TestInput_PrometheusRemoteWrite_ParamsOnlySetFields(t *testing.T) {
 	g.Expect(kvs).To(Equal(expected))
 }
 
+func TestInput_PrometheusRemoteWrite_ParamsHTTPServer(t *testing.T) {
+	g := NewGomegaWithT(t)
+
+	sl := plugins.NewSecretLoader(nil, "test namespace")
+
+	prw := PrometheusRemoteWrite{
+		Port: new(int32(8080)),
+		TLS: &plugins.TLS{
+			CRTFile: "/fluent-bit/tls/tls.crt",
+			KeyFile: "/fluent-bit/tls/tls.key",
+		},
+		HTTPServer: &plugins.HTTPServer{
+			Workers:                new(int32(4)),
+			IngressQueueEventLimit: new(int32(16384)),
+			IngressQueueByteLimit:  "512M",
+		},
+	}
+
+	expected := params.NewKVs()
+	expected.Insert("port", "8080")
+	expected.Insert("tls", "On")
+	expected.Insert("tls.crt_file", "/fluent-bit/tls/tls.crt")
+	expected.Insert("tls.key_file", "/fluent-bit/tls/tls.key")
+	expected.Insert("http_server.workers", "4")
+	expected.Insert("http_server.ingress_queue_event_limit", "16384")
+	expected.Insert("http_server.ingress_queue_byte_limit", "512M")
+
+	kvs, err := prw.Params(sl)
+	g.Expect(err).NotTo(HaveOccurred())
+	g.Expect(kvs).To(Equal(expected))
+}
+
 func TestInput_PrometheusRemoteWrite_ParamsTLS(t *testing.T) {
 	g := NewGomegaWithT(t)
 
