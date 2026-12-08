@@ -25,6 +25,7 @@ import (
 // NOTE: json tags are required.  Any new fields you add must have json tags for the fields to be serialized.
 
 // OutputSpec defines the desired state of Output
+// +kubebuilder:validation:XValidation:rule="!has(self.outputs) || self.outputs.all(o, !has(o.elasticsearchDynamic))",message="elasticsearchDynamic is only allowed in a ClusterOutput"
 type OutputSpec struct {
 	Outputs []output.Output `json:"outputs,omitempty"`
 }
