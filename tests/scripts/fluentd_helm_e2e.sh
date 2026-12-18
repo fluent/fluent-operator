@@ -7,9 +7,10 @@ E2E_DIR=$(realpath "$(dirname "$0")/..")
 LOGGING_NAMESPACE=fluent
 IMAGE_TAG=$(date "+%Y-%m-%d-%H-%M-%S")
 KIND_CLUSTER="${KIND_CLUSTER:-fluent-operator-test-e2e}"
+GINKGO_BIN="${GINKGO_BIN:-ginkgo}"
 
 function build_ginkgo_test() {
-  ginkgo build -r e2e/fluentd/
+  "$GINKGO_BIN" build -r e2e/fluentd/
 }
 
 # shellcheck disable=SC2329

@@ -105,7 +105,7 @@ cleanup-test-e2e:
 test-e2e: setup-test-e2e fluentd-e2e ## Run the e2e tests against a Kind k8s instance that is spun up.
 
 %-e2e: ginkgo
-	@export KIND_CLUSTER=$(KIND_CLUSTER); export PATH="$$PWD/bin:$$PATH"; tests/scripts/$*_e2e.sh
+	@KIND_CLUSTER="$(KIND_CLUSTER)" GINKGO_BIN="$(abspath $(LOCALBIN))/ginkgo" PATH="$(abspath $(LOCALBIN)):$$PATH" tests/scripts/$*_e2e.sh
 
 .PHONY: lint
 lint: golangci-lint ## Run golangci-lint linter
@@ -229,7 +229,6 @@ KUSTOMIZE ?= $(LOCALBIN)/kustomize
 CONTROLLER_GEN ?= $(LOCALBIN)/controller-gen
 ENVTEST ?= $(LOCALBIN)/setup-envtest
 GOLANGCI_LINT = $(LOCALBIN)/golangci-lint
-GINKGO = $(LOCALBIN)/ginkgo
 CODE_GENERATOR = $(LOCALBIN)/code-generator
 KIND = $(LOCALBIN)/kind
 
@@ -241,7 +240,6 @@ ENVTEST_VERSION ?= $(shell go list -m -f "{{ .Version }}" sigs.k8s.io/controller
 #ENVTEST_K8S_VERSION is the version of Kubernetes to use for setting up ENVTEST binaries (i.e. 1.31)
 ENVTEST_K8S_VERSION ?= $(shell go list -m -f "{{ .Version }}" k8s.io/api | awk -F'[v.]' '{printf "1.%d", $$3}')
 GOLANGCI_LINT_VERSION ?= v2.15.0
-GINKGO_VERSION ?= v2.27.2
 CODE_GENERATOR_VERSION ?= v0.32.3
 KIND_VERSION ?= v0.30.0
 
@@ -274,9 +272,9 @@ $(GOLANGCI_LINT): $(LOCALBIN)
 	$(call go-install-tool,$(GOLANGCI_LINT),github.com/golangci/golangci-lint/v2/cmd/golangci-lint,$(GOLANGCI_LINT_VERSION))
 
 .PHONY: ginkgo
-ginkgo: $(GINKGO) ## Download ginkgo locally if necessary.
-$(GINKGO): $(LOCALBIN)
-	$(call go-install-tool,$(GINKGO),github.com/onsi/ginkgo/v2/ginkgo,$(GINKGO_VERSION))
+ginkgo: | $(LOCALBIN) ## Install the Ginkgo CLI using the same module graph as the tests.
+	@if [ -L "$(LOCALBIN)/ginkgo" ]; then rm "$(LOCALBIN)/ginkgo"; fi
+	GOBIN="$(abspath $(LOCALBIN))" go install github.com/onsi/ginkgo/v2/ginkgo
 
 .PHONY: code-generator
 code-generator: $(CODE_GENERATOR) ## Download code-generator locally if necessary.

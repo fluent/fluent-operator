@@ -27,9 +27,11 @@ if [ -z "$BUILD_ARCH" ]; then
   esac
 fi
 
-GINKGO_BIN="ginkgo"
-if [ -f "$PROJECT_ROOT/bin/ginkgo" ]; then
-  GINKGO_BIN="$PROJECT_ROOT/bin/ginkgo"
+if [ -z "${GINKGO_BIN:-}" ]; then
+  GINKGO_BIN="ginkgo"
+  if [ -x "$PROJECT_ROOT/bin/ginkgo" ]; then
+    GINKGO_BIN="$PROJECT_ROOT/bin/ginkgo"
+  fi
 fi
 
 function build_ginkgo_test() {
