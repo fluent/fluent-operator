@@ -42,7 +42,6 @@ on:
 
 env:
   KUBECTL_VERSION: v1.37.4
-  HELM_VERSION: v3.17.2
 
 jobs:
   basic_tests:
