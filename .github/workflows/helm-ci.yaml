@@ -14,7 +14,7 @@ on:
       - "go.sum"
 
 env:
-  KUBECTL_VERSION: v1.25.1
+  KUBECTL_VERSION: v1.37.4
   HELM_VERSION: v3.17.2
 
 jobs:
@@ -49,8 +49,8 @@ jobs:
         with:
           version: ${{ env.HELM_VERSION }}
 
-      - name: Install dependences
-        run: make kind ginkgo setup-test-e2e
+      - name: Set up Kind cluster
+        run: make setup-test-e2e
 
       - name: Run helm e2e tests
         run: make fluentd_helm-e2e
