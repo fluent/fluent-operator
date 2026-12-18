@@ -48,6 +48,8 @@ type InputSpec struct {
 	Systemd *input.Systemd `json:"systemd,omitempty"`
 	// NodeExporterMetrics defines Node Exporter Metrics Input configuration.
 	NodeExporterMetrics *input.NodeExporterMetrics `json:"nodeExporterMetrics,omitempty"`
+	// ProcessExporterMetrics defines Process Exporter Metrics Input configuration.
+	ProcessExporterMetrics *input.ProcessExporterMetrics `json:"processExporterMetrics,omitempty"`
 	// PrometheusScrapeMetrics  defines Prometheus Scrape Metrics Input configuration.
 	PrometheusScrapeMetrics *input.PrometheusScrapeMetrics `json:"prometheusScrapeMetrics,omitempty"`
 	// FluentBitMetrics defines Fluent Bit Metrics Input configuration.

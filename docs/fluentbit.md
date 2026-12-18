@@ -456,6 +456,7 @@ InputSpec defines the desired state of ClusterInput
 | tail | Tail defines Tail Input configuration. | *[input.Tail](plugins/fluentbit/input/tail.md) |
 | systemd | Systemd defines Systemd Input configuration. | *[input.Systemd](plugins/fluentbit/input/systemd.md) |
 | nodeExporterMetrics | NodeExporterMetrics defines Node Exporter Metrics Input configuration. | *[input.NodeExporterMetrics](plugins/fluentbit/input/node_exporter_metrics.md) |
+| processExporterMetrics | ProcessExporterMetrics defines Process Exporter Metrics Input configuration. | *[input.ProcessExporterMetrics](plugins/fluentbit/input/process_exporter_metrics.md) |
 | prometheusScrapeMetrics | PrometheusScrapeMetrics  defines Prometheus Scrape Metrics Input configuration. | *[input.PrometheusScrapeMetrics](plugins/fluentbit/input/prometheus_scrape_metrics.md) |
 | fluentBitMetrics | FluentBitMetrics defines Fluent Bit Metrics Input configuration. | *[input.FluentbitMetrics](plugins/fluentbit/input/fluentbit_metrics.md) |
 | customPlugin | CustomPlugin defines Custom Input configuration. | *[custom.CustomPlugin](plugins/fluentbit/custom/custom_plugin.md) |

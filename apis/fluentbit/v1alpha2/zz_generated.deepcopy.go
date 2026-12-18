@@ -1164,6 +1164,11 @@ func (in *InputSpec) DeepCopyInto(out *InputSpec) {
 		*out = new(input.NodeExporterMetrics)
 		(*in).DeepCopyInto(*out)
 	}
+	if in.ProcessExporterMetrics != nil {
+		in, out := &in.ProcessExporterMetrics, &out.ProcessExporterMetrics
+		*out = new(input.ProcessExporterMetrics)
+		**out = **in
+	}
 	if in.PrometheusScrapeMetrics != nil {
 		in, out := &in.PrometheusScrapeMetrics, &out.PrometheusScrapeMetrics
 		*out = new(input.PrometheusScrapeMetrics)
