@@ -7,17 +7,17 @@ import (
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins/params"
 	. "github.com/onsi/gomega"
 	corev1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
 func azureKustoSecretLoader() plugins.SecretLoader {
 	secret := &corev1.Secret{
-		ObjectMeta: metav1.ObjectMeta{Name: "kusto-credentials", Namespace: "test namespace"},
 		Data: map[string][]byte{
 			"client-secret": []byte("app-secret\n"),
 		},
 	}
+	secret.Name = "kusto-credentials"
+	secret.Namespace = "test namespace"
 	return plugins.NewSecretLoader(fake.NewClientBuilder().WithObjects(secret).Build(), "test namespace")
 }
 
