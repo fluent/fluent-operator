@@ -17,10 +17,18 @@ limitations under the License.
 package controllers
 
 import (
+	"context"
+	"fmt"
+	"slices"
 	"strings"
 	"testing"
 
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins/input"
+	corev1 "k8s.io/api/core/v1"
+	ctrl "sigs.k8s.io/controller-runtime"
+	"sigs.k8s.io/controller-runtime/pkg/client"
+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+	logf "sigs.k8s.io/controller-runtime/pkg/log"
 	"sigs.k8s.io/yaml"
 
 	fluentbitv1alpha2 "github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2"
@@ -190,6 +198,63 @@ func TestGenerateRewriteTagConfigRuleKey(t *testing.T) {
 			want := "Rule    " + tc.wantKey + " ^(test)$ 098f6bcd4621d373cade4e832627b4f6.$TAG false"
 			if !strings.Contains(out, want) {
 				t.Fatalf("expected %q, got:\n%s", want, out)
+			}
+		})
+	}
+}
+
+// TestNamespaceRoutingInEveryFluentBitConfig verifies that each rendered config gets the generated
+// rewrite_tag filter, once per namespace, however many FluentBits select that namespace.
+func TestNamespaceRoutingInEveryFluentBitConfig(t *testing.T) {
+	const operatorNamespace = "fluent"
+	t.Setenv("NAMESPACE", operatorNamespace)
+
+	for _, tc := range []struct {
+		name    string
+		configs []string // the ClusterFluentBitConfig of each FluentBit
+	}{
+		{name: "two FluentBits with their own config", configs: []string{"config-a", "config-b"}},
+		{name: "two FluentBits sharing a config", configs: []string{"config-a", "config-a"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			objs := []client.Object{
+				&fluentbitv1alpha2.ClusterInput{
+					Name: "tail",
+					Spec: fluentbitv1alpha2.InputSpec{
+						Tail: &input.Tail{Tag: "kube.*", Path: "/var/log/containers/*.log"},
+					},
+				},
+				// Two FluentBitConfigs in one namespace still need only one filter.
+				&fluentbitv1alpha2.FluentBitConfig{Name: "tenant-1", Namespace: "tenant"},
+				&fluentbitv1alpha2.FluentBitConfig{Name: "tenant-2", Namespace: "tenant"},
+			}
+			for i, config := range tc.configs {
+				objs = append(objs, &fluentbitv1alpha2.FluentBit{
+					Name: fmt.Sprintf("fluent-bit-%d", i), Namespace: operatorNamespace,
+					Spec: fluentbitv1alpha2.FluentBitSpec{FluentBitConfigName: config},
+				})
+			}
+			for _, config := range slices.Compact(slices.Clone(tc.configs)) {
+				objs = append(objs, &fluentbitv1alpha2.ClusterFluentBitConfig{Name: config})
+			}
+
+			s := newConfigTestScheme(t)
+			cli := fake.NewClientBuilder().WithScheme(s).WithObjects(objs...).Build()
+			r := &FluentBitConfigReconciler{Client: cli, Log: logf.Log, Scheme: s}
+			if _, err := r.Reconcile(context.Background(), ctrl.Request{}); err != nil {
+				t.Fatalf("Reconcile returned error: %v", err)
+			}
+
+			for _, config := range tc.configs {
+				var sec corev1.Secret
+				key := client.ObjectKey{Namespace: operatorNamespace, Name: config}
+				if err := cli.Get(context.Background(), key, &sec); err != nil {
+					t.Fatalf("expected the rendered configuration Secret %s, got: %v", key, err)
+				}
+				mainCfg := string(sec.Data["fluent-bit.conf"])
+				if n := strings.Count(mainCfg, "Alias    namespace-routing-tenant"); n != 1 {
+					t.Errorf("expected 1 rewrite_tag filter for the namespace in %s, got %d:\n%s", config, n, mainCfg)
+				}
 			}
 		})
 	}
