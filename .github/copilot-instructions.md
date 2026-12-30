@@ -42,8 +42,8 @@ CI will fail if generated files are out of date (`git diff --exit-code` is check
 - controller-gen: v0.18.0
 - kustomize: v5.6.0
 - golangci-lint: v2.6.2
-- ginkgo: v2.27.2
-- kind: v0.30.0
+- ginkgo: v2.37.0
+- kind: v0.33.0
 
 ## Repository Layout
 
