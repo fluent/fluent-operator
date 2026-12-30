@@ -41,7 +41,7 @@ on:
       - "go.sum"
 
 env:
-  KUBECTL_VERSION: v1.25.1
+  KUBECTL_VERSION: v1.37.4
   HELM_VERSION: v3.17.2
 
 jobs:
@@ -110,9 +110,6 @@ jobs:
         uses: marcofranssen/setup-kubectl@b6fe8e928176acfb5d3508c3739af20b245b64ae # v3.1.1
         with:
           kubectlVersion: ${{ env.KUBECTL_VERSION }}
-
-      - name: Install dependences
-        run: make ginkgo kind
 
       - name: Run e2e tests
         run:  make test-e2e
