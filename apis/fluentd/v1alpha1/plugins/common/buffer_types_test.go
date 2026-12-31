@@ -15,8 +15,8 @@ func TestBufferParamsPath(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			bufferType := "file"
 			b := &Buffer{
-				BufferCommon: BufferCommon{Type: &bufferType},
-				Path:         &tc.path,
+				Type: &bufferType,
+				Path: &tc.path,
 			}
 
 			ps, err := b.Params(nil)
