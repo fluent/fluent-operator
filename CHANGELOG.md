@@ -1,5 +1,47 @@
 # Change Log
 
+## [3.13.0](https://github.com/fluent/fluent-operator/compare/v3.12.0...v3.13.0) (2026-12-31)
+
+
+### Features
+
+* **fluentbit:** add the azure_kusto output ([#2173](https://github.com/fluent/fluent-operator/issues/2173)) ([f1f1836](https://github.com/fluent/fluent-operator/commit/f1f183696dcdfb85c6a07b4ef5b3a01df7a804cd))
+* **fluentbit:** add the kmsg input plugin ([#2162](https://github.com/fluent/fluent-operator/issues/2162)) ([e35b4c8](https://github.com/fluent/fluent-operator/commit/e35b4c8e72d4519b098c242d9b600b6f71ec3571))
+* **fluentbit:** add the shared HTTP server settings to the HTTP-based inputs ([#2175](https://github.com/fluent/fluent-operator/issues/2175)) ([adfac4d](https://github.com/fluent/fluent-operator/commit/adfac4d0a00dbb14055c257511735d01cdcfbcd5))
+
+
+### Bug Fixes
+
+* **ci:** avoid SIGPIPE in Fluent Bit tag check ([d9b331f](https://github.com/fluent/fluent-operator/commit/d9b331fd4dbaa0aa10ba2aff6dfad2ce995a9d4c))
+* **ci:** remove Make and Fluentd build warnings ([#2187](https://github.com/fluent/fluent-operator/issues/2187)) ([c22a74a](https://github.com/fluent/fluent-operator/commit/c22a74a8b92340c173afacce2dd4e33af0af9d75))
+* **fluent-watcher:** reload fluent-bit after the config volume is switched ([#2140](https://github.com/fluent/fluent-operator/issues/2140)) ([e565523](https://github.com/fluent/fluent-operator/commit/e5655231f906ec27640fb4f3e7abecc81827f16d))
+* **fluentbit:** apply the namespace prefix to every branch of match_regex (GHSA-cm9x-mr9h-fpx9) ([4b136d3](https://github.com/fluent/fluent-operator/commit/4b136d36427f5740b6cda16ba6a4d41afdd443cd))
+* **fluentbit:** apply the namespace prefix to match keys in any letter case (GHSA-8r3m-987q-m2cm) ([b60132c](https://github.com/fluent/fluent-operator/commit/b60132c4a180d52662f7fe66e9c752e3e497453b))
+* **fluentbit:** reject line breaks in property names (GHSA-98cc-8r95-cfxp) ([200c59e](https://github.com/fluent/fluent-operator/commit/200c59ece4f5ba60aeca1838fd7ad442c30fd0b7))
+* **fluentbit:** reject NUL and YAML line break characters in property names and values (GHSA-c6jw-wx3c-5r64) ([32761fc](https://github.com/fluent/fluent-operator/commit/32761fc286c23f376a116bf8cdf93956d0e3d3d0))
+* **fluentbit:** remove unused Azure Kusto test metadata ([89a1af6](https://github.com/fluent/fluent-operator/commit/89a1af664c9bba745efd2893a04f1b238f461880))
+* **fluentbit:** render each namespaced custom plugin as its own YAML list item and skip unnamed ones ([94d330f](https://github.com/fluent/fluent-operator/commit/94d330f68d428c56d4619e93544ce4f2bce893f4))
+* **fluentd:** do not panic on a buffer path outside of /buffers ([#2188](https://github.com/fluent/fluent-operator/issues/2188)) ([e3556df](https://github.com/fluent/fluent-operator/commit/e3556df8a5ac41c37fd4a778193eb2cbced9cee8))
+* **fluentd:** reject line breaks in parameter names ([ffe5dc0](https://github.com/fluent/fluent-operator/commit/ffe5dc0327c2c8156228ca9a4763c3607deba24b))
+
+
+### Dependencies
+
+* **deps:** bump fluent-bit to 5.2.2 ([e142587](https://github.com/fluent/fluent-operator/commit/e1425875b68fbc39c1afe71ffad539a86e1c8a8c))
+* **deps:** Bump github.com/go-openapi/errors from 0.22.9 to 0.23.0 ([#2198](https://github.com/fluent/fluent-operator/issues/2198)) ([ad6e785](https://github.com/fluent/fluent-operator/commit/ad6e785434e34dc54469aaa6e100394c47fff46e))
+* **deps:** Bump github.com/onsi/ginkgo/v2 from 2.34.0 to 2.37.0 ([#2182](https://github.com/fluent/fluent-operator/issues/2182)) ([23fd147](https://github.com/fluent/fluent-operator/commit/23fd147bff32348e7337a51dc7619cf1aebf3100))
+* **deps:** Bump github.com/onsi/ginkgo/v2 from 2.37.0 to 2.39.1 ([740a167](https://github.com/fluent/fluent-operator/commit/740a16721153642258fda7e102278606a363dbd5))
+* **deps:** Bump github.com/onsi/ginkgo/v2 from 2.39.1 to 2.41.0 ([#2199](https://github.com/fluent/fluent-operator/issues/2199)) ([c7ee2c3](https://github.com/fluent/fluent-operator/commit/c7ee2c3f1333db4e51f4094cc41db5f2116fbd68))
+* **deps:** Bump github.com/onsi/gomega from 1.44.0 to 1.45.0 ([1afd574](https://github.com/fluent/fluent-operator/commit/1afd5743aef506e1c9a78816d1ae737bb4f63e5f))
+* **deps:** Bump github.com/onsi/gomega from 1.45.0 to 1.47.6 ([aecad42](https://github.com/fluent/fluent-operator/commit/aecad42a73bf2cbdd78bdd6aa132d701852271a2))
+* **deps:** Bump go.opentelemetry.io/otel/exporters/otlp/otlptrace ([99be4ec](https://github.com/fluent/fluent-operator/commit/99be4eca9847668d4c0743f0c951783d02e857f4))
+* **deps:** Bump go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc ([cedd2af](https://github.com/fluent/fluent-operator/commit/cedd2afcfb10ecea2d3cfb0a8ba79b57c8a36b77))
+* **deps:** Bump the k8s-io group across 1 directory with 3 updates ([b5467e1](https://github.com/fluent/fluent-operator/commit/b5467e1af4789e6d31212288dfe3209b4d2f1a25))
+* **deps:** Bump the k8s-io group across 1 directory with 3 updates ([ff3886b](https://github.com/fluent/fluent-operator/commit/ff3886b08083649e7ffcfe90be69eddbf0063193))
+* **deps:** Bump the k8s-io group across 1 directory with 3 updates ([#2189](https://github.com/fluent/fluent-operator/issues/2189)) ([efa1902](https://github.com/fluent/fluent-operator/commit/efa1902072292d3a176f8666cb76e657b4489554))
+* **deps:** update Helm in CI to v3.22.2 ([#2186](https://github.com/fluent/fluent-operator/issues/2186)) ([b711fb2](https://github.com/fluent/fluent-operator/commit/b711fb21f6ad63fae736953834fd1b5810d264be))
+* **deps:** update Kind and kubectl in e2e CI ([#2185](https://github.com/fluent/fluent-operator/issues/2185)) ([9aeb78b](https://github.com/fluent/fluent-operator/commit/9aeb78be39e314dca4f8c7fef0452f19b2955dea))
+
 ## [3.12.0](https://github.com/fluent/fluent-operator/compare/v3.11.0...v3.12.0) (2026-12-02)
 
 
