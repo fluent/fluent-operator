@@ -473,6 +473,7 @@ InputSpec defines the desired state of ClusterInput
 | execWasi | ExecWasi defines the exec wasi input plugin configuration | *[input.ExecWasi](plugins/fluentbit/input/exec_wasi.md) |
 | prometheusRemoteWrite | PrometheusRemoteWrite defines the Prometheus Remote Write input plugin configuration | *[input.PrometheusRemoteWrite](plugins/fluentbit/input/prometheus_remote_write.md) |
 | kafka | Kafka defines the Kafka input plugin configuration | *[input.Kafka](plugins/fluentbit/input/kafka.md) |
+| kmsg | Kmsg defines the Kernel Logs (kmsg) input plugin configuration | *[input.Kmsg](plugins/fluentbit/input/kmsg.md) |
 | processors | Processors defines the processors configuration | *plugins.Config |
 
 [Back to TOC](#table-of-contents)

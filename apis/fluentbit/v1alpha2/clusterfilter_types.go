@@ -253,7 +253,7 @@ func (list ClusterFilterList) loadYamlItems(sl plugins.SecretLoader, depth int) 
 				return nil
 			}
 
-			if err := validateNoNewlines(map[string]string{
+			if err := validateYamlNoNewlines(map[string]string{
 				"log_level":   item.Spec.LogLevel,
 				"match":       item.Spec.Match,
 				"match_regex": item.Spec.MatchRegex,

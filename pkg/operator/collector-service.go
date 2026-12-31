@@ -41,7 +41,7 @@ func MakeCollectorService(co fluentbitv1alpha2.Collector) *corev1.Service {
 					Name:       CollectorMetricsPortName,
 					Port:       CollectorMetricsPort,
 					Protocol:   CollectorTCPProtocolName,
-					TargetPort: intstr.FromInt(CollectorMetricsPort),
+					TargetPort: intstr.FromInt32(CollectorMetricsPort),
 				},
 			},
 		},
@@ -53,7 +53,7 @@ func MakeCollectorService(co fluentbitv1alpha2.Collector) *corev1.Service {
 				Name:       port.Name,
 				Port:       port.ContainerPort,
 				Protocol:   port.Protocol,
-				TargetPort: intstr.FromInt(int(port.ContainerPort)),
+				TargetPort: intstr.FromInt32(port.ContainerPort),
 			})
 		}
 	}

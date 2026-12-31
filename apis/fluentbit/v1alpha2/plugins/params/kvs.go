@@ -67,7 +67,7 @@ func (kvs *KVs) String() (string, error) {
 
 	var buf bytes.Buffer
 	for i := 0; i < len(kvs.keys); i++ {
-		if err := ValidateNoNewline(kvs.keys[i], kvs.values[i]); err != nil {
+		if err := ValidateKeyValue(kvs.keys[i], kvs.values[i]); err != nil {
 			return "", err
 		}
 		fmt.Fprintf(&buf, "    %s    %s\n", kvs.keys[i], kvs.values[i])
@@ -95,7 +95,7 @@ func (kvs *KVs) YamlString(depth int) (string, error) {
 	for _, key := range kvs.keys { // keep the order
 		values := keyValuesMap[key]
 		if len(values) == 1 {
-			if err := ValidateNoNewline(key, values[0]); err != nil {
+			if err := ValidateYamlKeyValue(key, values[0]); err != nil {
 				return "", err
 			}
 			fmt.Fprintf(&buf, "%s%s: %s\n", utils.YamlIndent(depth), strings.ToLower(key), values[0])
@@ -105,7 +105,7 @@ func (kvs *KVs) YamlString(depth int) (string, error) {
 			}
 			fmt.Fprintf(&buf, "%s%s:\n", utils.YamlIndent(depth), strings.ToLower(key))
 			for _, value := range values {
-				if err := ValidateNoNewline(key, value); err != nil {
+				if err := ValidateYamlKeyValue(key, value); err != nil {
 					return "", err
 				}
 				fmt.Fprintf(&buf, "%s  - %s\n", utils.YamlIndent(depth), value)

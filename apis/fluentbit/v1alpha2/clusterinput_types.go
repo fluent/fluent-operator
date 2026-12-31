@@ -82,6 +82,8 @@ type InputSpec struct {
 	PrometheusRemoteWrite *input.PrometheusRemoteWrite `json:"prometheusRemoteWrite,omitempty"`
 	// Kafka defines the Kafka input plugin configuration
 	Kafka *input.Kafka `json:"kafka,omitempty"`
+	// Kmsg defines the Kernel Logs (kmsg) input plugin configuration
+	Kmsg *input.Kmsg `json:"kmsg,omitempty"`
 	// Processors defines the processors configuration
 	// +kubebuilder:pruning:PreserveUnknownFields
 	Processors *plugins.Config `json:"processors,omitempty"`
@@ -181,7 +183,7 @@ func (list ClusterInputList) LoadAsYaml(sl plugins.SecretLoader, depth int) (str
 				return nil
 			}
 
-			if err := validateNoNewlines(map[string]string{
+			if err := validateYamlNoNewlines(map[string]string{
 				"alias":     item.Spec.Alias,
 				"log_level": item.Spec.LogLevel,
 			}); err != nil {

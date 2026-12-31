@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+env:
+  KUBECTL_VERSION: v1.37.4
+
 jobs:
   test-e2e:
     name: Run on Ubuntu
@@ -19,11 +22,10 @@ jobs:
           go-version-file: go.mod
           cache-dependency-path: go.sum
 
-      - name: Install dependences
-        run: make kind ginkgo setup-test-e2e
-
-      - name: Verify kind installation
-        run: kind version
+      - name: Setup kubectl
+        uses: marcofranssen/setup-kubectl@b6fe8e928176acfb5d3508c3739af20b245b64ae # v3.1.1
+        with:
+          kubectlVersion: ${{ env.KUBECTL_VERSION }}
 
       - name: Running Test e2e
         run: |

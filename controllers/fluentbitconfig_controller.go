@@ -506,6 +506,9 @@ func (r *FluentBitConfigReconciler) processNamespacedFluentBitCfgs(
 				clusterParsers, multilineParsers, clusterMultilineParsers,
 				nil, err
 		}
+		if configFileFormat != nil && *configFileFormat == configFileFormatYaml {
+			r.warnUnnamedCustomPlugins(filterList, outputList)
+		}
 		filters = append(filters, filterList)
 		outputs = append(outputs, outputList)
 		parsers = append(parsers, parserList)
@@ -624,6 +627,24 @@ func (r *FluentBitConfigReconciler) ListFluentBitConfigResources(
 	}
 
 	return filters, outputs, parsers, clusterParsers, multipleParsers, clusterMultipleParsers, nil
+}
+
+// warnUnnamedCustomPlugins logs the namespaced resources with a custom plugin that is left out of the YAML
+// config because it has no name.
+func (r *FluentBitConfigReconciler) warnUnnamedCustomPlugins(
+	filters fluentbitv1alpha2.FilterList, outputs fluentbitv1alpha2.OutputList,
+) {
+	const msg = "Skipping customPlugin, its yamlConfig has no name"
+	for i := range filters.Items {
+		if f := &filters.Items[i]; f.HasUnnamedCustomPlugin() {
+			r.Log.Info(msg, "namespace", f.Namespace, "filter", f.Name)
+		}
+	}
+	for i := range outputs.Items {
+		if o := &outputs.Items[i]; o.HasUnnamedCustomPlugin() {
+			r.Log.Info(msg, "namespace", o.Namespace, "output", o.Name)
+		}
+	}
 }
 
 // withoutUnrenderableOutputs drops the namespaced Outputs whose configuration

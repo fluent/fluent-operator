@@ -113,6 +113,8 @@ func (list FilterList) Load(sl plugins.SecretLoader) (string, error) {
 		}
 
 		for _, elem := range item.Spec.FilterItems {
+			// Namespacing edits the config in place, so work on a copy.
+			elem.CustomPlugin = elem.CustomPlugin.DeepCopy()
 			for _, field := range reflect.ValueOf(elem).Fields() {
 				p, _ := field.Interface().(plugins.Plugin)
 				if err := merge(p); err != nil {
@@ -132,17 +134,18 @@ func (list FilterList) LoadAsYaml(sl plugins.SecretLoader, depth int) (string, e
 	padding := utils.YamlIndent(depth + 2)
 	for _, item := range list.Items {
 		merge := func(p plugins.Plugin) error {
-			if p == nil || reflect.ValueOf(p).IsNil() {
+			if p == nil || reflect.ValueOf(p).IsNil() || isUnnamedCustomPlugin(p) {
 				return nil
 			}
 
-			if err := validateNoNewlines(map[string]string{
+			if err := validateYamlNoNewlines(map[string]string{
 				"match":       item.Spec.Match,
 				"match_regex": item.Spec.MatchRegex,
 			}); err != nil {
 				return err
 			}
 
+			start := buf.Len()
 			if p.Name() != "" {
 				fmt.Fprintf(&buf, "%s- name: %s\n", utils.YamlIndent(depth+1), p.Name())
 			}
@@ -150,7 +153,7 @@ func (list FilterList) LoadAsYaml(sl plugins.SecretLoader, depth int) (string, e
 				fmt.Fprintf(&buf, "%smatch: \"%s\"\n", padding, utils.GenerateNamespacedMatchExpr(item.Namespace, item.Spec.Match))
 			}
 			if item.Spec.MatchRegex != "" {
-				fmt.Fprintf(&buf, "%smatch_regex: %s\n", padding, utils.GenerateNamespacedMatchRegExpr(item.Namespace, item.Spec.MatchRegex))
+				fmt.Fprintf(&buf, "%smatch_regex: %s\n", padding, utils.GenerateNamespacedMatchRegExprForYaml(item.Namespace, item.Spec.MatchRegex))
 			}
 
 			var iface any = p
@@ -166,11 +169,15 @@ func (list FilterList) LoadAsYaml(sl plugins.SecretLoader, depth int) (string, e
 			if err != nil {
 				return err
 			}
-			buf.WriteString(str)
+			fields := string(buf.Bytes()[start:])
+			buf.Truncate(start)
+			buf.WriteString(joinPluginItem(p, fields, str))
 			return nil
 		}
 
 		for _, elem := range item.Spec.FilterItems {
+			// Namespacing edits the config in place, so work on a copy.
+			elem.CustomPlugin = elem.CustomPlugin.DeepCopy()
 			for _, field := range reflect.ValueOf(elem).Fields() {
 				p, _ := field.Interface().(plugins.Plugin)
 				if err := merge(p); err != nil {

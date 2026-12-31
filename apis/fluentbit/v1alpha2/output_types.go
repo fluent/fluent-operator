@@ -64,6 +64,8 @@ func (list OutputList) Load(sl plugins.SecretLoader) (string, error) {
 	sort.Sort(NSOutputByName(list.Items))
 
 	for _, item := range list.Items {
+		// Namespacing edits the config in place, so work on a copy.
+		item.Spec.CustomPlugin = item.Spec.CustomPlugin.DeepCopy()
 		merge := func(p plugins.Plugin) error {
 			if p == nil || reflect.ValueOf(p).IsNil() {
 				return nil
@@ -132,12 +134,14 @@ func (list OutputList) LoadAsYaml(sl plugins.SecretLoader, depth int) (string, e
 	padding := utils.YamlIndent(depth + 2)
 
 	for _, item := range list.Items {
+		// Namespacing edits the config in place, so work on a copy.
+		item.Spec.CustomPlugin = item.Spec.CustomPlugin.DeepCopy()
 		merge := func(p plugins.Plugin) error {
-			if p == nil || reflect.ValueOf(p).IsNil() {
+			if p == nil || reflect.ValueOf(p).IsNil() || isUnnamedCustomPlugin(p) {
 				return nil
 			}
 
-			if err := validateNoNewlines(map[string]string{
+			if err := validateYamlNoNewlines(map[string]string{
 				"match":       item.Spec.Match,
 				"match_regex": item.Spec.MatchRegex,
 				"alias":       item.Spec.Alias,
@@ -146,6 +150,7 @@ func (list OutputList) LoadAsYaml(sl plugins.SecretLoader, depth int) (string, e
 				return err
 			}
 
+			start := buf.Len()
 			if p.Name() != "" {
 				fmt.Fprintf(&buf, "%s- name: %s\n", utils.YamlIndent(depth+1), p.Name())
 			}
@@ -153,7 +158,7 @@ func (list OutputList) LoadAsYaml(sl plugins.SecretLoader, depth int) (string, e
 				fmt.Fprintf(&buf, "%smatch: \"%s\"\n", padding, utils.GenerateNamespacedMatchExpr(item.Namespace, item.Spec.Match))
 			}
 			if item.Spec.MatchRegex != "" {
-				fmt.Fprintf(&buf, "%smatch_regex: %s\n", padding, utils.GenerateNamespacedMatchRegExpr(item.Namespace, item.Spec.MatchRegex))
+				fmt.Fprintf(&buf, "%smatch_regex: %s\n", padding, utils.GenerateNamespacedMatchRegExprForYaml(item.Namespace, item.Spec.MatchRegex))
 			}
 			if item.Spec.Alias != "" {
 				fmt.Fprintf(&buf, "%salias: %s\n", padding, item.Spec.Alias)
@@ -173,7 +178,9 @@ func (list OutputList) LoadAsYaml(sl plugins.SecretLoader, depth int) (string, e
 			if err != nil {
 				return err
 			}
-			buf.WriteString(str)
+			fields := string(buf.Bytes()[start:])
+			buf.Truncate(start)
+			buf.WriteString(joinPluginItem(p, fields, str))
 			return nil
 		}
 
