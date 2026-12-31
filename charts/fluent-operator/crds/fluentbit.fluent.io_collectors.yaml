@@ -44,12 +44,12 @@ spec:
                 description: Pod's scheduling constraints.
                 properties:
                   nodeAffinity:
-                    description: Describes node affinity scheduling rules for the
-                      pod.
+                    description: nodeAffinity describes node affinity scheduling rules
+                      for the pod.
                     properties:
                       preferredDuringSchedulingIgnoredDuringExecution:
                         description: |-
-                          The scheduler will prefer to schedule pods to nodes that satisfy
+                          preferredDuringSchedulingIgnoredDuringExecution specifies that the scheduler will prefer to schedule pods to nodes that satisfy
                           the affinity expressions specified by this field, but it may choose
                           a node that violates one or more of the expressions. The node that is
                           most preferred is the one with the greatest sum of weights, i.e.
@@ -64,29 +64,29 @@ spec:
                             (i.e. it's a no-op). A null preferred scheduling term matches no objects (i.e. is also a no-op).
                           properties:
                             preference:
-                              description: A node selector term, associated with the
-                                corresponding weight.
+                              description: preference is a node selector term, associated
+                                with the corresponding weight.
                               properties:
                                 matchExpressions:
-                                  description: A list of node selector requirements
-                                    by node's labels.
+                                  description: matchExpressions is a list of node
+                                    selector requirements by node's labels.
                                   items:
                                     description: |-
                                       A node selector requirement is a selector that contains values, a key, and an operator
                                       that relates the key and values.
                                     properties:
                                       key:
-                                        description: The label key that the selector
-                                          applies to.
+                                        description: key is the label key that the
+                                          selector applies to.
                                         type: string
                                       operator:
                                         description: |-
-                                          Represents a key's relationship to a set of values.
+                                          operator represents a key's relationship to a set of values.
                                           Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
                                         type: string
                                       values:
                                         description: |-
-                                          An array of string values. If the operator is In or NotIn,
+                                          values is an array of string values. If the operator is In or NotIn,
                                           the values array must be non-empty. If the operator is Exists or DoesNotExist,
                                           the values array must be empty. If the operator is Gt or Lt, the values
                                           array must have a single element, which will be interpreted as an integer.
@@ -102,25 +102,25 @@ spec:
                                   type: array
                                   x-kubernetes-list-type: atomic
                                 matchFields:
-                                  description: A list of node selector requirements
-                                    by node's fields.
+                                  description: matchFields is a list of node selector
+                                    requirements by node's fields.
                                   items:
                                     description: |-
                                       A node selector requirement is a selector that contains values, a key, and an operator
                                       that relates the key and values.
                                     properties:
                                       key:
-                                        description: The label key that the selector
-                                          applies to.
+                                        description: key is the label key that the
+                                          selector applies to.
                                         type: string
                                       operator:
                                         description: |-
-                                          Represents a key's relationship to a set of values.
+                                          operator represents a key's relationship to a set of values.
                                           Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
                                         type: string
                                       values:
                                         description: |-
-                                          An array of string values. If the operator is In or NotIn,
+                                          values is an array of string values. If the operator is In or NotIn,
                                           the values array must be non-empty. If the operator is Exists or DoesNotExist,
                                           the values array must be empty. If the operator is Gt or Lt, the values
                                           array must have a single element, which will be interpreted as an integer.
@@ -138,8 +138,8 @@ spec:
                               type: object
                               x-kubernetes-map-type: atomic
                             weight:
-                              description: Weight associated with matching the corresponding
-                                nodeSelectorTerm, in the range 1-100.
+                              description: weight is the weight associated with matching
+                                the corresponding nodeSelectorTerm, in the range 1-100.
                               format: int32
                               type: integer
                           required:
@@ -150,15 +150,16 @@ spec:
                         x-kubernetes-list-type: atomic
                       requiredDuringSchedulingIgnoredDuringExecution:
                         description: |-
-                          If the affinity requirements specified by this field are not met at
+                          requiredDuringSchedulingIgnoredDuringExecution specifies that if the affinity requirements specified by this field are not met at
                           scheduling time, the pod will not be scheduled onto the node.
                           If the affinity requirements specified by this field cease to be met
                           at some point during pod execution (e.g. due to an update), the system
                           may or may not try to eventually evict the pod from its node.
                         properties:
                           nodeSelectorTerms:
-                            description: Required. A list of node selector terms.
-                              The terms are ORed.
+                            description: |-
+                              nodeSelectorTerms is a list of node selector terms. The terms are ORed.
+                              Required. A list of node selector terms. The terms are ORed.
                             items:
                               description: |-
                                 A null or empty node selector term matches no objects. The requirements of
@@ -166,25 +167,25 @@ spec:
                                 The TopologySelectorTerm type implements a subset of the NodeSelectorTerm.
                               properties:
                                 matchExpressions:
-                                  description: A list of node selector requirements
-                                    by node's labels.
+                                  description: matchExpressions is a list of node
+                                    selector requirements by node's labels.
                                   items:
                                     description: |-
                                       A node selector requirement is a selector that contains values, a key, and an operator
                                       that relates the key and values.
                                     properties:
                                       key:
-                                        description: The label key that the selector
-                                          applies to.
+                                        description: key is the label key that the
+                                          selector applies to.
                                         type: string
                                       operator:
                                         description: |-
-                                          Represents a key's relationship to a set of values.
+                                          operator represents a key's relationship to a set of values.
                                           Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
                                         type: string
                                       values:
                                         description: |-
-                                          An array of string values. If the operator is In or NotIn,
+                                          values is an array of string values. If the operator is In or NotIn,
                                           the values array must be non-empty. If the operator is Exists or DoesNotExist,
                                           the values array must be empty. If the operator is Gt or Lt, the values
                                           array must have a single element, which will be interpreted as an integer.
@@ -200,25 +201,25 @@ spec:
                                   type: array
                                   x-kubernetes-list-type: atomic
                                 matchFields:
-                                  description: A list of node selector requirements
-                                    by node's fields.
+                                  description: matchFields is a list of node selector
+                                    requirements by node's fields.
                                   items:
                                     description: |-
                                       A node selector requirement is a selector that contains values, a key, and an operator
                                       that relates the key and values.
                                     properties:
                                       key:
-                                        description: The label key that the selector
-                                          applies to.
+                                        description: key is the label key that the
+                                          selector applies to.
                                         type: string
                                       operator:
                                         description: |-
-                                          Represents a key's relationship to a set of values.
+                                          operator represents a key's relationship to a set of values.
                                           Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
                                         type: string
                                       values:
                                         description: |-
-                                          An array of string values. If the operator is In or NotIn,
+                                          values is an array of string values. If the operator is In or NotIn,
                                           the values array must be non-empty. If the operator is Exists or DoesNotExist,
                                           the values array must be empty. If the operator is Gt or Lt, the values
                                           array must have a single element, which will be interpreted as an integer.
@@ -243,12 +244,13 @@ spec:
                         x-kubernetes-map-type: atomic
                     type: object
                   podAffinity:
-                    description: Describes pod affinity scheduling rules (e.g. co-locate
-                      this pod in the same node, zone, etc. as some other pod(s)).
+                    description: podAffinity describes pod affinity scheduling rules
+                      (e.g. co-locate this pod in the same node, zone, etc. as some
+                      other pod(s)).
                     properties:
                       preferredDuringSchedulingIgnoredDuringExecution:
                         description: |-
-                          The scheduler will prefer to schedule pods to nodes that satisfy
+                          preferredDuringSchedulingIgnoredDuringExecution specifies that the scheduler will prefer to schedule pods to nodes that satisfy
                           the affinity expressions specified by this field, but it may choose
                           a node that violates one or more of the expressions. The node that is
                           most preferred is the one with the greatest sum of weights, i.e.
@@ -262,12 +264,12 @@ spec:
                             fields are added per-node to find the most preferred node(s)
                           properties:
                             podAffinityTerm:
-                              description: Required. A pod affinity term, associated
-                                with the corresponding weight.
+                              description: podAffinityTerm is a pod affinity term,
+                                associated with the corresponding weight. required.
                               properties:
                                 labelSelector:
                                   description: |-
-                                    A label query over a set of resources, in this case pods.
+                                    labelSelector is a label query over a set of resources, in this case pods.
                                     If it's null, this PodAffinityTerm matches with no Pods.
                                   properties:
                                     matchExpressions:
@@ -316,7 +318,7 @@ spec:
                                   x-kubernetes-map-type: atomic
                                 matchLabelKeys:
                                   description: |-
-                                    MatchLabelKeys is a set of pod label keys to select which pods will
+                                    matchLabelKeys is a set of pod label keys to select which pods will
                                     be taken into consideration. The keys are used to lookup values from the
                                     incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)`
                                     to select the group of existing pods which pods will be taken into consideration
@@ -330,7 +332,7 @@ spec:
                                   x-kubernetes-list-type: atomic
                                 mismatchLabelKeys:
                                   description: |-
-                                    MismatchLabelKeys is a set of pod label keys to select which pods will
+                                    mismatchLabelKeys is a set of pod label keys to select which pods will
                                     be taken into consideration. The keys are used to lookup values from the
                                     incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)`
                                     to select the group of existing pods which pods will be taken into consideration
@@ -344,7 +346,7 @@ spec:
                                   x-kubernetes-list-type: atomic
                                 namespaceSelector:
                                   description: |-
-                                    A label query over the set of namespaces that the term applies to.
+                                    namespaceSelector is a label query over the set of namespaces that the term applies to.
                                     The term is applied to the union of the namespaces selected by this field
                                     and the ones listed in the namespaces field.
                                     null selector and null or empty namespaces list means "this pod's namespace".
@@ -406,6 +408,7 @@ spec:
                                   x-kubernetes-list-type: atomic
                                 topologyKey:
                                   description: |-
+                                    topologyKey is the key of the node label that the system uses to denote such a topology domain.
                                     This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching
                                     the labelSelector in the specified namespaces, where co-located is defined as running on a node
                                     whose value of the label with key topologyKey matches that of any node on which any of the
@@ -429,7 +432,7 @@ spec:
                         x-kubernetes-list-type: atomic
                       requiredDuringSchedulingIgnoredDuringExecution:
                         description: |-
-                          If the affinity requirements specified by this field are not met at
+                          requiredDuringSchedulingIgnoredDuringExecution specifies that if the affinity requirements specified by this field are not met at
                           scheduling time, the pod will not be scheduled onto the node.
                           If the affinity requirements specified by this field cease to be met
                           at some point during pod execution (e.g. due to a pod label update), the
@@ -447,7 +450,7 @@ spec:
                           properties:
                             labelSelector:
                               description: |-
-                                A label query over a set of resources, in this case pods.
+                                labelSelector is a label query over a set of resources, in this case pods.
                                 If it's null, this PodAffinityTerm matches with no Pods.
                               properties:
                                 matchExpressions:
@@ -495,7 +498,7 @@ spec:
                               x-kubernetes-map-type: atomic
                             matchLabelKeys:
                               description: |-
-                                MatchLabelKeys is a set of pod label keys to select which pods will
+                                matchLabelKeys is a set of pod label keys to select which pods will
                                 be taken into consideration. The keys are used to lookup values from the
                                 incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)`
                                 to select the group of existing pods which pods will be taken into consideration
@@ -509,7 +512,7 @@ spec:
                               x-kubernetes-list-type: atomic
                             mismatchLabelKeys:
                               description: |-
-                                MismatchLabelKeys is a set of pod label keys to select which pods will
+                                mismatchLabelKeys is a set of pod label keys to select which pods will
                                 be taken into consideration. The keys are used to lookup values from the
                                 incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)`
                                 to select the group of existing pods which pods will be taken into consideration
@@ -523,7 +526,7 @@ spec:
                               x-kubernetes-list-type: atomic
                             namespaceSelector:
                               description: |-
-                                A label query over the set of namespaces that the term applies to.
+                                namespaceSelector is a label query over the set of namespaces that the term applies to.
                                 The term is applied to the union of the namespaces selected by this field
                                 and the ones listed in the namespaces field.
                                 null selector and null or empty namespaces list means "this pod's namespace".
@@ -584,6 +587,7 @@ spec:
                               x-kubernetes-list-type: atomic
                             topologyKey:
                               description: |-
+                                topologyKey is the key of the node label that the system uses to denote such a topology domain.
                                 This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching
                                 the labelSelector in the specified namespaces, where co-located is defined as running on a node
                                 whose value of the label with key topologyKey matches that of any node on which any of the
@@ -597,13 +601,13 @@ spec:
                         x-kubernetes-list-type: atomic
                     type: object
                   podAntiAffinity:
-                    description: Describes pod anti-affinity scheduling rules (e.g.
-                      avoid putting this pod in the same node, zone, etc. as some
-                      other pod(s)).
+                    description: podAntiAffinity describes pod anti-affinity scheduling
+                      rules (e.g. avoid putting this pod in the same node, zone, etc.
+                      as some other pod(s)).
                     properties:
                       preferredDuringSchedulingIgnoredDuringExecution:
                         description: |-
-                          The scheduler will prefer to schedule pods to nodes that satisfy
+                          preferredDuringSchedulingIgnoredDuringExecution specifies that the scheduler will prefer to schedule pods to nodes that satisfy
                           the anti-affinity expressions specified by this field, but it may choose
                           a node that violates one or more of the expressions. The node that is
                           most preferred is the one with the greatest sum of weights, i.e.
@@ -617,12 +621,12 @@ spec:
                             fields are added per-node to find the most preferred node(s)
                           properties:
                             podAffinityTerm:
-                              description: Required. A pod affinity term, associated
-                                with the corresponding weight.
+                              description: podAffinityTerm is a pod affinity term,
+                                associated with the corresponding weight. required.
                               properties:
                                 labelSelector:
                                   description: |-
-                                    A label query over a set of resources, in this case pods.
+                                    labelSelector is a label query over a set of resources, in this case pods.
                                     If it's null, this PodAffinityTerm matches with no Pods.
                                   properties:
                                     matchExpressions:
@@ -671,7 +675,7 @@ spec:
                                   x-kubernetes-map-type: atomic
                                 matchLabelKeys:
                                   description: |-
-                                    MatchLabelKeys is a set of pod label keys to select which pods will
+                                    matchLabelKeys is a set of pod label keys to select which pods will
                                     be taken into consideration. The keys are used to lookup values from the
                                     incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)`
                                     to select the group of existing pods which pods will be taken into consideration
@@ -685,7 +689,7 @@ spec:
                                   x-kubernetes-list-type: atomic
                                 mismatchLabelKeys:
                                   description: |-
-                                    MismatchLabelKeys is a set of pod label keys to select which pods will
+                                    mismatchLabelKeys is a set of pod label keys to select which pods will
                                     be taken into consideration. The keys are used to lookup values from the
                                     incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)`
                                     to select the group of existing pods which pods will be taken into consideration
@@ -699,7 +703,7 @@ spec:
                                   x-kubernetes-list-type: atomic
                                 namespaceSelector:
                                   description: |-
-                                    A label query over the set of namespaces that the term applies to.
+                                    namespaceSelector is a label query over the set of namespaces that the term applies to.
                                     The term is applied to the union of the namespaces selected by this field
                                     and the ones listed in the namespaces field.
                                     null selector and null or empty namespaces list means "this pod's namespace".
@@ -761,6 +765,7 @@ spec:
                                   x-kubernetes-list-type: atomic
                                 topologyKey:
                                   description: |-
+                                    topologyKey is the key of the node label that the system uses to denote such a topology domain.
                                     This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching
                                     the labelSelector in the specified namespaces, where co-located is defined as running on a node
                                     whose value of the label with key topologyKey matches that of any node on which any of the
@@ -784,7 +789,7 @@ spec:
                         x-kubernetes-list-type: atomic
                       requiredDuringSchedulingIgnoredDuringExecution:
                         description: |-
-                          If the anti-affinity requirements specified by this field are not met at
+                          requiredDuringSchedulingIgnoredDuringExecution specifies that if the anti-affinity requirements specified by this field are not met at
                           scheduling time, the pod will not be scheduled onto the node.
                           If the anti-affinity requirements specified by this field cease to be met
                           at some point during pod execution (e.g. due to a pod label update), the
@@ -802,7 +807,7 @@ spec:
                           properties:
                             labelSelector:
                               description: |-
-                                A label query over a set of resources, in this case pods.
+                                labelSelector is a label query over a set of resources, in this case pods.
                                 If it's null, this PodAffinityTerm matches with no Pods.
                               properties:
                                 matchExpressions:
@@ -850,7 +855,7 @@ spec:
                               x-kubernetes-map-type: atomic
                             matchLabelKeys:
                               description: |-
-                                MatchLabelKeys is a set of pod label keys to select which pods will
+                                matchLabelKeys is a set of pod label keys to select which pods will
                                 be taken into consideration. The keys are used to lookup values from the
                                 incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)`
                                 to select the group of existing pods which pods will be taken into consideration
@@ -864,7 +869,7 @@ spec:
                               x-kubernetes-list-type: atomic
                             mismatchLabelKeys:
                               description: |-
-                                MismatchLabelKeys is a set of pod label keys to select which pods will
+                                mismatchLabelKeys is a set of pod label keys to select which pods will
                                 be taken into consideration. The keys are used to lookup values from the
                                 incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)`
                                 to select the group of existing pods which pods will be taken into consideration
@@ -878,7 +883,7 @@ spec:
                               x-kubernetes-list-type: atomic
                             namespaceSelector:
                               description: |-
-                                A label query over the set of namespaces that the term applies to.
+                                namespaceSelector is a label query over the set of namespaces that the term applies to.
                                 The term is applied to the union of the namespaces selected by this field
                                 and the ones listed in the namespaces field.
                                 null selector and null or empty namespaces list means "this pod's namespace".
@@ -939,6 +944,7 @@ spec:
                               x-kubernetes-list-type: atomic
                             topologyKey:
                               description: |-
+                                topologyKey is the key of the node label that the system uses to denote such a topology domain.
                                 This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching
                                 the labelSelector in the specified namespaces, where co-located is defined as running on a node
                                 whose value of the label with key topologyKey matches that of any node on which any of the
@@ -993,7 +999,7 @@ spec:
                     name:
                       default: ""
                       description: |-
-                        Name of the referent.
+                        name of the referent.
                         This field is effectively required, but due to backwards compatibility is
                         allowed to be empty. Instances of this type with an empty value here are
                         almost certainly wrong.
@@ -1015,16 +1021,17 @@ spec:
                   properties:
                     containerPort:
                       description: |-
-                        Number of port to expose on the pod's IP address.
+                        containerPort is the number of port to expose on the pod's IP address.
                         This must be a valid port number, 0 < x < 65536.
                       format: int32
                       type: integer
                     hostIP:
-                      description: What host IP to bind the external port to.
+                      description: hostIP is the host IP to bind the external port
+                        to.
                       type: string
                     hostPort:
                       description: |-
-                        Number of port to expose on the host.
+                        hostPort is the number of port to expose on the host.
                         If specified, this must be a valid port number, 0 < x < 65536.
                         If HostNetwork is specified, this must match ContainerPort.
                         Most containers do not need this.
@@ -1032,14 +1039,14 @@ spec:
                       type: integer
                     name:
                       description: |-
-                        If specified, this must be an IANA_SVC_NAME and unique within the pod. Each
+                        name is the name of the port. If specified, this must be an IANA_SVC_NAME and unique within the pod. Each
                         named port in a pod must have a unique name. Name for the port that can be
                         referred to by services.
                       type: string
                     protocol:
                       default: TCP
                       description: |-
-                        Protocol for port. Must be UDP, TCP, or SCTP.
+                        protocol is the protocol for port. Must be UDP, TCP, or SCTP.
                         Defaults to "TCP".
                       type: string
                   required:
@@ -1069,7 +1076,7 @@ spec:
                     type: string
                   metadata:
                     description: |-
-                      Standard object's metadata.
+                      metadata is the standard object metadata.
                       More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
                     properties:
                       annotations:
@@ -1115,15 +1122,15 @@ spec:
                         properties:
                           apiGroup:
                             description: |-
-                              APIGroup is the group for the resource being referenced.
+                              apiGroup is the group for the resource being referenced.
                               If APIGroup is not specified, the specified Kind must be in the core API group.
                               For any other third-party types, APIGroup is required.
                             type: string
                           kind:
-                            description: Kind is the type of resource being referenced
+                            description: kind is the type of resource being referenced
                             type: string
                           name:
-                            description: Name is the name of resource being referenced
+                            description: name is the name of resource being referenced
                             type: string
                         required:
                         - kind
@@ -1157,19 +1164,19 @@ spec:
                         properties:
                           apiGroup:
                             description: |-
-                              APIGroup is the group for the resource being referenced.
+                              apiGroup is the group for the resource being referenced.
                               If APIGroup is not specified, the specified Kind must be in the core API group.
                               For any other third-party types, APIGroup is required.
                             type: string
                           kind:
-                            description: Kind is the type of resource being referenced
+                            description: kind is the type of resource being referenced
                             type: string
                           name:
-                            description: Name is the name of resource being referenced
+                            description: name is the name of resource being referenced
                             type: string
                           namespace:
                             description: |-
-                              Namespace is the namespace of resource being referenced
+                              namespace is the namespace of resource being referenced
                               Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details.
                               (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
                             type: string
@@ -1193,7 +1200,7 @@ spec:
                               pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
                               x-kubernetes-int-or-string: true
                             description: |-
-                              Limits describes the maximum amount of compute resources allowed.
+                              limits describes the maximum amount of compute resources allowed.
                               More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
                             type: object
                           requests:
@@ -1204,7 +1211,7 @@ spec:
                               pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
                               x-kubernetes-int-or-string: true
                             description: |-
-                              Requests describes the minimum amount of compute resources required.
+                              requests describes the minimum amount of compute resources required.
                               If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
                               otherwise to an implementation-defined value. Requests cannot exceed Limits.
                               More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
@@ -1410,13 +1417,13 @@ spec:
                               type: string
                             status:
                               description: |-
-                                Status is the status of the condition.
+                                status is the status of the condition.
                                 Can be True, False, Unknown.
                                 More info: https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-claim-v1/#:~:text=state%20of%20pvc-,conditions.status,-(string)%2C%20required
                               type: string
                             type:
                               description: |-
-                                Type is the type of the condition.
+                                type is the type of the condition.
                                 More info: https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-claim-v1/#:~:text=set%20to%20%27ResizeStarted%27.-,PersistentVolumeClaimCondition,-contains%20details%20about
                               type: string
                           required:
@@ -1436,15 +1443,19 @@ spec:
                         description: |-
                           healthStatus contains the latest controller-reported health information
                           for the volume bound to this claim.
+                          This is an alpha field and requires enabling the CSIVolumeHealth feature gate.
                         properties:
                           healthConditions:
                             description: |-
-                              conditions is the set of adverse conditions reported by
-                              the CSI controller plugin. An empty list means no adverse condition.
-                              At most 16 conditions may be reported.
+                              healthConditions is the set of health conditions reported by
+                              a CSI plugin. At most 16 conditions may be reported.
+                              An empty list means the CSI driver either does not support volume health
+                              or has not reported it yet. If the driver supports volume health and the
+                              volume is healthy, a Healthy condition is reported.
                             items:
-                              description: VolumeHealthCondition represents an adverse
-                                health condition reported for a volume.
+                              description: |-
+                                VolumeHealthCondition represents a health condition reported for a volume.
+                                Both pod and PVC reuse this type to report volume health in their status fields.
                               properties:
                                 message:
                                   description: |-
@@ -1460,10 +1471,21 @@ spec:
                                 status:
                                   description: |-
                                     status is the machine-parseable health category.
-                                    Possible values:
+                                    Possible values are:
+                                    - "Unknown": the driver reported an unknown health status, or a status Kubernetes does not recognize. The volume must not be considered healthy.
                                     - "Inaccessible": the volume cannot be accessed.
                                     - "DataLoss": data loss has been detected on the volume.
                                     - "Degraded": the volume is functioning with reduced capability.
+                                    - "Healthy": the volume is healthy.
+
+                                    This field allows additional enum values to be added to VolumeHealthStatusType via CSI spec change.
+                                    A future version of a CSI driver may emit health conditions that Kubernetes components are not aware of.
+
+                                    A writer which does not know how to handle incoming new VolumeHealthStatusType may classify the status
+                                    as unknown.
+
+                                    A reader which does not know how to handle new VolumeHealthStatusType MUST only use it for health reporting
+                                    purposes.
                                   type: string
                               required:
                               - reason
@@ -1475,8 +1497,9 @@ spec:
                             - reason
                             x-kubernetes-list-type: map
                           lastTransitionTime:
-                            description: lastTransitionTime is when the current set
-                              of conditions first appeared.
+                            description: |-
+                              lastTransitionTime is when the current set of (status, reason) pairs first appeared.
+                              lastTransitionTime remains unchanged when only message associated with healthConditions change.
                             format: date-time
                             type: string
                         type: object
@@ -1504,8 +1527,6 @@ spec:
                               of the VolumeAttributesClass the PVC currently being
                               reconciled
                             type: string
-                        required:
-                        - status
                         type: object
                       phase:
                         description: phase represents the current phase of PersistentVolumeClaim.
@@ -1572,11 +1593,8 @@ spec:
                 properties:
                   claims:
                     description: |-
-                      Claims lists the names of resources, defined in spec.resourceClaims,
+                      claims lists the names of resources, defined in spec.resourceClaims,
                       that are used by this container.
-
-                      This field depends on the
-                      DynamicResourceAllocation feature gate.
 
                       This field is immutable. It can only be set for containers.
                     items:
@@ -1584,13 +1602,13 @@ spec:
                       properties:
                         name:
                           description: |-
-                            Name must match the name of one entry in pod.spec.resourceClaims of
+                            name must match the name of one entry in pod.spec.resourceClaims of
                             the Pod where this field is used. It makes that resource available
                             inside a container.
                           type: string
                         request:
                           description: |-
-                            Request is the name chosen for a request in the referenced claim.
+                            request is the name chosen for a request in the referenced claim.
                             If empty, everything from the claim is made available, otherwise
                             only the result of this request.
                           type: string
@@ -1609,8 +1627,12 @@ spec:
                       pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
                       x-kubernetes-int-or-string: true
                     description: |-
-                      Limits describes the maximum amount of compute resources allowed.
-                      More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+                      limits describes the maximum amount of compute resources allowed.
+                      For kubelet cgroup enforcement:
+                      - cpu and memory: a limit of 0 is treated the same as an unspecified limit. If
+                        neither the container nor the pod specifies a limit, the resource is not limited.
+                      - hugepages: an unspecified limit is treated the same as a limit of 0.
+                      More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
                     type: object
                   requests:
                     additionalProperties:
@@ -1620,7 +1642,7 @@ spec:
                       pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
                       x-kubernetes-int-or-string: true
                     description: |-
-                      Requests describes the minimum amount of compute resources required.
+                      requests describes the minimum amount of compute resources required.
                       If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
                       otherwise to an implementation-defined value. Requests cannot exceed Limits.
                       More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
@@ -1667,7 +1689,7 @@ spec:
                     type: object
                   fsGroup:
                     description: |-
-                      A special supplemental group that applies to all containers in a pod.
+                      fsGroup is a special supplemental group that applies to all containers in a pod.
                       Some volume types allow the Kubelet to change the ownership of that volume
                       to be owned by the pod:
 
@@ -1691,7 +1713,7 @@ spec:
                     type: string
                   runAsGroup:
                     description: |-
-                      The GID to run the entrypoint of the container process.
+                      runAsGroup is the GID to run the entrypoint of the container process.
                       Uses runtime default if unset.
                       May also be set in SecurityContext.  If set in both SecurityContext and
                       PodSecurityContext, the value specified in SecurityContext takes precedence
@@ -1701,7 +1723,7 @@ spec:
                     type: integer
                   runAsNonRoot:
                     description: |-
-                      Indicates that the container must run as a non-root user.
+                      runAsNonRoot indicates that the container must run as a non-root user.
                       If true, the Kubelet will validate the image at runtime to ensure that it
                       does not run as UID 0 (root) and fail to start the container if it does.
                       If unset or false, no such validation will be performed.
@@ -1710,7 +1732,7 @@ spec:
                     type: boolean
                   runAsUser:
                     description: |-
-                      The UID to run the entrypoint of the container process.
+                      runAsUser is the UID to run the entrypoint of the container process.
                       Defaults to user specified in image metadata if unspecified.
                       May also be set in SecurityContext.  If set in both SecurityContext and
                       PodSecurityContext, the value specified in SecurityContext takes precedence
@@ -1743,7 +1765,7 @@ spec:
                     type: string
                   seLinuxOptions:
                     description: |-
-                      The SELinux context to be applied to all containers.
+                      seLinuxOptions is the SELinux context to be applied to all containers.
                       If unspecified, the container runtime will allocate a random SELinux context for each
                       container.  May also be set in SecurityContext.  If set in
                       both SecurityContext and PodSecurityContext, the value specified in SecurityContext
@@ -1751,25 +1773,25 @@ spec:
                       Note that this field cannot be set when spec.os.name is windows.
                     properties:
                       level:
-                        description: Level is SELinux level label that applies to
+                        description: level is SELinux level label that applies to
                           the container.
                         type: string
                       role:
-                        description: Role is a SELinux role label that applies to
+                        description: role is a SELinux role label that applies to
                           the container.
                         type: string
                       type:
-                        description: Type is a SELinux type label that applies to
+                        description: type is a SELinux type label that applies to
                           the container.
                         type: string
                       user:
-                        description: User is a SELinux user label that applies to
+                        description: user is a SELinux user label that applies to
                           the container.
                         type: string
                     type: object
                   seccompProfile:
                     description: |-
-                      The seccomp options to use by the containers in this pod.
+                      seccompProfile is the seccomp options to use by the containers in this pod.
                       Note that this field cannot be set when spec.os.name is windows.
                     properties:
                       localhostProfile:
@@ -1779,6 +1801,54 @@ spec:
                           Must be a descending path, relative to the kubelet's configured seccomp profile location.
                           Must be set if type is "Localhost". Must NOT be set for any other type.
                         type: string
+                      oci:
+                        description: |-
+                          oci specifies a seccomp profile stored as an artifact in an OCI registry.
+                          The container runtime merges the profile with a base profile, so the
+                          effective profile permits an operation only if both permit it.
+                          Must be set if type is "OCI". Must NOT be set for any other type.
+                          This is an alpha field and requires enabling the SecurityProfileOCI feature gate.
+                        properties:
+                          baseProfile:
+                            description: |-
+                              baseProfile optionally specifies the base profile that the container
+                              runtime merges with the OCI profile. The effective profile permits an
+                              operation only if both permit it. When omitted, the container runtime
+                              default profile is the base; a Localhost base profile takes its place.
+                            properties:
+                              localhostProfile:
+                                description: |-
+                                  localhostProfile indicates a base profile defined in a file on the node
+                                  should be used. The profile must be preconfigured on the node to work.
+                                  Must be a non-empty descending path, relative to the kubelet's configured seccomp profile location,
+                                  of at most 4096 characters.
+                                  Must be set if type is "Localhost". Must NOT be set for any other type.
+                                type: string
+                              type:
+                                description: |-
+                                  type indicates which kind of base profile will be applied.
+                                  Valid options are:
+
+                                  Localhost - a profile defined in a file on the node should be used.
+                                  RuntimeDefault - the container runtime default profile should be used.
+                                type: string
+                            required:
+                            - type
+                            type: object
+                          ref:
+                            description: |-
+                              ref is the OCI reference of the profile.
+                              It must be a digest-pinned reference in canonical form,
+                              registry/repository@<algorithm>:<digest>, with the registry spelled out
+                              (for example docker.io/library/profile, not profile or docker.io/profile).
+                              Tags are rejected. The digest algorithm must be sha256, sha384, or sha512.
+                              The maximum length is 1024 characters.
+                              Pull secrets are assembled in the same way as for the container image by
+                              looking up node credentials, service account image pull secrets, and pod spec image pull secrets.
+                            type: string
+                        required:
+                        - ref
+                        type: object
                       type:
                         description: |-
                           type indicates which kind of seccomp profile will be applied.
@@ -1787,13 +1857,17 @@ spec:
                           Localhost - a profile defined in a file on the node should be used.
                           RuntimeDefault - the container runtime default profile should be used.
                           Unconfined - no profile should be applied.
+                          OCI - a profile pulled from an OCI registry should be used, merged with a
+                          base profile (see oci.baseProfile). Privileged containers cannot use it,
+                          whether it is set on the container or inherited from the pod. This is an
+                          alpha value and requires enabling the SecurityProfileOCI feature gate.
                         type: string
                     required:
                     - type
                     type: object
                   supplementalGroups:
                     description: |-
-                      A list of groups applied to the first process run in each container, in
+                      supplementalGroups is a list of groups applied to the first process run in each container, in
                       addition to the container's primary GID and fsGroup (if specified).  If
                       the SupplementalGroupsPolicy feature is enabled, the
                       supplementalGroupsPolicy field determines whether these are in addition
@@ -1809,25 +1883,24 @@ spec:
                     x-kubernetes-list-type: atomic
                   supplementalGroupsPolicy:
                     description: |-
-                      Defines how supplemental groups of the first container processes are calculated.
+                      supplementalGroupsPolicy defines how supplemental groups of the first container processes are calculated.
                       Valid values are "Merge" and "Strict". If not specified, "Merge" is used.
-                      (Alpha) Using the field requires the SupplementalGroupsPolicy feature gate to be enabled
-                      and the container runtime must implement support for this feature.
+                      The container runtime must implement support for this feature.
                       Note that this field cannot be set when spec.os.name is windows.
                     type: string
                   sysctls:
                     description: |-
-                      Sysctls hold a list of namespaced sysctls used for the pod. Pods with unsupported
+                      sysctls hold a list of namespaced sysctls used for the pod. Pods with unsupported
                       sysctls (by the container runtime) might fail to launch.
                       Note that this field cannot be set when spec.os.name is windows.
                     items:
                       description: Sysctl defines a kernel parameter to be set
                       properties:
                         name:
-                          description: Name of a property to set
+                          description: name of a property to set
                           type: string
                         value:
-                          description: Value of a property to set
+                          description: value of a property to set
                           type: string
                       required:
                       - name
@@ -1837,31 +1910,31 @@ spec:
                     x-kubernetes-list-type: atomic
                   windowsOptions:
                     description: |-
-                      The Windows specific settings applied to all containers.
+                      windowsOptions is the Windows specific settings applied to all containers.
                       If unspecified, the options within a container's SecurityContext will be used.
                       If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
                       Note that this field cannot be set when spec.os.name is linux.
                     properties:
                       gmsaCredentialSpec:
                         description: |-
-                          GMSACredentialSpec is where the GMSA admission webhook
+                          gmsaCredentialSpec is where the GMSA admission webhook
                           (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the
                           GMSA credential spec named by the GMSACredentialSpecName field.
                         type: string
                       gmsaCredentialSpecName:
-                        description: GMSACredentialSpecName is the name of the GMSA
+                        description: gmsaCredentialSpecName is the name of the GMSA
                           credential spec to use.
                         type: string
                       hostProcess:
                         description: |-
-                          HostProcess determines if a container should be run as a 'Host Process' container.
+                          hostProcess determines if a container should be run as a 'Host Process' container.
                           All of a Pod's containers must have the same effective HostProcess value
                           (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers).
                           In addition, if HostProcess is true then HostNetwork must also be set to true.
                         type: boolean
                       runAsUserName:
                         description: |-
-                          The UserName in Windows to run the entrypoint of the container process.
+                          runAsUserName is the UserName in Windows to run the entrypoint of the container process.
                           Defaults to the user specified in image metadata if unspecified.
                           May also be set in PodSecurityContext. If set in both SecurityContext and
                           PodSecurityContext, the value specified in SecurityContext takes precedence.
@@ -1899,17 +1972,17 @@ spec:
                   properties:
                     effect:
                       description: |-
-                        Effect indicates the taint effect to match. Empty means match all taint effects.
+                        effect indicates the taint effect to match. Empty means match all taint effects.
                         When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
                       type: string
                     key:
                       description: |-
-                        Key is the taint key that the toleration applies to. Empty means match all taint keys.
+                        key is the taint key that the toleration applies to. Empty means match all taint keys.
                         If the key is empty, operator must be Exists; this combination means to match all values and all keys.
                       type: string
                     operator:
                       description: |-
-                        Operator represents a key's relationship to the value.
+                        operator represents a key's relationship to the value.
                         Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal.
                         Exists is equivalent to wildcard for value, so that a pod can
                         tolerate all taints of a particular category.
@@ -1917,7 +1990,7 @@ spec:
                       type: string
                     tolerationSeconds:
                       description: |-
-                        TolerationSeconds represents the period of time the toleration (which must be
+                        tolerationSeconds represents the period of time the toleration (which must be
                         of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default,
                         it is not set, which means tolerate the taint forever (do not evict). Zero and
                         negative values will be treated as 0 (evict immediately) by the system.
@@ -1925,7 +1998,7 @@ spec:
                       type: integer
                     value:
                       description: |-
-                        Value is the taint value the toleration matches to.
+                        value is the taint value the toleration matches to.
                         If the operator is Exists, the value should be empty, otherwise just a regular string.
                       type: string
                   type: object
@@ -1941,6 +2014,7 @@ spec:
                       description: |-
                         awsElasticBlockStore represents an AWS Disk resource that is attached to a
                         kubelet's host machine and then exposed to the pod.
+
                         Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree
                         awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver.
                         More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
@@ -1976,6 +2050,7 @@ spec:
                     azureDisk:
                       description: |-
                         azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
+
                         Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type
                         are redirected to the disk.csi.azure.com CSI driver.
                       properties:
@@ -2017,6 +2092,7 @@ spec:
                     azureFile:
                       description: |-
                         azureFile represents an Azure File Service mount on the host and bind mount to the pod.
+
                         Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type
                         are redirected to the file.csi.azure.com CSI driver.
                       properties:
@@ -2038,7 +2114,8 @@ spec:
                       type: object
                     cephfs:
                       description: |-
-                        cephFS represents a Ceph FS mount on the host that shares a pod's lifetime.
+                        cephfs represents a Ceph FS mount on the host that shares a pod's lifetime.
+
                         Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
                       properties:
                         monitors:
@@ -2072,7 +2149,7 @@ spec:
                             name:
                               default: ""
                               description: |-
-                                Name of the referent.
+                                name of the referent.
                                 This field is effectively required, but due to backwards compatibility is
                                 allowed to be empty. Instances of this type with an empty value here are
                                 almost certainly wrong.
@@ -2091,6 +2168,7 @@ spec:
                     cinder:
                       description: |-
                         cinder represents a cinder volume attached and mounted on kubelets host machine.
+
                         Deprecated: Cinder is deprecated. All operations for the in-tree cinder type
                         are redirected to the cinder.csi.openstack.org CSI driver.
                         More info: https://examples.k8s.io/mysql-cinder-pd/README.md
@@ -2116,7 +2194,7 @@ spec:
                             name:
                               default: ""
                               description: |-
-                                Name of the referent.
+                                name of the referent.
                                 This field is effectively required, but due to backwards compatibility is
                                 allowed to be empty. Instances of this type with an empty value here are
                                 almost certainly wrong.
@@ -2151,7 +2229,7 @@ spec:
                           description: |-
                             defaultUser is Optional: The owner UID of the created files by default.
                             The defaultUser field is only used as a fallback when the item-level user field is unset.
-                            (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+                            (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
                           format: int64
                           type: integer
                         items:
@@ -2190,7 +2268,7 @@ spec:
                                 description: |-
                                   user is Optional: The owner UID of the created file.
                                   If specified, the item-level user field takes precedence over defaultUser.
-                                  (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+                                  (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
                                 format: int64
                                 type: integer
                             required:
@@ -2202,7 +2280,7 @@ spec:
                         name:
                           default: ""
                           description: |-
-                            Name of the referent.
+                            name of the referent.
                             This field is effectively required, but due to backwards compatibility is
                             allowed to be empty. Instances of this type with an empty value here are
                             almost certainly wrong.
@@ -2240,7 +2318,7 @@ spec:
                             name:
                               default: ""
                               description: |-
-                                Name of the referent.
+                                name of the referent.
                                 This field is effectively required, but due to backwards compatibility is
                                 allowed to be empty. Instances of this type with an empty value here are
                                 almost certainly wrong.
@@ -2269,7 +2347,7 @@ spec:
                       properties:
                         defaultMode:
                           description: |-
-                            Optional: mode bits to use on created files by default. Must be a
+                            defaultMode is mode bits to use on created files by default. Must be a
                             Optional: mode bits used to set permissions on created files by default.
                             Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511.
                             YAML accepts both octal and decimal values, JSON requires decimal values for mode bits.
@@ -2283,27 +2361,28 @@ spec:
                           description: |-
                             defaultUser is Optional: The owner UID of the created files by default.
                             The defaultUser field is only used as a fallback when the item-level user field is unset.
-                            (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+                            (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
                           format: int64
                           type: integer
                         items:
-                          description: Items is a list of downward API volume file
+                          description: items is a list of downward API volume file
                           items:
                             description: DownwardAPIVolumeFile represents information
                               to create the file containing the pod field
                             properties:
                               fieldRef:
-                                description: 'Required: Selects a field of the pod:
+                                description: 'fieldRef selects a field of the pod:
                                   only annotations, labels, name, namespace and uid
-                                  are supported.'
+                                  are supported. Required.'
                                 properties:
                                   apiVersion:
-                                    description: Version of the schema the FieldPath
-                                      is written in terms of, defaults to "v1".
+                                    description: apiVersion is the version of the
+                                      schema the FieldPath is written in terms of,
+                                      defaults to "v1".
                                     type: string
                                   fieldPath:
-                                    description: Path of the field to select in the
-                                      specified API version.
+                                    description: fieldPath is the path of the field
+                                      to select in the specified API version.
                                     type: string
                                 required:
                                 - fieldPath
@@ -2311,7 +2390,7 @@ spec:
                                 x-kubernetes-map-type: atomic
                               mode:
                                 description: |-
-                                  Optional: mode bits used to set permissions on this file, must be an octal value
+                                  mode is optional: mode bits used to set permissions on this file, must be an octal value
                                   between 0000 and 0777 or a decimal value between 0 and 511.
                                   YAML accepts both octal and decimal values, JSON requires decimal values for mode bits.
                                   If not specified, the volume defaultMode will be used.
@@ -2320,31 +2399,32 @@ spec:
                                 format: int32
                                 type: integer
                               path:
-                                description: 'Required: Path is  the relative path
-                                  name of the file to be created. Must not be absolute
-                                  or contain the ''..'' path. Must be utf-8 encoded.
-                                  The first item of the relative path must not start
-                                  with ''..'''
+                                description: path is  the relative path name of the
+                                  file to be created. Must not be absolute or contain
+                                  the '..' path. Must be utf-8 encoded. The first
+                                  item of the relative path must not start with '..'
                                 type: string
                               resourceFieldRef:
                                 description: |-
-                                  Selects a resource of the container: only resources limits and requests
+                                  resourceFieldRef selects a resource of the container: only resources limits and requests
                                   (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported.
                                 properties:
                                   containerName:
-                                    description: 'Container name: required for volumes,
-                                      optional for env vars'
+                                    description: 'containerName is the name of the
+                                      container: required for volumes, optional for
+                                      env vars'
                                     type: string
                                   divisor:
                                     anyOf:
                                     - type: integer
                                     - type: string
-                                    description: Specifies the output format of the
-                                      exposed resources, defaults to "1"
+                                    description: |-
+                                      divisor optionally indicates how the resource from the container should be scaled.
+                                      If unset or 0, the resource is not scaled (divisor is treated as 1).
                                     pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
                                     x-kubernetes-int-or-string: true
                                   resource:
-                                    description: 'Required: resource to select'
+                                    description: resource is the resource to select
                                     type: string
                                 required:
                                 - resource
@@ -2354,7 +2434,7 @@ spec:
                                 description: |-
                                   user is Optional: The owner UID of the created file.
                                   If specified, the item-level user field takes precedence over defaultUser.
-                                  (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+                                  (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
                                 format: int64
                                 type: integer
                             required:
@@ -2430,7 +2510,7 @@ spec:
                       properties:
                         volumeClaimTemplate:
                           description: |-
-                            Will be used to create a stand-alone PVC to provision the volume.
+                            volumeClaimTemplate will be used to create a stand-alone PVC to provision the volume.
                             The pod in which this EphemeralVolumeSource is embedded will be the
                             owner of the PVC, i.e. the PVC will be deleted together with the
                             pod.  The name of the PVC will be `<pod name>-<volume name>` where
@@ -2454,7 +2534,7 @@ spec:
                           properties:
                             metadata:
                               description: |-
-                                May contain labels and annotations that will be copied into the PVC
+                                metadata may contain labels and annotations that will be copied into the PVC
                                 when creating it. No other fields are allowed and will be rejected during
                                 validation.
                               properties:
@@ -2477,7 +2557,7 @@ spec:
                               type: object
                             spec:
                               description: |-
-                                The specification for the PersistentVolumeClaim. The entire content is
+                                spec is the specification for the PersistentVolumeClaim. The entire content is
                                 copied unchanged into the PVC that gets created from this
                                 template. The same fields as in a PersistentVolumeClaim
                                 are also valid here.
@@ -2503,16 +2583,16 @@ spec:
                                   properties:
                                     apiGroup:
                                       description: |-
-                                        APIGroup is the group for the resource being referenced.
+                                        apiGroup is the group for the resource being referenced.
                                         If APIGroup is not specified, the specified Kind must be in the core API group.
                                         For any other third-party types, APIGroup is required.
                                       type: string
                                     kind:
-                                      description: Kind is the type of resource being
+                                      description: kind is the type of resource being
                                         referenced
                                       type: string
                                     name:
-                                      description: Name is the name of resource being
+                                      description: name is the name of resource being
                                         referenced
                                       type: string
                                   required:
@@ -2547,21 +2627,21 @@ spec:
                                   properties:
                                     apiGroup:
                                       description: |-
-                                        APIGroup is the group for the resource being referenced.
+                                        apiGroup is the group for the resource being referenced.
                                         If APIGroup is not specified, the specified Kind must be in the core API group.
                                         For any other third-party types, APIGroup is required.
                                       type: string
                                     kind:
-                                      description: Kind is the type of resource being
+                                      description: kind is the type of resource being
                                         referenced
                                       type: string
                                     name:
-                                      description: Name is the name of resource being
+                                      description: name is the name of resource being
                                         referenced
                                       type: string
                                     namespace:
                                       description: |-
-                                        Namespace is the namespace of resource being referenced
+                                        namespace is the namespace of resource being referenced
                                         Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details.
                                         (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
                                       type: string
@@ -2585,7 +2665,7 @@ spec:
                                         pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
                                         x-kubernetes-int-or-string: true
                                       description: |-
-                                        Limits describes the maximum amount of compute resources allowed.
+                                        limits describes the maximum amount of compute resources allowed.
                                         More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
                                       type: object
                                     requests:
@@ -2596,7 +2676,7 @@ spec:
                                         pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
                                         x-kubernetes-int-or-string: true
                                       description: |-
-                                        Requests describes the minimum amount of compute resources required.
+                                        requests describes the minimum amount of compute resources required.
                                         If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
                                         otherwise to an implementation-defined value. Requests cannot exceed Limits.
                                         More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
@@ -2681,6 +2761,8 @@ spec:
                           required:
                           - spec
                           type: object
+                      required:
+                      - volumeClaimTemplate
                       type: object
                     fc:
                       description: fc represents a Fibre Channel resource that is
@@ -2722,6 +2804,7 @@ spec:
                       description: |-
                         flexVolume represents a generic volume resource that is
                         provisioned/attached using an exec based plugin.
+
                         Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
                       properties:
                         driver:
@@ -2756,7 +2839,7 @@ spec:
                             name:
                               default: ""
                               description: |-
-                                Name of the referent.
+                                name of the referent.
                                 This field is effectively required, but due to backwards compatibility is
                                 allowed to be empty. Instances of this type with an empty value here are
                                 almost certainly wrong.
@@ -2770,6 +2853,7 @@ spec:
                     flocker:
                       description: |-
                         flocker represents a Flocker volume attached to a kubelet's host machine. This depends on the Flocker control service being running.
+
                         Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
                       properties:
                         datasetName:
@@ -2786,6 +2870,7 @@ spec:
                       description: |-
                         gcePersistentDisk represents a GCE Disk resource that is attached to a
                         kubelet's host machine and then exposed to the pod.
+
                         Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree
                         gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver.
                         More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
@@ -2823,6 +2908,7 @@ spec:
                     gitRepo:
                       description: |-
                         gitRepo represents a git repository at a particular revision.
+
                         Deprecated: GitRepo is deprecated. To provision a container with a git repo, mount an
                         EmptyDir into an InitContainer that clones the repo using git, then mount the EmptyDir
                         into the Pod's container.
@@ -2847,6 +2933,7 @@ spec:
                     glusterfs:
                       description: |-
                         glusterfs represents a Glusterfs mount on the host that shares a pod's lifetime.
+
                         Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported.
                       properties:
                         endpoints:
@@ -2910,7 +2997,7 @@ spec:
                       properties:
                         pullPolicy:
                           description: |-
-                            Policy for pulling OCI objects. Possible values are:
+                            pullPolicy is the policy for pulling OCI objects. Possible values are:
                             Always: the kubelet always attempts to pull the reference. Container creation will fail If the pull fails.
                             Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn't present.
                             IfNotPresent: the kubelet pulls if the reference isn't already present on disk. Container creation will fail if the reference isn't present and the pull fails.
@@ -2918,7 +3005,7 @@ spec:
                           type: string
                         reference:
                           description: |-
-                            Required: Image or artifact reference to be used.
+                            reference is required: Image or artifact reference to be used.
                             Behaves in the same way as pod.spec.containers[*].image.
                             Pull secrets will be assembled in the same way as for the container image by looking up node credentials, SA image pull secrets, and pod spec image pull secrets.
                             More info: https://kubernetes.io/docs/concepts/containers/images
@@ -2986,7 +3073,7 @@ spec:
                             name:
                               default: ""
                               description: |-
-                                Name of the referent.
+                                name of the referent.
                                 This field is effectively required, but due to backwards compatibility is
                                 allowed to be empty. Instances of this type with an empty value here are
                                 almost certainly wrong.
@@ -3001,7 +3088,6 @@ spec:
                           type: string
                       required:
                       - iqn
-                      - lun
                       - targetPortal
                       type: object
                     name:
@@ -3037,7 +3123,7 @@ spec:
                       type: object
                     persistentVolumeClaim:
                       description: |-
-                        persistentVolumeClaimVolumeSource represents a reference to a
+                        persistentVolumeClaim represents a reference to a
                         PersistentVolumeClaim in the same namespace.
                         More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims
                       properties:
@@ -3057,6 +3143,7 @@ spec:
                     photonPersistentDisk:
                       description: |-
                         photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine.
+
                         Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
                       properties:
                         fsType:
@@ -3075,12 +3162,13 @@ spec:
                     portworxVolume:
                       description: |-
                         portworxVolume represents a portworx volume attached and mounted on kubelets host machine.
+
                         Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type
                         are redirected to the pxd.portworx.com CSI driver.
                       properties:
                         fsType:
                           description: |-
-                            fSType represents the filesystem type to mount
+                            fsType represents the filesystem type to mount
                             Must be a filesystem type supported by the host operating system.
                             Ex. "ext4", "xfs". Implicitly inferred to be "ext4" if unspecified.
                           type: string
@@ -3113,7 +3201,7 @@ spec:
                           description: |-
                             defaultUser is Optional: The owner UID of the created files by default.
                             The defaultUser field is only used as a fallback when the item-level user field is unset.
-                            (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+                            (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
                           format: int64
                           type: integer
                         sources:
@@ -3127,7 +3215,7 @@ spec:
                             properties:
                               clusterTrustBundle:
                                 description: |-
-                                  ClusterTrustBundle allows a pod to access the `.spec.trustBundle` field
+                                  clusterTrustBundle allows a pod to access the `.spec.trustBundle` field
                                   of ClusterTrustBundle objects in an auto-updating file.
 
                                   Alpha, gated by the ClusterTrustBundleProjection feature gate.
@@ -3143,7 +3231,7 @@ spec:
                                 properties:
                                   labelSelector:
                                     description: |-
-                                      Select all ClusterTrustBundles that match this label selector.  Only has
+                                      labelSelector selects all ClusterTrustBundles that match this label selector.  Only has
                                       effect if signerName is set.  Mutually-exclusive with name.  If unset,
                                       interpreted as "match nothing".  If set but empty, interpreted as "match
                                       everything".
@@ -3194,24 +3282,24 @@ spec:
                                     x-kubernetes-map-type: atomic
                                   name:
                                     description: |-
-                                      Select a single ClusterTrustBundle by object name.  Mutually-exclusive
+                                      name selects a single ClusterTrustBundle by object name.  Mutually-exclusive
                                       with signerName and labelSelector.
                                     type: string
                                   optional:
                                     description: |-
-                                      If true, don't block pod startup if the referenced ClusterTrustBundle(s)
+                                      optional indicates that if true, don't block pod startup if the referenced ClusterTrustBundle(s)
                                       aren't available.  If using name, then the named ClusterTrustBundle is
                                       allowed not to exist.  If using signerName, then the combination of
                                       signerName and labelSelector is allowed to match zero
                                       ClusterTrustBundles.
                                     type: boolean
                                   path:
-                                    description: Relative path from the volume root
-                                      to write the bundle.
+                                    description: path is the relative path from the
+                                      volume root to write the bundle.
                                     type: string
                                   signerName:
                                     description: |-
-                                      Select all ClusterTrustBundles that match this signer name.
+                                      signerName selects all ClusterTrustBundles that match this signer name.
                                       Mutually-exclusive with name.  The contents of all selected
                                       ClusterTrustBundles will be unified and deduplicated.
                                     type: string
@@ -3219,7 +3307,7 @@ spec:
                                     description: |-
                                       user is Optional: The owner UID of the created file.
                                       If specified, the item-level user field takes precedence over defaultUser.
-                                      (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+                                      (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
                                     format: int64
                                     type: integer
                                 required:
@@ -3266,7 +3354,7 @@ spec:
                                           description: |-
                                             user is Optional: The owner UID of the created file.
                                             If specified, the item-level user field takes precedence over defaultUser.
-                                            (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+                                            (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
                                           format: int64
                                           type: integer
                                       required:
@@ -3278,7 +3366,7 @@ spec:
                                   name:
                                     default: ""
                                     description: |-
-                                      Name of the referent.
+                                      name of the referent.
                                       This field is effectively required, but due to backwards compatibility is
                                       allowed to be empty. Instances of this type with an empty value here are
                                       almost certainly wrong.
@@ -3295,7 +3383,7 @@ spec:
                                   data to project
                                 properties:
                                   items:
-                                    description: Items is a list of DownwardAPIVolume
+                                    description: items is a list of DownwardAPIVolume
                                       file
                                     items:
                                       description: DownwardAPIVolumeFile represents
@@ -3303,18 +3391,19 @@ spec:
                                         the pod field
                                       properties:
                                         fieldRef:
-                                          description: 'Required: Selects a field
-                                            of the pod: only annotations, labels,
-                                            name, namespace and uid are supported.'
+                                          description: 'fieldRef selects a field of
+                                            the pod: only annotations, labels, name,
+                                            namespace and uid are supported. Required.'
                                           properties:
                                             apiVersion:
-                                              description: Version of the schema the
-                                                FieldPath is written in terms of,
-                                                defaults to "v1".
+                                              description: apiVersion is the version
+                                                of the schema the FieldPath is written
+                                                in terms of, defaults to "v1".
                                               type: string
                                             fieldPath:
-                                              description: Path of the field to select
-                                                in the specified API version.
+                                              description: fieldPath is the path of
+                                                the field to select in the specified
+                                                API version.
                                               type: string
                                           required:
                                           - fieldPath
@@ -3322,7 +3411,7 @@ spec:
                                           x-kubernetes-map-type: atomic
                                         mode:
                                           description: |-
-                                            Optional: mode bits used to set permissions on this file, must be an octal value
+                                            mode is optional: mode bits used to set permissions on this file, must be an octal value
                                             between 0000 and 0777 or a decimal value between 0 and 511.
                                             YAML accepts both octal and decimal values, JSON requires decimal values for mode bits.
                                             If not specified, the volume defaultMode will be used.
@@ -3331,34 +3420,35 @@ spec:
                                           format: int32
                                           type: integer
                                         path:
-                                          description: 'Required: Path is  the relative
-                                            path name of the file to be created. Must
-                                            not be absolute or contain the ''..''
-                                            path. Must be utf-8 encoded. The first
-                                            item of the relative path must not start
-                                            with ''..'''
+                                          description: path is  the relative path
+                                            name of the file to be created. Must not
+                                            be absolute or contain the '..' path.
+                                            Must be utf-8 encoded. The first item
+                                            of the relative path must not start with
+                                            '..'
                                           type: string
                                         resourceFieldRef:
                                           description: |-
-                                            Selects a resource of the container: only resources limits and requests
+                                            resourceFieldRef selects a resource of the container: only resources limits and requests
                                             (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported.
                                           properties:
                                             containerName:
-                                              description: 'Container name: required
-                                                for volumes, optional for env vars'
+                                              description: 'containerName is the name
+                                                of the container: required for volumes,
+                                                optional for env vars'
                                               type: string
                                             divisor:
                                               anyOf:
                                               - type: integer
                                               - type: string
-                                              description: Specifies the output format
-                                                of the exposed resources, defaults
-                                                to "1"
+                                              description: |-
+                                                divisor optionally indicates how the resource from the container should be scaled.
+                                                If unset or 0, the resource is not scaled (divisor is treated as 1).
                                               pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
                                               x-kubernetes-int-or-string: true
                                             resource:
-                                              description: 'Required: resource to
-                                                select'
+                                              description: resource is the resource
+                                                to select
                                               type: string
                                           required:
                                           - resource
@@ -3368,7 +3458,7 @@ spec:
                                           description: |-
                                             user is Optional: The owner UID of the created file.
                                             If specified, the item-level user field takes precedence over defaultUser.
-                                            (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+                                            (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
                                           format: int64
                                           type: integer
                                       required:
@@ -3379,7 +3469,7 @@ spec:
                                 type: object
                               podCertificate:
                                 description: |-
-                                  Projects an auto-rotating credential bundle (private key and certificate
+                                  podCertificate projects an auto-rotating credential bundle (private key and certificate
                                   chain) that the pod can use either as a TLS client or server.
 
                                   Kubelet generates a private key and uses it to send a
@@ -3416,7 +3506,7 @@ spec:
                                 properties:
                                   certificateChainPath:
                                     description: |-
-                                      Write the certificate chain at this path in the projected volume.
+                                      certificateChainPath is the path to write the certificate chain at this path in the projected volume.
 
                                       Most applications should use credentialBundlePath.  When using keyPath
                                       and certificateChainPath, your application needs to check that the key
@@ -3425,7 +3515,7 @@ spec:
                                     type: string
                                   credentialBundlePath:
                                     description: |-
-                                      Write the credential bundle at this path in the projected volume.
+                                      credentialBundlePath is the path to write the credential bundle at in the projected volume.
 
                                       The credential bundle is a single file that contains multiple PEM blocks.
                                       The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private
@@ -3441,7 +3531,7 @@ spec:
                                     type: string
                                   keyPath:
                                     description: |-
-                                      Write the key at this path in the projected volume.
+                                      keyPath is the path to write the key at in the projected volume.
 
                                       Most applications should use credentialBundlePath.  When using keyPath
                                       and certificateChainPath, your application needs to check that the key
@@ -3450,10 +3540,12 @@ spec:
                                     type: string
                                   keyType:
                                     description: |-
-                                      The type of keypair Kubelet will generate for the pod.
+                                      keyType is the type of keypair Kubelet will generate for the pod.
 
                                       Valid values are "RSA3072", "RSA4096", "ECDSAP256", "ECDSAP384",
-                                      "ECDSAP521", and "ED25519".
+                                      "ECDSAP521", "ED25519", "MLDSA44", "MLDSA65", and "MLDSA87".
+
+                                      MLDSA key types are only allowed when the PodCertificateMLDSA feature gate is enabled.
                                     type: string
                                   maxExpirationSeconds:
                                     description: |-
@@ -3475,14 +3567,15 @@ spec:
                                     format: int32
                                     type: integer
                                   signerName:
-                                    description: Kubelet's generated CSRs will be
-                                      addressed to this signer.
+                                    description: signerName is the name of the signer.
+                                      Kubelet's generated CSRs will be addressed to
+                                      this signer.
                                     type: string
                                   user:
                                     description: |-
                                       user is Optional: The owner UID of the created file.
                                       If specified, the item-level user field takes precedence over defaultUser.
-                                      (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+                                      (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
                                     format: int64
                                     type: integer
                                   userAnnotations:
@@ -3548,7 +3641,7 @@ spec:
                                           description: |-
                                             user is Optional: The owner UID of the created file.
                                             If specified, the item-level user field takes precedence over defaultUser.
-                                            (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+                                            (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
                                           format: int64
                                           type: integer
                                       required:
@@ -3560,7 +3653,7 @@ spec:
                                   name:
                                     default: ""
                                     description: |-
-                                      Name of the referent.
+                                      name of the referent.
                                       This field is effectively required, but due to backwards compatibility is
                                       allowed to be empty. Instances of this type with an empty value here are
                                       almost certainly wrong.
@@ -3602,7 +3695,7 @@ spec:
                                     description: |-
                                       user is Optional: The owner UID of the created file.
                                       If specified, the item-level user field takes precedence over defaultUser.
-                                      (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+                                      (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
                                     format: int64
                                     type: integer
                                 required:
@@ -3615,6 +3708,7 @@ spec:
                     quobyte:
                       description: |-
                         quobyte represents a Quobyte mount on the host that shares a pod's lifetime.
+
                         Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
                       properties:
                         group:
@@ -3654,6 +3748,7 @@ spec:
                     rbd:
                       description: |-
                         rbd represents a Rados Block Device mount on the host that shares a pod's lifetime.
+
                         Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported.
                       properties:
                         fsType:
@@ -3706,7 +3801,7 @@ spec:
                             name:
                               default: ""
                               description: |-
-                                Name of the referent.
+                                name of the referent.
                                 This field is effectively required, but due to backwards compatibility is
                                 allowed to be empty. Instances of this type with an empty value here are
                                 almost certainly wrong.
@@ -3728,6 +3823,7 @@ spec:
                     scaleIO:
                       description: |-
                         scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes.
+
                         Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
                       properties:
                         fsType:
@@ -3759,7 +3855,7 @@ spec:
                             name:
                               default: ""
                               description: |-
-                                Name of the referent.
+                                name of the referent.
                                 This field is effectively required, but due to backwards compatibility is
                                 allowed to be empty. Instances of this type with an empty value here are
                                 almost certainly wrong.
@@ -3792,8 +3888,8 @@ spec:
                           type: string
                       required:
                       - gateway
-                      - secretRef
                       - system
+                      - volumeName
                       type: object
                     secret:
                       description: |-
@@ -3815,7 +3911,7 @@ spec:
                           description: |-
                             defaultUser is Optional: The owner UID of the created files by default.
                             The defaultUser field is only used as a fallback when the item-level user field is unset.
-                            (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+                            (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
                           format: int64
                           type: integer
                         items:
@@ -3854,7 +3950,7 @@ spec:
                                 description: |-
                                   user is Optional: The owner UID of the created file.
                                   If specified, the item-level user field takes precedence over defaultUser.
-                                  (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+                                  (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
                                 format: int64
                                 type: integer
                             required:
@@ -3875,7 +3971,8 @@ spec:
                       type: object
                     storageos:
                       description: |-
-                        storageOS represents a StorageOS volume attached and mounted on Kubernetes nodes.
+                        storageos represents a StorageOS volume attached and mounted on Kubernetes nodes.
+
                         Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported.
                       properties:
                         fsType:
@@ -3897,7 +3994,7 @@ spec:
                             name:
                               default: ""
                               description: |-
-                                Name of the referent.
+                                name of the referent.
                                 This field is effectively required, but due to backwards compatibility is
                                 allowed to be empty. Instances of this type with an empty value here are
                                 almost certainly wrong.
@@ -3919,10 +4016,13 @@ spec:
                             Set to "default" if you are not using namespaces within StorageOS.
                             Namespaces that do not pre-exist within StorageOS will be created.
                           type: string
+                      required:
+                      - volumeName
                       type: object
                     vsphereVolume:
                       description: |-
                         vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine.
+
                         Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type
                         are redirected to the csi.vsphere.vmware.com CSI driver.
                       properties:
@@ -3970,8 +4070,8 @@ spec:
                       type: array
                       x-kubernetes-list-type: set
                     mountPath:
-                      description: Path within the container at which the volume should
-                        be mounted.
+                      description: mountPath is the path within the container at which
+                        the volume should be mounted.
                       type: string
                     mountPropagation:
                       description: |-
@@ -3983,16 +4083,16 @@ spec:
                         (which defaults to None).
                       type: string
                     name:
-                      description: This must match the Name of a Volume.
+                      description: name must match the Name of a Volume.
                       type: string
                     readOnly:
                       description: |-
-                        Mounted read-only if true, read-write otherwise (false or unspecified).
+                        readOnly mounted read-only if true, read-write otherwise (false or unspecified).
                         Defaults to false.
                       type: boolean
                     recursiveReadOnly:
                       description: |-
-                        RecursiveReadOnly specifies whether read-only mounts should be handled
+                        recursiveReadOnly specifies whether read-only mounts should be handled
                         recursively.
 
                         If ReadOnly is false, this field has no meaning and must be unspecified.
@@ -4011,12 +4111,12 @@ spec:
                       type: string
                     subPath:
                       description: |-
-                        Path within the volume from which the container's volume should be mounted.
+                        subPath is the path within the volume from which the container's volume should be mounted.
                         Defaults to "" (volume's root).
                       type: string
                     subPathExpr:
                       description: |-
-                        Expanded path within the volume from which the container's volume should be mounted.
+                        subPathExpr is the expanded path within the volume from which the container's volume should be mounted.
                         Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container's environment.
                         Defaults to "" (volume's root).
                         SubPathExpr and SubPath are mutually exclusive.
