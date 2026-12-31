@@ -10,7 +10,7 @@ require (
 	github.com/joho/godotenv v1.5.1
 	github.com/oklog/run v1.2.0
 	github.com/onsi/ginkgo/v2 v2.39.1
-	github.com/onsi/gomega v1.45.0
+	github.com/onsi/gomega v1.47.6
 	golang.org/x/sync v0.25.0
 	k8s.io/api v0.37.4
 	k8s.io/apimachinery v0.37.4
