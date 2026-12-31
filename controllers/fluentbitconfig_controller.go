@@ -54,16 +54,14 @@ type FluentBitConfigReconciler struct {
 	Log    logr.Logger
 	Scheme *runtime.Scheme
 
-	// skippedOutputs counts the Outputs left out of the config by the current reconcile. Like storeNamespaces, it
-	// assumes the reconciles do not run concurrently.
+	// skippedOutputs counts the Outputs left out of the config by the current reconcile. It assumes the
+	// reconciles do not run concurrently.
 	skippedOutputs atomic.Int32
 }
 
 // skippedOutputsRetryInterval is how long to wait before trying the Outputs that were left out again. The
 // Secrets they need are not watched, so this is how a Secret that is created later is picked up.
 const skippedOutputsRetryInterval = time.Minute
-
-var storeNamespaces map[string]bool
 
 func computeConfigHash(
 	configFileName, mainAppCfg, parserCfg, multilineParserCfg string,
@@ -197,9 +195,6 @@ func (r *FluentBitConfigReconciler) updateSecretIfNeeded(
 func (r *FluentBitConfigReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
 	_ = r.Log.WithValues("fluentbitconfig", req.NamespacedName)
 
-	// Re-initialize during each reconcile loop to clear namespace names
-	// we will repopulate namespaces that have a FluentBitConfig CR
-	storeNamespaces = make(map[string]bool)
 	r.skippedOutputs.Store(0)
 
 	var cfgs fluentbitv1alpha2.ClusterFluentBitConfigList
@@ -493,6 +488,8 @@ func (r *FluentBitConfigReconciler) processNamespacedFluentBitCfgs(
 	multilineParsers := make([]fluentbitv1alpha2.MultilineParserList, 0, len(nsCfgs.Items))
 	clusterMultilineParsers := make([]fluentbitv1alpha2.ClusterMultilineParserList, 0, len(nsCfgs.Items))
 	rewriteTagConfigs := make([]string, 0, len(nsCfgs.Items))
+	// Namespaces that already have a rewrite_tag filter in this FluentBit's config.
+	routedNamespaces := make(map[string]bool)
 
 	// Form a slice of list of resources per namespace
 	for _, cfg := range nsCfgs.Items {
@@ -513,7 +510,7 @@ func (r *FluentBitConfigReconciler) processNamespacedFluentBitCfgs(
 		multilineParsers = append(multilineParsers, multilineParsersList)
 		clusterMultilineParsers = append(clusterMultilineParsers, clusterMultilineParsersList)
 
-		if _, ok := storeNamespaces[cfg.Namespace]; !ok {
+		if !routedNamespaces[cfg.Namespace] {
 			rewriteTagConfig, err := r.generateRewriteTagConfig(cfg, inputs, configFileFormat, clusterService)
 			if err != nil {
 				return filters, outputs, parsers,
@@ -522,7 +519,7 @@ func (r *FluentBitConfigReconciler) processNamespacedFluentBitCfgs(
 			}
 			if rewriteTagConfig != "" {
 				rewriteTagConfigs = append(rewriteTagConfigs, rewriteTagConfig)
-				storeNamespaces[cfg.Namespace] = true
+				routedNamespaces[cfg.Namespace] = true
 			}
 		}
 	}
