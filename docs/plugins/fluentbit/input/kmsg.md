@@ -1,6 +1,6 @@
 # Kmsg
 
-The kmsg input plugin reads the Linux kernel log buffer from /dev/kmsg. <br /> /dev/kmsg has to be mounted into the Fluent Bit pods through the FluentBit `volumes` and `volumeMounts`, and reading it usually needs the CAP_SYSLOG capability or a privileged container. <br /> **For full documentation, refer to https://docs.fluentbit.io/manual/pipeline/inputs/kernel-logs**
+The kmsg input plugin reads the Linux kernel log buffer from /dev/kmsg. <br /> /dev/kmsg has to be mounted into the Fluent Bit pods through the FluentBit `volumes` and `volumesMounts`, and reading it usually needs a privileged container (`containerSecurityContext`). <br /> **For full documentation, refer to https://docs.fluentbit.io/manual/pipeline/inputs/kernel-logs**
 
 
 | Field | Description | Scheme |
