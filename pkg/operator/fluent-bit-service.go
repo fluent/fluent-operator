@@ -52,7 +52,7 @@ func MakeFluentbitService(fb fluentbitv1alpha2.FluentBit) *corev1.Service {
 					Name:       FluentBitMetricsPortName,
 					Port:       FluentBitMetricsPort,
 					Protocol:   FluentBitTCPProtocolName,
-					TargetPort: intstr.FromInt(int(FluentBitMetricsPort)),
+					TargetPort: intstr.FromInt32(FluentBitMetricsPort),
 				},
 			},
 		},
@@ -64,7 +64,7 @@ func MakeFluentbitService(fb fluentbitv1alpha2.FluentBit) *corev1.Service {
 				Name:       port.Name,
 				Port:       port.ContainerPort,
 				Protocol:   port.Protocol,
-				TargetPort: intstr.FromInt(int(port.ContainerPort)),
+				TargetPort: intstr.FromInt32(port.ContainerPort),
 			})
 		}
 	}
