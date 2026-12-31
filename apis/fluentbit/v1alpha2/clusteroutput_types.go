@@ -220,7 +220,7 @@ func (list ClusterOutputList) LoadAsYaml(sl plugins.SecretLoader, depth int) (st
 				return nil
 			}
 
-			if err := validateNoNewlines(map[string]string{
+			if err := validateYamlNoNewlines(map[string]string{
 				"match":       item.Spec.Match,
 				"match_regex": item.Spec.MatchRegex,
 				"alias":       item.Spec.Alias,

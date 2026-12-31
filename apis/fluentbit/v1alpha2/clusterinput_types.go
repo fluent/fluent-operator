@@ -181,7 +181,7 @@ func (list ClusterInputList) LoadAsYaml(sl plugins.SecretLoader, depth int) (str
 				return nil
 			}
 
-			if err := validateNoNewlines(map[string]string{
+			if err := validateYamlNoNewlines(map[string]string{
 				"alias":     item.Spec.Alias,
 				"log_level": item.Spec.LogLevel,
 			}); err != nil {

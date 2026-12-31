@@ -21,6 +21,7 @@ import (
 	"crypto/md5"
 	"fmt"
 	"sort"
+	"strings"
 
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins"
 	"github.com/fluent/fluent-operator/v3/apis/fluentbit/v1alpha2/plugins/output"
@@ -327,7 +328,9 @@ func (cfg ClusterFluentBitConfig) RenderMainConfigInYaml(
 			if err != nil {
 				return "", fmt.Errorf("failed to load filters: %w", err)
 			}
-			nsFilterSections = append(nsFilterSections, filters)
+			if filters != "" { // custom plugins without a name are left out
+				nsFilterSections = append(nsFilterSections, filters)
+			}
 		}
 	}
 
@@ -348,11 +351,16 @@ func (cfg ClusterFluentBitConfig) RenderMainConfigInYaml(
 			if err != nil {
 				return "", fmt.Errorf("failed to load outputs: %w", err)
 			}
-			nsOutputSections = append(nsOutputSections, outputs)
+			if outputs != "" { // custom plugins without a name are left out
+				nsOutputSections = append(nsOutputSections, outputs)
+			}
 		}
 	}
 
-	if inputSections != "" && outputSections == "" && nsOutputSections == nil {
+	// A resource without a plugin renders nothing, so look for list items after the header.
+	hasInputs := strings.TrimSpace(inputSections) != "inputs:"
+	hasOutputs := strings.TrimSpace(outputSections) != "outputs:" || nsOutputSections != nil
+	if hasInputs && !hasOutputs {
 		defaultOutputs := ClusterOutputList{
 			Items: []ClusterOutput{
 				{

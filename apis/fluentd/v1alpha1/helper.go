@@ -81,6 +81,9 @@ func (pgr *PluginResources) CombineGlobalInputsPlugins(sl plugins.SecretLoader, 
 	errs := make([]string, 0)
 	for _, f := range inputs {
 		ps, err := f.Params(sl)
+		if err == nil {
+			err = ps.ValidateKeys()
+		}
 		if err != nil {
 			errs = append(errs, err.Error())
 			continue
@@ -227,6 +230,9 @@ func (r *CfgResources) filterForInputs(
 		// }
 
 		ps, err := in.Params(sl)
+		if err == nil {
+			err = ps.ValidateKeys()
+		}
 		if err != nil {
 			return err
 		}
@@ -256,6 +262,9 @@ func (r *CfgResources) filterForFilters(
 		}
 
 		ps, err := f.Params(sl)
+		if err == nil {
+			err = ps.ValidateKeys()
+		}
 		if err != nil {
 			return err
 		}
@@ -285,6 +294,9 @@ func (r *CfgResources) filterForOutputs(
 		}
 
 		ps, err := o.Params(sl)
+		if err == nil {
+			err = ps.ValidateKeys()
+		}
 		if err != nil {
 			return err
 		}

@@ -121,6 +121,25 @@ func (ps *PluginStore) Hash() string {
 	return utils.HashCode(c.String())
 }
 
+// ValidateKeys rejects keys with a line break in this plugin store and its childs. Keys are written as they
+// are, so a line break could add a directive to the shared config.
+func (ps *PluginStore) ValidateKeys() error {
+	if ps == nil || ps.Content != "" {
+		return nil
+	}
+	for k := range ps.Store {
+		if strings.ContainsAny(k, "\r\n") {
+			return fmt.Errorf("invalid key %q: must not contain carriage-return or line-feed characters", k)
+		}
+	}
+	for _, child := range ps.Childs {
+		if err := child.ValidateKeys(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // Returns tag value
 func (ps *PluginStore) GetTag() string {
 	return ps.Store["tag"]
