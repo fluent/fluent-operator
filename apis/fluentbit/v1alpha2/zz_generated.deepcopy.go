@@ -1249,6 +1249,11 @@ func (in *InputSpec) DeepCopyInto(out *InputSpec) {
 		*out = new(input.Kafka)
 		(*in).DeepCopyInto(*out)
 	}
+	if in.Kmsg != nil {
+		in, out := &in.Kmsg, &out.Kmsg
+		*out = new(input.Kmsg)
+		(*in).DeepCopyInto(*out)
+	}
 	if in.Processors != nil {
 		in, out := &in.Processors, &out.Processors
 		*out = (*in).DeepCopy()
