@@ -12,7 +12,7 @@ RUN CGO_ENABLED=0 go build -ldflags '-w -s' -o /fluentd/fluentd-watcher /code/cm
 
 FROM fluent/fluentd:v${FLUENTD_BASE_VERSION}-debian
 
-LABEL org.opencontainers.image.description "A Fluentd image for use with fluent-operator"
+LABEL org.opencontainers.image.description="A Fluentd image for use with fluent-operator"
 
 USER root
 

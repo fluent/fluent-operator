@@ -16,6 +16,7 @@ FD_IMG ?= ghcr.io/fluent/fluent-operator/fluentd:v${FD_VERSION}
 FO_IMG ?= ghcr.io/fluent/fluent-operator/fluent-operator:$(VERSION)
 
 ARCH ?= arm64
+GO_BUILD_TAGS ?=
 
 # Produce CRDs that work back to Kubernetes 1.11 (no version conversion)
 CRD_OPTIONS ?= crd:generateEmbeddedObjectMeta=true,allowDangerousTypes=true
