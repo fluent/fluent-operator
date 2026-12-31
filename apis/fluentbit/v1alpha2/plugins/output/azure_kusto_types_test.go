@@ -12,12 +12,12 @@ import (
 
 func azureKustoSecretLoader() plugins.SecretLoader {
 	secret := &corev1.Secret{
+		Name:      "kusto-credentials",
+		Namespace: "test namespace",
 		Data: map[string][]byte{
 			"client-secret": []byte("app-secret\n"),
 		},
 	}
-	secret.Name = "kusto-credentials"
-	secret.Namespace = "test namespace"
 	return plugins.NewSecretLoader(fake.NewClientBuilder().WithObjects(secret).Build(), "test namespace")
 }
 
