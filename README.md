@@ -51,6 +51,7 @@ Once installed, the Fluent Operator provides the following features:
 		- [Plugin Grouping](#plugin-grouping)
 		- [Monitoring](#monitoring)
 		- [Custom Parser](#custom-parser)
+		- [Elasticsearch Index per Namespace](#elasticsearch-index-per-namespace)
 		- [Misc](#misc)
 		- [Custom Plugin](#custom-plugin)
 	- [Roadmap](#roadmap)
@@ -281,6 +282,10 @@ For more info on various use cases of Fluent Operator Fluentd CRDs, you can refe
 ### Custom Parser
 
 [Here](docs/best-practice/custom-parser.md) you can customize  parser  in Fluent Bit.
+
+### Elasticsearch Index per Namespace
+
+[Here](docs/best-practice/fluentd-index-per-namespace.md) you can find how to write the logs of each namespace to its own index in Fluentd.
 
 ### Misc
 
